@@ -716,20 +716,25 @@ html.ficha-abierta,html.ficha-abierta body{overflow:hidden!important}
 .card .distancia{margin:.25rem 0 0;font-weight:700;color:var(--acc);font-size:.9rem}
 </style>
 <style id="banner-superior">
-/* Espacio 3 · Banner superior: un anunciante al mes, justo debajo de la cabecera */
+/* Espacio 3 · Banner superior (estilo «Escaparate nocturno»): un anunciante al mes, justo debajo de la cabecera */
 .banner-sup{max-width:1120px;margin:1rem auto 0;padding:0 1rem}
 .banner-sup:empty{display:none}
-.bs{position:relative;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(155deg,#fffdf7 0%,#fff8e8 100%);color:#102b46;border:2px solid #d9a441;border-left:6px solid #d9a441;border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 5px 18px rgba(18,50,71,.06)}
-.bs .sp-tag{flex:0 0 auto}
-.bs-txt{flex:1 1 260px;min-width:0}
-.bs-txt h3{margin:0;font:800 1.15rem/1.2 var(--dsp)}
-.bs-txt p{margin:.25rem 0 0;color:#40566b}
-.bs-a{display:flex;gap:.5rem;flex-wrap:wrap}
-.bs-a a{display:inline-block;background:#0d2238;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.55rem 1rem;white-space:nowrap}
-.bs-img{display:block;position:relative;border-radius:14px;overflow:hidden;border:2px solid #d9a441;box-shadow:0 5px 18px rgba(18,50,71,.06)}
-.bs-img img{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover}
-.bs-img .sp-tag{position:absolute;top:.5rem;left:.5rem}
-@media(max-width:600px){.bs{padding:.8rem .9rem;gap:.55rem}.bs-txt p{font-size:.95rem}.bs-txt h3{font-size:1.05rem}.bs-a a{padding:.5rem .85rem}}
+.bs{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#1f6f8b 0%,#0d2238 55%,#081626 100%);color:#fff;padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;box-shadow:0 14px 34px rgba(13,34,56,.35)}
+.bs-olas{position:absolute;right:-20px;bottom:-10px;width:420px;max-width:80%;opacity:.18;pointer-events:none}
+.bs-logo{flex:0 0 auto;display:block;max-height:120px;max-width:200px;width:auto;height:auto;position:relative}
+.bs-ic{flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#f6b93b,#e07b39);display:grid;place-items:center;font-size:2.4rem;box-shadow:0 0 0 6px rgba(246,185,59,.18);position:relative}
+.bs-txt{flex:1 1 280px;min-width:0;position:relative}
+.bs-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#f6b93b;font-weight:800}
+.bs-txt h3{margin:.25rem 0 .2rem;font:800 clamp(1.5rem,3.2vw,2.1rem)/1.05 var(--dsp);letter-spacing:-.02em;color:#fff}
+.bs-txt p{margin:0;color:#cfe0ee;font-size:1.02rem}
+.bs-txt .bs-of{display:inline-block;margin-top:.55rem;background:rgba(246,185,59,.16);border:1px solid rgba(246,185,59,.5);color:#ffd88a;border-radius:8px;padding:.3rem .6rem;font-weight:700;font-size:.95rem}
+.bs-a{display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
+.bs-a a{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:.8rem 1.4rem;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.bs-a a.b1{background:#f6b93b;color:#0d2238;box-shadow:0 6px 18px rgba(246,185,59,.35)}
+.bs-a a.b2{border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:.8rem 1.2rem}
+.bs-a a:hover{transform:translateY(-2px)}.bs-a a.b1:hover{box-shadow:0 10px 24px rgba(246,185,59,.5)}
+@media(max-width:600px){.bs{padding:1.15rem;gap:1rem}.bs-logo{max-height:90px}.bs-ic{width:64px;height:64px;font-size:1.8rem}.bs-a a{flex:1 1 auto;text-align:center}}
+@media(prefers-reduced-motion:reduce){.bs-a a{transition:none}.bs-a a:hover{transform:none}}
 </style>
 </head><body>
 <header class="hero foto"><svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="salt" width="1200" height="340"/><rect class="p" style="--d:0" x="0" y="0" width="300" height="150" fill="#f08fa8"/><rect class="p" style="--d:1" x="308" y="0" width="220" height="100" fill="#f7c1cd"/><rect class="p" style="--d:2" x="536" y="0" width="330" height="170" fill="#e56b8d"/><rect class="p" style="--d:3" x="874" y="0" width="326" height="120" fill="#f3a3b6"/><rect class="p" style="--d:4" x="0" y="158" width="180" height="182" fill="#8cc9cf"/><rect class="p" style="--d:5" x="188" y="158" width="330" height="90" fill="#5fb0ba"/><rect class="p" style="--d:6" x="526" y="178" width="180" height="162" fill="#f7c1cd"/><rect class="p" style="--d:7" x="714" y="178" width="200" height="100" fill="#f08fa8"/><rect class="p" style="--d:8" x="922" y="128" width="278" height="212" fill="#8cc9cf"/><rect class="p" style="--d:9" x="188" y="256" width="330" height="84" fill="#f3a3b6"/><rect class="p" style="--d:10" x="714" y="286" width="200" height="54" fill="#5fb0ba"/><circle cx="1080" cy="62" r="34" fill="#f6b93b"/></svg><div class="t"><h1>Xiclana <span class="de-conector">de</span> <span class="brand-ocio">Ocio</span> <span class="de-conector">y</span> <span class="de-conector">de</span> <span class="brand-negocio">Negocio</span></h1><p>Playas, marismas, bares y comercios de Chiclana de la Frontera (11130, Cádiz) en un solo sitio.</p></div></header>
@@ -812,12 +817,14 @@ function pintarDest(){const a=activos().map((d,i)=>({d,l:d.lado?String(d.lado).t
 ["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k);m.slice(0,1).forEach(x=>box.append(tarjetaSp(x.d)));if(k==="i"){const img=el("img","espacio1-foto");img.src="espacio-1-flamenca.webp?v=20261119";img.width=840;img.height=1126;img.decoding="async";img.alt="Figura flamenca del Centro de Interpretación del Vino y la Sal de Chiclana";img.loading="lazy";box.append(img)}if(!m.length){const q=hueco();if(q)box.append(q)}});
 const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;pintarBanner(a.find(x=>x.l==="b"));a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=3&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
 function pintarBanner(x){const box=$("#banner-sup");if(!box)return;box.textContent="";const d=x&&x.d;
- if(d&&d.imagen&&/^https?:\/\//i.test(d.imagen)){const w=d.w&&/^https?:\/\//.test(d.w),c=el(w?"a":"div","bs-img");c.dataset.slot=3;if(w){c.href=d.w;c.target="_blank";c.rel="noopener sponsored"}const im=el("img");im.src=d.imagen;im.alt=(d.n||"Anunciante")+(d.lema?": "+d.lema:"");im.width=1200;im.height=300;im.decoding="async";c.append(el("span","sp-tag","Publicidad"),im);box.append(c);return}
- const c=el("div","bs"),t=el("div","bs-txt"),a=el("div","bs-a");
- if(d){c.dataset.slot=3;c.append(el("span","sp-tag","Publicidad"));t.append(el("h3","",d.n));if(d.lema)t.append(el("p","",d.lema));if(d.promo)t.append(el("p","",String(d.promo)));
-  if(d.p){const n=String(d.p).split(/[;,\/]/)[0].replace(/[^\d+]/g,""),l=el("a","","📞 Llamar");l.href="tel:"+(/^\d{9}$/.test(n)?"+34"+n:n);a.append(l)}
-  if(d.w&&/^https?:\/\//.test(d.w)){const l=el("a","","Ver oferta");l.href=d.w;l.target="_blank";l.rel="noopener sponsored";a.append(l)}}
- else{const k=(DEST&&DEST.contacto)||"";c.classList.add("libre");c.append(el("span","sp-tag","Espacio disponible"));t.append(el("h3","","Tu negocio aquí"),el("p","","El primer anuncio que ve quien entra en la web. Disponible por meses."));if(k){const l=el("a","","Reservar este espacio");l.href=/^(https?:|mailto:)/.test(k)?k:"mailto:"+k;a.append(l)}}
+ const c=el("div","bs"),t=el("div","bs-txt"),a=el("div","bs-a"),ok=u=>u&&/^https?:\/\//i.test(u);
+ c.insertAdjacentHTML("afterbegin",'<svg class="bs-olas" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 95 Q50 55 100 95 T200 95 T300 95 T400 95" fill="none" stroke="#fff" stroke-width="6"/></svg>');
+ if(d){c.dataset.slot=3;
+  if(ok(d.imagen)){const im=el("img","bs-logo");im.src=d.imagen;im.alt="Logotipo de "+(d.n||"anunciante");im.decoding="async";c.append(im)}else c.append(el("div","bs-ic","⭐"));
+  t.append(el("div","bs-tag","Publicidad · Recomendado"),el("h3","",d.n));if(d.lema)t.append(el("p","",d.lema));if(d.promo)t.append(el("span","bs-of",String(d.promo)));
+  if(ok(d.w)){const l=el("a","b1","Ver más →");l.href=d.w;l.target="_blank";l.rel="noopener sponsored";a.append(l)}
+  if(d.p){const n=String(d.p).split(/[;,\/]/)[0].replace(/[^\d+]/g,""),l=el("a","b2","📞 Llamar");l.href="tel:"+(/^\d{9}$/.test(n)?"+34"+n:n);a.append(l)}}
+ else{const k=(DEST&&DEST.contacto)||"";c.append(el("div","bs-ic","✨"));t.append(el("div","bs-tag","Espacio disponible"),el("h3","","Tu negocio aquí"),el("p","","El primer anuncio que ve quien entra en la web. Disponible por meses."));if(k){const l=el("a","b1","Reservar este espacio →");l.href=/^(https?:|mailto:)/.test(k)?k:"mailto:"+k;a.append(l)}}
  c.append(t);if(a.childNodes.length)c.append(a);box.append(c)}
 
 // Estadísticas anónimas: solo suman contadores diarios en Supabase. Sin cookies ni datos del visitante.
