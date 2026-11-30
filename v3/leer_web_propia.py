@@ -48,7 +48,8 @@ DESCRIPCION_PROHIBIDA = re.compile(
     r"mi experiencia|recomiendo|estrellas|rese[ñn]a|opini[oó]n|fondo europeo|feder|femp|ayuda de la uni[oó]n|"
     r"destinatarios|responsable del tratamiento|se vende|se alquila|\bref\.|precio|€"
 )
-CORREO_PROHIBIDO = re.compile(r"(?i)@(?:mysite|example|domain|email|tudominio|yourdomain|wix|sentry|wixpress|godaddy)\.|"
+CORREO_PROHIBIDO = re.compile(r"(?i)@(?:mysite|example|domain|email|tudominio|yourdomain|website|tuweb|tuempresa|empresa|"
+                              r"wix|sentry|wixpress|godaddy)\.|"
                               r"^(?:legal|privacidad|privacy|rgpd|lopd|dpo|protecciondatos|noreply|no-reply|webmaster)@")
 
 
@@ -106,6 +107,21 @@ def identifica_negocio(nombre, texto, host):
 def menciona_chiclana(texto):
     t = rad.norm(texto)
     return bool(re.search(r"\b(chiclana|11130|11138|11139|sancti petri|novo sancti)\b", t))
+
+
+# Municipios cercanos o grandes que, si la web se presenta con ellos y no con Chiclana,
+# hacen dudar de que el local esté aquí (27-nov-2026: Centollo Dive, «en Tarifa»).
+OTROS_MUNICIPIOS = ("tarifa", "conil", "vejer", "barbate", "zahara", "jerez", "cadiz capital", "san fernando",
+                    "puerto real", "el puerto de santa maria", "rota", "sanlucar", "algeciras", "la linea",
+                    "medina sidonia", "arcos", "sevilla", "malaga", "huelva", "marbella", "madrid")
+
+
+def otro_municipio(texto):
+    """Devuelve el otro municipio con el que se presenta la web, si no nombra también Chiclana."""
+    if menciona_chiclana(texto):
+        return ""
+    t = " " + rad.norm(texto) + " "
+    return next((m for m in OTROS_MUNICIPIOS if f" {m} " in t), "")
 
 
 def telefono_valido(numero):
@@ -210,6 +226,8 @@ def descripcion_de(pagina, jsonld, nombre):
         if not (40 <= len(d) <= 400):
             continue
         if DESCRIPCION_PROHIBIDA.search(d):
+            continue
+        if "\ufffd" in d:  # texto mal descodificado («C�diz», 26-nov-2026)
             continue
         if re.search(r"[Ѐ-ӿ֐-ۿ぀-ヿ一-鿿]", d):  # otro alfabeto
             continue
@@ -355,7 +373,11 @@ def leer_web(ficha, dominios_compartidos=()):
         "d": descripcion_de(p0, j0, nombre),
         "r": elegir_redes(redes, nombre, host),
     }
-    return {"campos": campos, "motivo": "leida", "paginas": [u for u, _ in paginas]}
+    # La portada (título y descripción) dice dónde está el local; si dice otro municipio y no
+    # Chiclana, la ficha va a «Datos dudosos» para que una persona la revise.
+    presentacion = " ".join(p0.title_parts) + " " + " ".join(p0.meta.get(k, "") for k in ("description", "og:description", "og:title"))
+    return {"campos": campos, "motivo": "leida", "paginas": [u for u, _ in paginas],
+            "otro_municipio": otro_municipio(presentacion)}
 
 
 def completar(ficha_data, campos):
@@ -381,6 +403,11 @@ def completar(ficha_data, campos):
 
 
 def self_test():
+    # Centollo Dive (27-nov-2026): «… con Centollo Dive en Tarifa, Cádiz» -> a «Datos dudosos».
+    assert otro_municipio("Descubre el fondo marino con Centollo Dive en Tarifa, Cádiz.") == "tarifa"
+    assert otro_municipio("Greda es un restaurante en Carretera de La Barrosa, Chiclana") == ""
+    assert otro_municipio("Bar de vinos con tapas caseras") == ""
+    assert otro_municipio("Talleres en Chiclana y Jerez") == ""
     assert es_web_propia("https://www.repsol.es/buscador-eess/cadiz/x/")[0] is False
     assert es_web_propia("https://www.hipotels.com/hoteles/barrosapalace/")[0] is False
     assert es_web_propia("http://www.ventabonilla.com/")[0] is True
@@ -424,6 +451,12 @@ def self_test():
     p = rad.Page()
     p.feed('<a href="mailto:info@mysite.com">a</a><a href="mailto:legal@viajes.com">b</a><a href="mailto:hola@gmail.com">c</a><a href="mailto:info@viajes.com">d</a>')
     assert correos_de(p, [], "viajes.com") == ["info@viajes.com", "hola@gmail.com"]
+    p = rad.Page()
+    p.feed('<a href="mailto:info@website.com">a</a>')
+    assert correos_de(p, [], "bigmatchiclana.com") == []
+    p = rad.Page()
+    p.feed('<meta name="description" content="DON GATTO MERCATO \ufffd Bar Restaurante Italiano en Chiclana de la Frontera C\ufffddiz">')
+    assert descripcion_de(p, [], "x") == ""
     assert identifica_negocio("Venta Bonilla", "Restaurante Venta Bonilla en Chiclana", "ventabonilla.com")
     assert not identifica_negocio("Sushi Toqui", "Empresa de diseño web", "to-focus.com")
     nuevo, añ = completar({"p": "+34 956 53 08 64", "e": "", "h": "x", "d": "", "r": ""},

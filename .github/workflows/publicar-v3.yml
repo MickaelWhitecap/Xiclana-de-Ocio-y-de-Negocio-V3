@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp v3/index.html v3/admin.html v3/exportar-fichas.html v3/completar-ficha.html v3/aviso-legal.html v3/privacidad.html v3/supabase-config.js _site/
-          cp v3/espacio-1-flamenca.webp v3/cabecera.webp v3/logo-on.webp _site/
+          cp v3/espacio-1-flamenca.webp v3/cabecera.webp v3/logo-on.webp v3/limite-chiclana.json _site/
           cp v3/manifest.webmanifest v3/sw.js v3/icon-192.png v3/icon-512.png v3/icon-maskable-512.png v3/apple-touch-icon.png _site/
           cp README.md _site/README.md
           python - <<'PY'
@@ -69,13 +69,24 @@ jobs:
         with:
           path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # A veces GitHub tarda unos segundos en «ver» el paquete recién subido y deploy-pages falla con
+      # «No artifacts named …». Se reintenta solo, tras una espera, en lugar de relanzar a mano.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Esperar antes de reintentar la publicación
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verificar web y lectura pública de la base única
         env:
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGES_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
           BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
