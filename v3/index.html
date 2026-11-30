@@ -736,12 +736,22 @@ html.ficha-abierta,html.ficha-abierta body{overflow:hidden!important}
 @media(max-width:600px){.bs{padding:1.15rem;gap:1rem}.bs-logo{max-height:90px}.bs-ic{width:64px;height:64px;font-size:1.8rem}.bs-a a{flex:1 1 auto;text-align:center}}
 @media(prefers-reduced-motion:reduce){.bs-a a{transition:none}.bs-a a:hover{transform:none}}
 </style>
+<style id="recuento-verificacion">
+/* Recuento de fichas por verificación dentro de los recuadros Ocio y NegOcio: letras verde, amarilla y roja sobre una cápsula azul noche para que se lean bien de día y de noche. */
+#elige .dos > .op .cnt-ver{position:absolute;top:calc(.55rem + 27px);right:.7rem;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:.06rem;padding:.28rem .55rem;border-radius:10px;background:#102b46;box-shadow:0 2px 6px rgba(16,43,70,.18);font:600 .7rem/1.15 Figtree,system-ui,sans-serif;font-style:normal;white-space:nowrap;letter-spacing:0}
+#elige .dos > .op .cnt-ver:empty{display:none}
+#elige .dos > .op .cnt-ver em{display:block;font-style:normal}
+#elige .dos > .op .cnt-ver strong{font-weight:800;font-variant-numeric:tabular-nums}
+#elige .dos > .op .cnt-ver .v-ok{color:#5fd38d}
+#elige .dos > .op .cnt-ver .v-pend{color:#f6c945}
+#elige .dos > .op .cnt-ver .v-dud{color:#ff7d74}
+</style>
 </head><body>
 <header class="hero foto"><svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="salt" width="1200" height="340"/><rect class="p" style="--d:0" x="0" y="0" width="300" height="150" fill="#f08fa8"/><rect class="p" style="--d:1" x="308" y="0" width="220" height="100" fill="#f7c1cd"/><rect class="p" style="--d:2" x="536" y="0" width="330" height="170" fill="#e56b8d"/><rect class="p" style="--d:3" x="874" y="0" width="326" height="120" fill="#f3a3b6"/><rect class="p" style="--d:4" x="0" y="158" width="180" height="182" fill="#8cc9cf"/><rect class="p" style="--d:5" x="188" y="158" width="330" height="90" fill="#5fb0ba"/><rect class="p" style="--d:6" x="526" y="178" width="180" height="162" fill="#f7c1cd"/><rect class="p" style="--d:7" x="714" y="178" width="200" height="100" fill="#f08fa8"/><rect class="p" style="--d:8" x="922" y="128" width="278" height="212" fill="#8cc9cf"/><rect class="p" style="--d:9" x="188" y="256" width="330" height="84" fill="#f3a3b6"/><rect class="p" style="--d:10" x="714" y="286" width="200" height="54" fill="#5fb0ba"/><circle cx="1080" cy="62" r="34" fill="#f6b93b"/></svg><div class="t"><h1>Xiclana <span class="de-conector">de</span> <span class="brand-ocio">Ocio</span> <span class="de-conector">y</span> <span class="de-conector">de</span> <span class="brand-negocio">Negocio</span></h1><p>Playas, marismas, bares y comercios de Chiclana de la Frontera (11130, Cádiz) en un solo sitio.</p></div></header>
 <div id="banner-sup" class="banner-sup" aria-label="Publicidad"></div>
 <div class="cuerpo"><aside class="lado" id="lado-i" aria-label="Espacio destacado"></aside><div class="centro"><section id="elige"><h2>¿Qué buscas hoy?</h2><form id="buscador-portada" role="search" onsubmit="return false"><input id="q0" type="search" placeholder="Busca en toda la web: bar, farmacia, playa, dormir…" aria-label="Buscar en toda la web" autocomplete="off"></form><div class="dos">
-<button class="op" data-m="ocio"><span>🏖️</span><b>Ocio</b><i class="cnt" data-c="ocio">…</i><small>Playas, patrimonio, naturaleza, cultura, deporte, restaurantes, bares</small></button>
-<button class="op" data-m="negocio"><span>🤝</span><b>NegOcio</b><i class="cnt" data-c="negocio">…</i><small>Comercios, servicios, alojamiento, empresas, administración</small></button></div>
+<button class="op" data-m="ocio"><span>🏖️</span><b>Ocio</b><i class="cnt" data-c="ocio">…</i><i class="cnt-ver" data-c="ocio"></i><small>Playas, patrimonio, naturaleza, cultura, deporte, restaurantes, bares</small></button>
+<button class="op" data-m="negocio"><span>🤝</span><b>NegOcio</b><i class="cnt" data-c="negocio">…</i><i class="cnt-ver" data-c="negocio"></i><small>Comercios, servicios, alojamiento, empresas, administración</small></button></div>
 <p id="hint">Elige una de las dos opciones para ver el directorio.</p></section>
 <section id="agenda" hidden aria-labelledby="agenda-t"><h2 id="agenda-t">Agenda de Chiclana</h2>
 <div class="ag-filtros" role="group" aria-label="Cuándo"><button type="button" data-f="hoy">Hoy</button><button type="button" data-f="finde">Este fin de semana</button><button type="button" data-f="mes">Este mes</button><button type="button" data-f="todo" class="on">Próximos</button></div>
@@ -868,6 +878,12 @@ function horarioES(h){const d={Mo:"L",Tu:"M",We:"X",Th:"J",Fr:"V",Sa:"S",Su:"D",
 // Orden de las fichas (pedido por Miguel, 25-nov-2026): primero las verificadas, después las pendientes de verificar
 // (las que tienen más datos útiles primero) y al final las de datos dudosos; dentro de cada grupo, por orden alfabético.
 const NIVEL_VERIFICACION={verificada:0,pendiente:1,insuficiente:2};
+// Recuento por estado de verificación en los recuadros Ocio y NegOcio (pedido por Miguel, 30-nov-2026).
+// Se calcula con las fichas ya cargadas: no hace ninguna petición nueva a Supabase.
+function pintarRecuentoVerificacion(all){document.querySelectorAll(".cnt-ver").forEach(e=>{const k=[0,0,0];all.forEach(x=>{if(x.t===e.dataset.c)k[nivelVerificacion(x)]++});e.textContent="";
+ [["v-ok","verificada","verificadas","Verificadas"],["v-pend","pendiente","pendientes","Pendientes de verificar"],["v-dud","dudosa","dudosas","Datos dudosos"]].forEach(([cl,uno,varios,largo],i)=>{const f=document.createElement("em");f.className=cl;const b=document.createElement("strong");b.textContent=k[i].toLocaleString("es-ES");f.append(b," "+(k[i]===1?uno:varios));f.title=largo+": "+k[i].toLocaleString("es-ES");e.append(f)});
+ e.setAttribute("aria-label",k[0]+" verificadas, "+k[1]+" pendientes de verificar y "+k[2]+" con datos dudosos")})}
+
 function nivelVerificacion(x){const v=NIVEL_VERIFICACION[x.estado_verificacion||"pendiente"];return v===undefined?1:v}
 function datosUtiles(x){return ["a","p","e","w","h","d","r"].filter(k=>x[k]!==undefined&&x[k]!==null&&String(x[k]).trim()!=="").length}
 function ordenFichas(a,b){const na=nivelVerificacion(a),nb=nivelVerificacion(b);if(na!==nb)return na-nb;if(na===1){const d=datosUtiles(b)-datosUtiles(a);if(d)return d}return String(a.n||"").localeCompare(String(b.n||""),"es",{sensitivity:"base",numeric:true})}
@@ -893,7 +909,7 @@ function pintarMapa(lista){if(!window.L){cargarLeaflet().then(()=>pintarMapa(lis
  mapa._ultimos=puntos.length;if(capaYo)capaYo.remove();capaYo=null;if(posicion){capaYo=L.circleMarker([posicion.lat,posicion.lon],{radius:9,weight:3,color:"#fff",fillColor:"#2f6fd6",fillOpacity:1}).bindTooltip("Estás aquí").addTo(mapa)}
  setTimeout(()=>{mapa.invalidateSize();if(posicion)mapa.setView([posicion.lat,posicion.lon],15);else if(limiteBounds&&puntos.length>50)mapa.fitBounds(limiteBounds,{padding:[10,10]});else if(puntos.length)mapa.fitBounds(puntos,{padding:[20,20],maxZoom:16})},50)}
 function render(){
- const all=[...SEED,...mine].sort(ordenFichas);document.querySelectorAll(".cnt").forEach(e=>{const k=all.filter(x=>x.t===e.dataset.c).length;e.textContent=k.toLocaleString("es-ES")+(k===1?" ficha":" fichas")});const q=$("#q").value,t=modo;
+ const all=[...SEED,...mine].sort(ordenFichas);document.querySelectorAll(".cnt").forEach(e=>{const k=all.filter(x=>x.t===e.dataset.c).length;e.textContent=k.toLocaleString("es-ES")+(k===1?" ficha":" fichas")});pintarRecuentoVerificacion(all);const q=$("#q").value,t=modo;
   const groupMap=GROUPS[modo]||{};
   const groupEntries=Object.entries(groupMap).filter(([,categories])=>categories.some(category=>all.some(x=>x.t===modo&&x.c===category)));
   const mappedCategories=new Set(Object.values(groupMap).flat());
