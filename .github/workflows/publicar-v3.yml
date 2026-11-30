@@ -51,7 +51,7 @@ jobs:
           for name in ("index.html","admin.html","exportar-fichas.html","completar-ficha.html"):
               p=Path("_site")/name
               html=p.read_text(encoding="utf-8")
-              html=html.replace("</head>",f"<!-- XICLANA_BUILD_ID={build} -->\\n</head>",1)
+              html=html.replace("</head>",f"<!-- XICLANA_BUILD_ID={build} -->\n</head>",1)
               p.write_text(html,encoding="utf-8")
           print("Sitio preparado: el navegador consultará Supabase; no se incluye fichas_completas.json.")
           PY
