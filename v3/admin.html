@@ -64,6 +64,28 @@ h3{color:var(--acc)}
 .queue-actions{border-top:1px solid var(--bd);padding-top:.9rem}
 #list .more{margin-top:.3rem}
 </style>
+<style id="banner-vista-previa">
+/* Vista previa del Espacio 3 en Administración: mismo diseño que la web pública */
+#ad3-preview{margin-top:.4rem}
+.bs{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#1f6f8b 0%,#0d2238 55%,#081626 100%);color:#fff;padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;box-shadow:0 14px 34px rgba(13,34,56,.35)}
+.bs-olas{position:absolute;right:-20px;bottom:-10px;width:420px;max-width:80%;opacity:.18;pointer-events:none}
+.bs-logo{flex:0 0 auto;display:block;max-height:120px;max-width:200px;width:auto;height:auto;position:relative}
+.bs-ic{flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#f6b93b,#e07b39);display:grid;place-items:center;font-size:2.4rem;box-shadow:0 0 0 6px rgba(246,185,59,.18);position:relative}
+.bs-txt{flex:1 1 280px;min-width:0;position:relative}
+.bs-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#f6b93b;font-weight:800}
+.bs-txt h3{margin:.25rem 0 .2rem;font:800 clamp(1.5rem,3.2vw,2.1rem)/1.05 "Manrope","Trebuchet MS",system-ui,sans-serif;letter-spacing:-.02em;color:#fff}
+.bs-txt p{margin:0;color:#cfe0ee;font-size:1.02rem}
+.bs-txt .bs-of{display:inline-block;margin-top:.55rem;background:rgba(246,185,59,.16);border:1px solid rgba(246,185,59,.5);color:#ffd88a;border-radius:8px;padding:.3rem .6rem;font-weight:700;font-size:.95rem}
+.bs-a{display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
+.bs-a a{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:.8rem 1.4rem;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.bs-a a.b1{background:#f6b93b;color:#0d2238;box-shadow:0 6px 18px rgba(246,185,59,.35)}
+.bs-a a.b2{border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:.8rem 1.2rem}
+.bs-a a:hover{transform:translateY(-2px)}.bs-a a.b1:hover{box-shadow:0 10px 24px rgba(246,185,59,.5)}
+@media(max-width:600px){.bs{padding:1.15rem;gap:1rem}.bs-logo{max-height:90px}.bs-ic{width:64px;height:64px;font-size:1.8rem}.bs-a a{flex:1 1 auto;text-align:center}}
+@media(prefers-reduced-motion:reduce){.bs-a a{transition:none}.bs-a a:hover{transform:none}}
+.ad-upload-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.45rem}.ad-upload-row img{max-height:56px;max-width:140px;border-radius:8px;background:#0d2238;padding:.3rem}
+.hist-list{display:grid;gap:.6rem;margin-top:.8rem}.hist-item{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);border-radius:12px;padding:.7rem .8rem;background:var(--soft)}.hist-item img{height:44px;width:auto;max-width:110px;border-radius:8px;background:#0d2238;padding:.25rem}.hist-txt{flex:1 1 240px;min-width:0}.hist-txt b{display:block}.hist-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <header><div><h1>Administración de Xiclana</h1><div class="muted" style="color:#d8e5ec">Panel privado · Ocio y de NegOcio</div></div><div class="actions" style="margin:0"><button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="true">☀️ Modo día</button><a class="button" href="./">Ver web pública</a><button id="logout" class="secondary hidden">Cerrar sesión</button></div></header>
@@ -191,7 +213,14 @@ h3{color:var(--acc)}
   <div><label for="ad3-start">Inicio de publicación</label><input id="ad3-start" data-key="starts_at" type="date"></div><div><label for="ad3-end">Fin de publicación</label><input id="ad3-end" data-key="ends_at" type="date"></div>
   <div class="wide"><label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" data-key="create_listing" style="width:auto"> Crear también una ficha en el directorio público</label><small class="muted">Desactivado por defecto. Si se marca, se solicitará confirmación al guardar.</small></div>
   <div class="wide actions"><button type="submit">Guardar espacio 3</button></div></form></section></div>
+  <div class="wide" style="margin-top:1rem"><h3 style="margin:.2rem 0">Vista previa del banner superior</h3><div class="muted">Así se verá el Espacio 3 en la web. Se actualiza mientras escribes; no se publica hasta pulsar «Guardar espacio 3».</div><div id="ad3-preview"></div></div>
  <p class="muted">El texto gancho debe ser corto; la promoción describe el beneficio concreto. El estado «Activo» no publica la campaña fuera de las fechas indicadas.</p>
+</section>
+
+<section class="panel" id="ad-history-panel">
+ <div class="topline"><div><h2 style="margin:.2rem 0">Historial de anuncios publicados</h2><div class="muted">Cada anuncio que se publica queda guardado aquí. Pulsa «Volver a publicar» para cargarlo en su espacio, revisa las fechas y pulsa «Guardar».</div></div>
+ <div class="actions" style="margin:0"><select id="hist-slot" aria-label="Espacio"><option value="">Todos los espacios</option><option value="3">Espacio 3 · Banner superior</option><option value="1">Espacio 1 · Patrocinador principal</option><option value="2">Espacio 2 · Oferta destacada</option></select></div></div>
+ <div id="hist-list" class="hist-list"></div>
 </section>
 
 <section class="panel" id="stats-panel">
@@ -1051,7 +1080,7 @@ function adForm(slot){return document.querySelector('.ad-form[data-slot="'+slot+
 function adFields(form){const out={};form.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;out[k]=el.type==="checkbox"?el.checked:el.value.trim()});return out}
 function fillAdForm(slot,row={}){const f=adForm(slot);if(!f)return;f.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;if(k==="source"){el.value=row.listing_id||"";return}if(el.type==="checkbox")el.checked=Boolean(row[k]);else el.value=row[k]??""})}
 function populateAdSources(){const items=effectiveItems().sort((a,b)=>String(a.n||"").localeCompare(String(b.n||""),"es",{sensitivity:"base"}));[1,2,3].forEach(slot=>{const sel=adForm(slot).querySelector('[data-key="source"]'),prev=sel.value;sel.textContent="";const blank=document.createElement("option");blank.value="";blank.textContent="Nuevo anunciante / introducir datos manualmente";sel.append(blank);items.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=(x.n||"Ficha sin nombre")+" · "+(x.c||"Sin categoría");sel.append(o)});sel.value=prev})}
-async function loadAdvertisingSlots(){const {data,error}=await client.from("advertising_slots").select("*").order("slot_id");if(error)throw new Error("No se pudieron cargar los espacios publicitarios: "+error.message);adSlots=data||[];populateAdSources();[1,2,3].forEach(slot=>fillAdForm(slot,adSlots.find(x=>x.slot_id===slot)||{slot_id:slot,status:"available"}))}
+async function loadAdvertisingSlots(){const {data,error}=await client.from("advertising_slots").select("*").order("slot_id");if(error)throw new Error("No se pudieron cargar los espacios publicitarios: "+error.message);adSlots=data||[];populateAdSources();[1,2,3].forEach(slot=>fillAdForm(slot,adSlots.find(x=>x.slot_id===slot)||{slot_id:slot,status:"available"}));[1,2,3].forEach(s=>{const f=adForm(s);if(f)f.dispatchEvent(new Event("input"))});if(typeof renderAd3Preview==="function")renderAd3Preview();if(typeof loadAdHistory==="function")loadAdHistory().catch(err=>{const r=$("#hist-list");if(r)r.textContent=err.message})}
 function wireAdForms(){populateAdSources();[1,2,3].forEach(slot=>{const f=adForm(slot),sel=f.querySelector('[data-key="source"]');sel.addEventListener("change",()=>{const id=sel.value;if(!id)return;const x=effectiveItems().find(v=>v.id===id);if(!x)return;f.querySelector('[data-key="listing_name"]').value=x.n||"";f.querySelector('[data-key="phone"]').value=x.p||"";f.querySelector('[data-key="location"]').value=x.a||""});
 f.addEventListener("submit",async e=>{e.preventDefault();if(!user)return;const btn=f.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Guardando…";try{const v=adFields(f),listingId=f.querySelector('[data-key="source"]').value||null;if(v.status==="active"&&(!v.listing_name||!v.hook_text))throw new Error("Para activar el anuncio, indica el nombre y el texto gancho.");if(v.starts_at&&v.ends_at&&v.ends_at<v.starts_at)throw new Error("La fecha final no puede ser anterior a la fecha de inicio.");if(v.create_listing&&!confirm("Se creará también una ficha pública en el directorio con los datos básicos de este anunciante. ¿Continuar?"))return;
 const now=new Date().toISOString(),row={slot_id:slot,listing_id:listingId,listing_name:v.listing_name,phone:v.phone,location:v.location,promotion:v.promotion,hook_text:v.hook_text,image_url:v.image_url,target_url:v.target_url,status:v.status,starts_at:v.starts_at||null,ends_at:v.ends_at||null,create_listing:Boolean(v.create_listing),updated_at:now,updated_by:user.id};const {error}=await client.from("advertising_slots").upsert(row,{onConflict:"slot_id"});if(error)throw error;
@@ -1101,6 +1130,43 @@ async function loadWebStats(){
 }
 $("#stats-refresh").addEventListener("click",()=>loadWebStats().then(()=>message("Estadísticas actualizadas.","ok")).catch(err=>message(err.message,"error")));
 $("#stats-days").addEventListener("change",()=>loadWebStats().catch(err=>message(err.message,"error")));
+
+// ===== Historial de anuncios, subida de logotipos y vista previa del banner =====
+const SLOT_NAMES={1:"Espacio 1 · Patrocinador principal",2:"Espacio 2 · Oferta destacada",3:"Espacio 3 · Banner superior"};
+let adHistory=[];
+const fmtFecha=d=>d?new Date(d+(String(d).length===10?"T12:00:00":"")).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):"sin fecha";
+async function loadAdHistory(){const {data,error}=await client.from("advertising_history").select("*").order("published_at",{ascending:false}).limit(300);if(error)throw new Error("No se pudo cargar el historial de anuncios: "+error.message+" (si es la primera vez, falta ejecutar el SQL del historial en Supabase).");adHistory=data||[];renderAdHistory()}
+function renderAdHistory(){const root=$("#hist-list");if(!root)return;root.textContent="";const f=$("#hist-slot").value;const rows=adHistory.filter(h=>!f||String(h.slot_id)===f);
+ if(!rows.length){const p=document.createElement("p");p.className="muted";p.textContent="Todavía no hay anuncios guardados en el historial.";root.append(p);return}
+ rows.forEach(h=>{const it=document.createElement("div");it.className="hist-item";
+  if(/^https?:\/\//.test(h.image_url||"")){const im=document.createElement("img");im.src=h.image_url;im.alt="";im.loading="lazy";it.append(im)}
+  const t=document.createElement("div");t.className="hist-txt";const b=document.createElement("b");b.textContent=h.listing_name;const m=document.createElement("small");m.className="muted";m.textContent=(SLOT_NAMES[h.slot_id]||"Espacio "+h.slot_id)+" · "+fmtFecha(h.starts_at)+" → "+fmtFecha(h.ends_at)+(h.hook_text?" · «"+h.hook_text+"»":"");t.append(b,m);it.append(t);
+  const ac=document.createElement("div");ac.className="hist-actions";
+  const r=document.createElement("button");r.type="button";r.textContent="Volver a publicar";r.onclick=()=>republicar(h);
+  const d=document.createElement("button");d.type="button";d.className="secondary";d.textContent="Quitar del historial";d.onclick=async()=>{if(!confirm("¿Quitar «"+h.listing_name+"» del historial? El anuncio publicado ahora no cambia."))return;const {error}=await client.from("advertising_history").delete().eq("id",h.id);if(error){message("No se pudo quitar: "+error.message,"error");return}adHistory=adHistory.filter(x=>x.id!==h.id);renderAdHistory()};
+  ac.append(r,d);it.append(ac);root.append(it)})}
+function republicar(h){const hoy=new Date(),fin=new Date(hoy.getTime()+30*864e5),iso=x=>x.toISOString().slice(0,10);
+ fillAdForm(h.slot_id,{...h,status:"active",starts_at:iso(hoy),ends_at:iso(fin),create_listing:false});
+ const f=adForm(h.slot_id);if(f){f.scrollIntoView({behavior:"smooth",block:"start"});f.dispatchEvent(new Event("input"))}
+ message("«"+h.listing_name+"» cargado en "+(SLOT_NAMES[h.slot_id]||"su espacio")+" con fechas de hoy a 30 días. Revisa los datos y pulsa «Guardar espacio "+h.slot_id+"» para publicarlo.","ok")}
+$("#hist-slot").addEventListener("change",renderAdHistory);
+function wireAdUploads(){[1,2,3].forEach(slot=>{const f=adForm(slot);if(!f)return;const inp=f.querySelector('[data-key="image_url"]');if(!inp||f.querySelector(".ad-upload-row"))return;
+ const row=document.createElement("div");row.className="ad-upload-row";const lab=document.createElement("label");lab.className="button secondary";lab.style.margin="0";lab.textContent="Subir imagen desde el ordenador o el móvil";const file=document.createElement("input");file.type="file";file.accept="image/png,image/webp,image/jpeg,image/svg+xml";file.hidden=true;lab.append(file);const pv=document.createElement("img");pv.alt="";pv.hidden=true;row.append(lab,pv);inp.after(row);
+ const show=()=>{const u=inp.value.trim();pv.hidden=!/^https?:\/\//.test(u);if(!pv.hidden)pv.src=u};inp.addEventListener("input",show);f.addEventListener("input",show);show();
+ file.addEventListener("change",async()=>{const fl=file.files&&file.files[0];if(!fl)return;if(fl.size>2*1024*1024){message("La imagen pesa más de 2 MB. Usa una más ligera.","error");file.value="";return}
+  lab.firstChild.textContent="Subiendo…";try{const ext=(fl.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"")||"png";const path="espacio-"+slot+"/"+Date.now()+"-"+(fl.name.replace(/\.[^.]+$/,"").normalize("NFD").replace(/[^\w-]+/g,"-").slice(0,40)||"logo")+"."+ext;
+   const {error}=await client.storage.from("anuncios").upload(path,fl,{cacheControl:"31536000",upsert:false,contentType:fl.type||undefined});if(error)throw error;
+   inp.value=client.storage.from("anuncios").getPublicUrl(path).data.publicUrl;inp.dispatchEvent(new Event("input",{bubbles:true}));message("Imagen subida. Pulsa «Guardar espacio "+slot+"» para usarla en la web.","ok")}
+  catch(err){message("No se pudo subir la imagen: "+(err.message||"error desconocido")+" (si es la primera vez, falta ejecutar el SQL del historial en Supabase).","error")}
+  finally{lab.firstChild.textContent="Subir imagen desde el ordenador o el móvil";file.value=""}})})}
+function renderAd3Preview(){const box=$("#ad3-preview"),f=adForm(3);if(!box||!f)return;const v=adFields(f),ok=u=>u&&/^https?:\/\//i.test(u),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ box.textContent="";const c=mk("div","bs"),t=mk("div","bs-txt"),a=mk("div","bs-a");c.insertAdjacentHTML("afterbegin",'<svg class="bs-olas" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 95 Q50 55 100 95 T200 95 T300 95 T400 95" fill="none" stroke="#fff" stroke-width="6"/></svg>');
+ if(v.listing_name){if(ok(v.image_url)){const im=mk("img","bs-logo");im.src=v.image_url;im.alt="";c.append(im)}else c.append(mk("div","bs-ic","⭐"));t.append(mk("div","bs-tag","Publicidad · Recomendado"),mk("h3","",v.listing_name));if(v.hook_text)t.append(mk("p","",v.hook_text));if(v.promotion)t.append(mk("span","bs-of",v.promotion));if(ok(v.target_url))a.append(mk("a","b1","Ver más →"));if(v.phone)a.append(mk("a","b2","📞 Llamar"))}
+ else{c.append(mk("div","bs-ic","✨"));t.append(mk("div","bs-tag","Espacio disponible"),mk("h3","","Tu negocio aquí"),mk("p","","El primer anuncio que ve quien entra en la web. Disponible por meses."));a.append(mk("a","b1","Reservar este espacio →"))}
+ c.append(t);if(a.childNodes.length)c.append(a);box.append(c);
+ const st=adForm(3).querySelector('[data-key="status"]').value,note=mk("p","muted",st==="active"?"Estado: activo. Saldrá en la web dentro de las fechas indicadas.":"Estado: no activo. Mientras tanto, la web muestra «Tu negocio aquí».");box.append(note)}
+wireAdUploads();
+if(adForm(3)){adForm(3).addEventListener("input",renderAd3Preview);adForm(3).addEventListener("change",renderAd3Preview);renderAd3Preview()}
 $("#ads-refresh").addEventListener("click",async()=>{try{await loadAdvertisingSlots();message("Espacios publicitarios actualizados.","ok")}catch(err){message(err.message,"error")}});
 
 function proposalFields(p){return p.fields&&typeof p.fields==="object"?p.fields:{}}
