@@ -1165,10 +1165,11 @@ cargarCatalogoSupabase().catch(err=>{console.error(err);if(!leerCatalogoGuardado
  function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function pintar(){const [a,b]=rango(filtro),lista=document.getElementById("ag-lista");lista.textContent="";
   const sel=eventos.filter(e=>e.fecha_inicio<=b&&(e.fecha_fin||e.fecha_inicio)>=a);
-  sel.slice(0,limite).forEach(e=>{const ini=fecha(e.fecha_inicio),fin=e.fecha_fin&&e.fecha_fin!==e.fecha_inicio?fecha(e.fecha_fin):null;
+  const hoyIso=iso(new Date()),vis=e=>e.fecha_inicio<hoyIso?hoyIso:e.fecha_inicio;sel.sort((x,y)=>vis(x)<vis(y)?-1:vis(x)>vis(y)?1:String(x.hora||"").localeCompare(String(y.hora||"")));
+  sel.slice(0,limite).forEach(e=>{const empezado=e.fecha_inicio<hoyIso,ini=fecha(vis(e)),fin=e.fecha_fin&&e.fecha_fin!==e.fecha_inicio?fecha(e.fecha_fin):null;
    const art=el("article","ag-ev"),f=el("div","ag-fecha");f.append(el("small","",DIA[ini.getDay()]),el("b","",String(ini.getDate())),el("small","",MES[ini.getMonth()]));
    const t=el("div","ag-txt");t.append(el("em","",e.categoria||"Evento"),el("strong","",e.titulo));
-   const cuando=[fin?"Hasta el "+fin.getDate()+" de "+MES[fin.getMonth()]:"",e.hora||""].filter(Boolean).join(" · ");if(cuando)t.append(el("span","",cuando));
+   const cuando=[fin?(empezado?"En curso · hasta el ":"Hasta el ")+fin.getDate()+" de "+MES[fin.getMonth()]:"",e.hora||""].filter(Boolean).join(" · ");if(cuando)t.append(el("span","",cuando));
    if(e.lugar)t.append(el("span","","📍 "+e.lugar));if(e.precio)t.append(el("span","",e.precio));if(e.descripcion)t.append(el("span","",e.descripcion));
    if(e.enlace&&/^https?:\/\//.test(e.enlace)){const l=el("a","","Más información");l.href=e.enlace;l.target="_blank";l.rel="noopener";t.append(l)}
    art.append(f,t);lista.append(art)});
