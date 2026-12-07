@@ -798,6 +798,21 @@ body .hero .brand-negocio{color:#ff9a6b;-webkit-text-fill-color:#ff9a6b}
 body .lema{margin:.55rem auto 0;max-width:1050px;padding:0 1rem;color:#425a70;font-size:clamp(.8rem,1.5vw,.95rem);line-height:1.4}
 @media(max-width:650px){body .lema{padding:0 .95rem;font-size:.8rem}}
 </style>
+<style id="titulo-integrado">
+/* Título grande integrado en la foto: sin recuadro, la foto se oscurece hacia el azul noche */
+body .hero .t{border:0!important;border-top:0!important}
+body .hero .t h1{transform:none!important;font-size:clamp(2.4rem,6.4vw,5.6rem)!important;line-height:1!important;letter-spacing:-.035em!important;white-space:nowrap!important}
+@media(max-width:650px){body .hero .t h1{white-space:normal!important;text-wrap:balance;font-size:11.5vw!important;line-height:1.02!important}}
+body .hero .t::after{display:none!important}
+body .hero.foto{padding:clamp(170px,22vw,300px) 0 0}
+body .hero .t{margin:0!important;width:100%!important;border-radius:0!important;box-shadow:none!important;
+ padding:clamp(2.2rem,5vw,4rem) max(1rem,calc((100% - 1050px)/2)) clamp(1.1rem,2.4vw,1.8rem)!important;
+ background:linear-gradient(180deg,rgba(8,22,38,0) 0%,rgba(8,22,38,.62) 45%,rgba(8,22,38,.92) 100%)!important;backdrop-filter:none!important}
+
+body .hero .t h1{text-shadow:0 3px 18px rgba(0,0,0,.35)}
+body .hero h1 .de-conector{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:650px){body .hero.foto{padding-top:clamp(130px,40vw,200px)}}
+</style>
 </head><body>
 <header class="hero foto"><svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="salt" width="1200" height="340"/><rect class="p" style="--d:0" x="0" y="0" width="300" height="150" fill="#f08fa8"/><rect class="p" style="--d:1" x="308" y="0" width="220" height="100" fill="#f7c1cd"/><rect class="p" style="--d:2" x="536" y="0" width="330" height="170" fill="#e56b8d"/><rect class="p" style="--d:3" x="874" y="0" width="326" height="120" fill="#f3a3b6"/><rect class="p" style="--d:4" x="0" y="158" width="180" height="182" fill="#8cc9cf"/><rect class="p" style="--d:5" x="188" y="158" width="330" height="90" fill="#5fb0ba"/><rect class="p" style="--d:6" x="526" y="178" width="180" height="162" fill="#f7c1cd"/><rect class="p" style="--d:7" x="714" y="178" width="200" height="100" fill="#f08fa8"/><rect class="p" style="--d:8" x="922" y="128" width="278" height="212" fill="#8cc9cf"/><rect class="p" style="--d:9" x="188" y="256" width="330" height="84" fill="#f3a3b6"/><rect class="p" style="--d:10" x="714" y="286" width="200" height="54" fill="#5fb0ba"/><circle cx="1080" cy="62" r="34" fill="#f6b93b"/></svg><div class="t"><h1>Xiclana <span class="de-conector">de</span> <span class="brand-ocio">Ocio</span> <span class="de-conector">y</span> <span class="de-conector">de</span> <span class="brand-negocio">Negocio</span></h1></div></header>
 <p class="lema">Playas, marismas, bares y comercios de Chiclana de la Frontera (11130, Cádiz) en un solo sitio.</p>
