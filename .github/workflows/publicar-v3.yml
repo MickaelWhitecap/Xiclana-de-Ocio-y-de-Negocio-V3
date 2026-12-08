@@ -34,13 +34,15 @@ jobs:
           node --check /tmp/admin.js
           node --check /tmp/exportar-fichas.js
           node --check /tmp/completar-ficha.js
+          node --check v3/buscador.js
+          node --test v3/test_buscador.js
       - name: Preparar sitio sin catálogo JSON local
         env:
           BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp v3/index.html v3/admin.html v3/exportar-fichas.html v3/completar-ficha.html v3/aviso-legal.html v3/privacidad.html v3/supabase-config.js _site/
+          cp v3/index.html v3/admin.html v3/exportar-fichas.html v3/completar-ficha.html v3/aviso-legal.html v3/privacidad.html v3/supabase-config.js v3/buscador.js _site/
           cp v3/espacio-1-flamenca.webp v3/cabecera.webp v3/logo-on.webp v3/limite-chiclana.json _site/
           mkdir -p _site/anuncios && cp v3/anuncios/* _site/anuncios/
           cp README.md _site/README.md
@@ -52,6 +54,7 @@ jobs:
               p=Path("_site")/name
               html=p.read_text(encoding="utf-8")
               html=html.replace("</head>",f"<!-- XICLANA_BUILD_ID={build} -->\n</head>",1)
+              html=html.replace('src="./buscador.js"',f'src="./buscador.js?v={build}"')
               p.write_text(html,encoding="utf-8")
           print("Sitio preparado: el navegador consultará Supabase; no se incluye fichas_completas.json.")
           PY
