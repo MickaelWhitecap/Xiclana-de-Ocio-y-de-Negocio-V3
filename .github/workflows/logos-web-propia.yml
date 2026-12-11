@@ -73,6 +73,13 @@ jobs:
           path: revision-logos
           if-no-files-found: ignore
           retention-days: 30
+      - name: TEMPORAL - subir la hoja de revisión a la rama del PR (se quita antes de fusionar)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "xiclana-logos[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf revision-logos-rama && mv revision-logos revision-logos-rama
+          git add revision-logos-rama && git commit -qm "TEMPORAL: hoja de revisión de logos (simulación)" && git push origin HEAD:${{ github.ref_name }}
       - name: Descargar y reducir logos
         if: env.SIMULAR == 'no'
         env:

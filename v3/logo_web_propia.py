@@ -57,7 +57,7 @@ AJENOS = re.compile(
     r"michelin|soles[\s_-]*repsol|guia[\s_-]*repsol|award|premio|certific|sello|\biso[\s_-]?\d|"
     r"placeholder|default|dummy|blank|spinner|loading|lazy|pixel|spacer|1x1|"
     r"partner|sponsor|patrocin|colabora|cliente|marca[s]?[\s_-]*(?:que|con)|"
-    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital")
+    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital|gdpr|cookie|/plugins/|advantix")
 TIPOS_ENTIDAD = re.compile(r"(?i)organization|business|restaurant|store|hotel|lodging|bar|cafe|shop|club|"
                            r"service|clinic|dentist|school|agency|establishment|place|brand")
 
@@ -191,9 +191,12 @@ def candidatos(cuerpo_html, url_base, nombre="", host=""):
             p += 1
         return p
 
-    # Una imagen vale como logo si dice «logo» o, sin decirlo, está en la cabecera enlazando a inicio.
+    # Una imagen vale como logo si se marca como logo o, sin decirlo, está en la cabecera,
+    # enlaza a la portada y lleva el nombre del negocio (11-dic: «advantix.png» en Garola).
+    def dice_logo(i):
+        return re.search(r"(?i)logo|brand|marca|emblem|isotipo|site-?title|custom-logo", i["src"] + " " + i["alt"] + " " + i["contexto"])
     buenas = [(puntos(i), i["orden"], i) for i in lector_html.imagenes]
-    buenas = [x for x in buenas if x[0] >= 4 or (x[0] >= 3 and re.search(r"(?i)logo", x[2]["src"] + x[2]["alt"] + x[2]["contexto"]))]
+    buenas = [x for x in buenas if (x[0] >= 3 and dice_logo(x[2])) or x[0] >= 5]
     for _p, _o, img in sorted(buenas, key=lambda x: (-x[0], x[1]))[:3]:
         añadir(img["src"], "imagen_logo_portada")
     iconos = sorted(lector_html.iconos, key=lambda i: ("apple-touch" not in i["rel"], -_mayor_tamano(i["sizes"])))
@@ -213,44 +216,49 @@ def es_svg_seguro(datos):
 
 
 def reducir(datos, tipo=""):
-    """Devuelve (extension, bytes) de una copia pequeña, o (None, motivo) si no vale como logo."""
+    """Devuelve (extension, bytes, es_claro) de una copia pequeña, o (None, motivo, False) si no vale."""
     cabeza = datos[:400].lstrip().lower()
     if "svg" in tipo or cabeza.startswith(b"<svg") or (cabeza.startswith(b"<?xml") and b"<svg" in datos[:2000].lower()):
-        return ("svg", datos) if es_svg_seguro(datos) else (None, "svg_no_seguro_o_grande")
+        return ("svg", datos, False) if es_svg_seguro(datos) else (None, "svg_no_seguro_o_grande", False)
     try:
         from PIL import Image
     except ImportError:  # pragma: no cover
-        return None, "falta_pillow"
+        return None, "falta_pillow", False
     try:
         im = Image.open(io.BytesIO(datos))
         im.load()
     except Exception:
-        return None, "no_es_imagen"
+        return None, "no_es_imagen", False
     if getattr(im, "n_frames", 1) > 1:
         im.seek(0)
     im = im.convert("RGBA")
     alfa = im.getchannel("A")
     caja = alfa.point(lambda v: 255 if v > 8 else 0).getbbox()
     if not caja:
-        return None, "imagen_transparente"
+        return None, "imagen_transparente", False
     im = im.crop(caja)
     w, h = im.size
     if max(w, h) < 48 or min(w, h) < 16:
-        return None, "imagen_demasiado_pequena"
+        return None, "imagen_demasiado_pequena", False
     if not (1 / 6 <= w / h <= 6):
-        return None, "proporcion_rara"
+        return None, "proporcion_rara", False
     muestra = im.copy()
     muestra.thumbnail((64, 64))
     colores = muestra.convert("RGB").getcolors(64 * 64) or []
     if len(colores) < 2:
-        return None, "un_solo_color"
+        return None, "un_solo_color", False
+    # Logo claro (blanco sobre transparente): en la ficha irá sobre fondo oscuro.
+    crudo = muestra.tobytes()
+    visibles = [tuple(crudo[i:i + 4]) for i in range(0, len(crudo), 4) if crudo[i + 3] > 128]
+    claro = bool(visibles) and len(visibles) < 0.97 * muestra.width * muestra.height and \
+        sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b, _a in visibles) / len(visibles) > 200
     im.thumbnail(CAJA, Image.LANCZOS)
     for calidad in (88, 75, 60):
         salida = io.BytesIO()
         im.save(salida, "WEBP", quality=calidad, method=6)
         if salida.tell() <= 12_000:
             break
-    return "webp", salida.getvalue()
+    return "webp", salida.getvalue(), claro
 
 
 def descargar(url):
@@ -268,10 +276,11 @@ def descargar(url):
     return datos, tipo, ""
 
 
-def nombre_archivo(ident, ext):
+def nombre_archivo(ident, ext, claro=False):
+    """El sufijo «-claro» avisa a la web de que el logo es blanco y va sobre fondo oscuro."""
     limpio = re.sub(r"[^A-Za-z0-9_-]", "_", str(ident))[:40]
     corto = hashlib.sha1(str(ident).encode()).hexdigest()[:6]
-    return f"{limpio}-{corto}.{ext}"
+    return f"{limpio}-{corto}{'-claro' if claro else ''}.{ext}"
 
 
 def buscar_logo(ficha):
@@ -298,11 +307,13 @@ def buscar_logo(ficha):
         if not datos:
             descartes.append({"url": url, "motivo": motivo})
             continue
-        ext, contenido = reducir(datos, tipo_img)
+        ext, contenido, claro = reducir(datos, tipo_img)
+        if ext == "svg":
+            claro = bool(re.search(r"(?i)blanc|white|claro|negativ", urllib.parse.unquote(url)))
         if not ext:
             descartes.append({"url": url, "motivo": contenido})
             continue
-        return {"motivo": "logo_encontrado", "origen": origen, "url": url, "ext": ext, "bytes": contenido,
+        return {"motivo": "logo_encontrado", "origen": origen, "url": url, "ext": ext, "bytes": contenido, "claro": claro,
                 "pagina": final, "descartes": descartes}
     return {"motivo": "candidatos_descartados", "descartes": descartes}
 
@@ -349,12 +360,12 @@ def hoja_revision(filas, carpeta):
               ".g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem}"
               ".c{background:#fff;border:1px solid #d9a441;border-radius:10px;padding:.6rem;font-size:.8rem}"
               ".l{height:60px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed #ccc;border-radius:6px;margin-bottom:.4rem}"
-              ".l img{max-height:60px;max-width:120px;object-fit:contain}.o{color:#666}.n{font-weight:700}</style>"
+              ".l img{max-height:60px;max-width:120px;object-fit:contain}.l.claro{background:#102b46}.o{color:#666}.n{font-weight:700}</style>"
               f"<h1>Logos encontrados: {sum(1 for f in filas if f.get('archivo'))} de {len(filas)} fichas leídas</h1><div class=g>"]
     for f in filas:
         if not f.get("archivo"):
             continue
-        trozos.append(f"<div class=c><div class=l><img src='{html.escape(f['archivo'])}' alt=''></div>"
+        trozos.append(f"<div class=c><div class='l{" claro" if "-claro." in f["archivo"] else ""}'><img src='{html.escape(f['archivo'])}' alt=''></div>"
                       f"<div class=n>{html.escape(str(f.get('nombre') or ''))}</div>"
                       f"<div><a href='{html.escape(str(f.get('web') or ''))}'>{html.escape(lector.host_de(f.get('web')))}</a></div>"
                       f"<div class=o>{html.escape(f.get('origen', ''))} · {f.get('peso', 0)} bytes</div></div>")
@@ -433,13 +444,24 @@ def self_test():
             d.rectangle([2, 2, w - 3, h - 3], fill=(16, 43, 70, 255))
             d.ellipse([w // 4, h // 4, w // 2, h // 2], fill=(220, 160, 68, 255))
         b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
-    ext, datos = reducir(png(600, 200))
-    assert ext == "webp" and len(datos) < 12_000
+    ext, datos, claro = reducir(png(600, 200))
+    assert ext == "webp" and len(datos) < 12_000 and not claro
     assert Image.open(io.BytesIO(datos)).size[0] <= CAJA[0]
-    assert reducir(png(20, 20)) == (None, "imagen_demasiado_pequena")
-    assert reducir(png(900, 60)) == (None, "proporcion_rara")
-    assert reducir(png(200, 200, dibujar=False)) == (None, "imagen_transparente")
-    assert reducir(b"<html>no</html>") == (None, "no_es_imagen")
+    assert reducir(png(20, 20))[:2] == (None, "imagen_demasiado_pequena")
+    assert reducir(png(900, 60))[:2] == (None, "proporcion_rara")
+    assert reducir(png(200, 200, dibujar=False))[:2] == (None, "imagen_transparente")
+    assert reducir(b"<html>no</html>")[:2] == (None, "no_es_imagen")
+    # Logo blanco sobre transparente (11-dic: «logo-blanco.png»): se marca como claro.
+    im = Image.new("RGBA", (300, 100), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((10, 10), "LOGO", fill=(255, 255, 255, 255)); d.rectangle([150, 20, 280, 80], fill=(250, 250, 250, 255))
+    d.ellipse([10, 50, 60, 95], fill=(230, 230, 230, 255))
+    b = io.BytesIO(); im.save(b, "PNG")
+    assert reducir(b.getvalue())[2] is True
+    assert nombre_archivo("x", "webp", True).endswith("-claro.webp")
+    # Plugin de cookies (11-dic: «gdpr-logo.png» en El Fogón de Mariana) y producto en la cabecera.
+    assert candidatos('<header><img class="logo" src="/wp-content/plugins/gdpr-cookie-compliance/dist/images/gdpr-logo.png"></header>', "https://f.es/", "Fogón", "f.es") == []
+    assert candidatos('<header><a href="/"><img src="/img/advantix.png"></a></header>', "https://agricentrogarola.com/", "Garola", "agricentrogarola.com") == []
+    assert candidatos('<header><a href="/"><img src="/img/garola.png"></a></header>', "https://agricentrogarola.com/", "Garola", "agricentrogarola.com") != []
     assert nombre_archivo("osm/node 1", "webp").startswith("osm_node_1-")
     hoy = datetime(2026, 12, 11, tzinfo=timezone.utc)
     data = {"items": [
@@ -503,7 +525,7 @@ def main():
             r = {"motivo": "error", "error": str(exc)[:160]}
         fila["motivo"] = r["motivo"]
         if r.get("bytes"):
-            archivo = nombre_archivo(ident, r["ext"])
+            archivo = nombre_archivo(ident, r["ext"], r.get("claro"))
             (carpeta / archivo).write_bytes(r["bytes"])
             fila.update(archivo=archivo, origen=r["origen"], url=r["url"], pagina=r["pagina"], peso=len(r["bytes"]))
             plan.append({k: fila[k] for k in ("id", "archivo", "url", "pagina", "origen")})
