@@ -907,9 +907,9 @@ function hueco(){const k=(DEST&&DEST.contacto)||"";const c=el("div","sp libre");
 function pintarDest(){const a=activos().map((d,i)=>({d,l:d.lado?String(d.lado).toLowerCase()[0]:(i%2?"d":"i")}));
 ["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k);m.slice(0,1).forEach(x=>box.append(tarjetaSp(x.d)));if(k==="i"){const img=el("img","espacio1-foto");img.src="espacio-1-flamenca.webp?v=20261119";img.width=840;img.height=1126;img.decoding="async";img.alt="Figura flamenca del Centro de Interpretación del Vino y la Sal de Chiclana";img.loading="lazy";box.append(img)}if(!m.length){const q=hueco();if(q)box.append(q)}});
 const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;pintarBanner(a.find(x=>x.l==="b"));a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=3&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
-/* Funde con el banner el fondo liso de un logotipo (p. ej. un JPG con fondo gris claro):
-   rellena desde los bordes los píxeles del color del fondo y los vuelve transparentes.
-   Si la imagen ya es transparente, no tiene fondo uniforme o el servidor no permite leerla, se deja tal cual. */
+/* Logotipo del banner en blanco sobre el azul: si la imagen tiene un fondo liso (p. ej. un JPG con fondo gris),
+   lo vuelve transparente rellenando desde los bordes y pinta el dibujo en blanco (silueta).
+   Si la imagen ya es transparente (p. ej. Popeye), no tiene fondo uniforme o el servidor no deja leerla, se deja tal cual. */
 function fundirFondoLogo(im,url){
  const sinCambios=()=>{im.removeAttribute("crossorigin");im.onerror=null;im.onload=null;im.src=url};
  im.crossOrigin="anonymous";im.onerror=sinCambios;
@@ -921,15 +921,18 @@ function fundirFondoLogo(im,url){
   const esq=[0,W-1,(H-1)*W,H*W-1].map(i=>[px[i*4],px[i*4+1],px[i*4+2],px[i*4+3]]);
   if(esq.some(c=>c[3]<230))return;
   const bg=[0,1,2].map(j=>esq.reduce((s,c)=>s+c[j],0)/4);
-  const dist=i=>Math.max(Math.abs(px[i*4]-bg[0]),Math.abs(px[i*4+1]-bg[1]),Math.abs(px[i*4+2]-bg[2]));
-  if(esq.some((c,n)=>dist([0,W-1,(H-1)*W,H*W-1][n])>28))return;
-  const T1=34,T2=72,vis=new Uint8Array(W*H),q=new Int32Array(W*H);let a=0,b=0;
+  if(esq.some(c=>Math.max(Math.abs(c[0]-bg[0]),Math.abs(c[1]-bg[1]),Math.abs(c[2]-bg[2]))>28))return;
+  const L=(r,v,z)=>.299*r+.587*v+.114*z,Lbg=L(bg[0],bg[1],bg[2]);
+  /* Lo que es igual o más claro que el fondo cuenta como fondo (evita motas grises en los bordes) */
+  const dist=i=>L(px[i*4],px[i*4+1],px[i*4+2])>=Lbg-2?0:Math.max(Math.abs(px[i*4]-bg[0]),Math.abs(px[i*4+1]-bg[1]),Math.abs(px[i*4+2]-bg[2]));
+  const T1=18,T2=90,vis=new Uint8Array(W*H),q=new Int32Array(W*H);let a=0,b=0;
   const meter=i=>{if(!vis[i]){vis[i]=1;if(dist(i)<T2)q[b++]=i}};
   for(let x=0;x<W;x++){meter(x);meter((H-1)*W+x)}for(let y=0;y<H;y++){meter(y*W);meter(y*W+W-1)}
   while(a<b){const i=q[a++],d=dist(i);
    px[i*4+3]=d<=T1?0:Math.round(px[i*4+3]*(d-T1)/(T2-T1));
    if(d>T1)continue;const x=i%W;
    if(x>0)meter(i-1);if(x<W-1)meter(i+1);if(i>=W)meter(i-W);if(i<W*(H-1))meter(i+W)}
+  for(let i=0;i<W*H;i++){px[i*4]=px[i*4+1]=px[i*4+2]=255}
   g.putImageData(id,0,0);im.src=cv.toDataURL("image/png");
  }catch(e){}};
  im.src=url}
