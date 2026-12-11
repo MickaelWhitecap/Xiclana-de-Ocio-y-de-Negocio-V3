@@ -45,6 +45,8 @@ jobs:
           cp v3/index.html v3/admin.html v3/exportar-fichas.html v3/completar-ficha.html v3/aviso-legal.html v3/privacidad.html v3/supabase-config.js v3/buscador.js _site/
           cp v3/espacio-1-flamenca.webp v3/cabecera.webp v3/logo-on.webp v3/limite-chiclana.json _site/
           mkdir -p _site/anuncios && cp v3/anuncios/* _site/anuncios/
+          # Logotipos de las fichas (copias pequeñas sacadas de su web propia, v3/logo_web_propia.py)
+          mkdir -p _site/logos && find v3/logos -maxdepth 1 -type f \( -name '*.webp' -o -name '*.svg' \) -exec cp {} _site/logos/ \;
           cp README.md _site/README.md
           python - <<'PY'
           import os

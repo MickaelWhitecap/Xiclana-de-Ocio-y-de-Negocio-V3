@@ -1,0 +1,134 @@
+name: Logotipos de las fichas desde su web propia
+
+# Fase 4 bis del procedimiento único de captación (v3/PROCEDIMIENTO-CAPTACION.md).
+# A cada ficha cuya web ya se confirmó como propia se le busca el logotipo en la
+# portada. Se guarda una copia pequeña (unos 4 KB) en v3/logos, que se publica con
+# la web en GitHub Pages: gasto cero y sin tocar el ancho de banda de Supabase.
+# En Supabase solo se apunta la ruta (data.l) y su origen (data.l_origen).
+# Lunes y jueves, después de la lectura de webs. «Run workflow» simula por defecto.
+on:
+  # TEMPORAL: simulación en la rama del PR para revisar una muestra antes de fusionar (se quita antes de fusionar).
+  push:
+    branches: [claude/project-thread-yvsfzx]
+    paths: [".github/workflows/logos-web-propia.yml", "v3/logo_web_propia.py"]
+  schedule:
+    - cron: "53 6 * * 1,4"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Solo buscar y enseñar los logos (hoja de revisión), sin guardar nada"
+        required: false
+        default: true
+        type: boolean
+      max_fichas:
+        description: "Máximo de fichas en esta tanda"
+        required: false
+        default: "300"
+        type: string
+      ids:
+        description: "IDs concretos separados por comas (vacío = las pendientes)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: logos-web-propia
+  cancel-in-progress: false
+
+jobs:
+  logos:
+    name: Buscar logotipos y completar fichas
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SIMULAR: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.simular)) && 'si' || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Pillow (reducir imágenes)
+        run: pip install --quiet "pillow>=10"
+      - name: Pruebas internas
+        run: python v3/logo_web_propia.py --self-test
+      - name: Simular (hoja de revisión, no guarda nada)
+        if: env.SIMULAR == 'si'
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IDS: ${{ inputs.ids }}
+          MAX: ${{ inputs.max_fichas || '120' }}
+        run: python v3/logo_web_propia.py --simular --max-fichas "$MAX" --ids "$IDS" --salida revision-logos
+      - name: Guardar hoja de revisión
+        if: always() && env.SIMULAR == 'si'
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-logos-${{ github.run_id }}
+          path: revision-logos
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Descargar y reducir logos
+        if: env.SIMULAR == 'no'
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IDS: ${{ inputs.ids }}
+          MAX: ${{ inputs.max_fichas || '300' }}
+        run: python v3/logo_web_propia.py --descargar --max-fichas "$MAX" --ids "$IDS"
+      - name: Guardar los logos en el repositorio
+        id: commit
+        if: env.SIMULAR == 'no'
+        run: |
+          git config user.name "xiclana-logos[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v3/logos
+          if git diff --cached --quiet; then
+            echo "nuevos=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git commit -m "Logotipos nuevos de fichas (desde su web propia)"
+          for intento in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep $((intento * 10))
+          done
+          echo "nuevos=si" >> "$GITHUB_OUTPUT"
+      - name: Publicar la web con los logos nuevos
+        if: steps.commit.outputs.nuevos == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run publicar-v3.yml --ref main
+          sleep 150
+      - name: Apuntar cada logo en su ficha (Supabase)
+        if: steps.commit.outputs.nuevos == 'si'
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python v3/logo_web_propia.py --aplicar logos-plan.json
+      - name: Resumen
+        if: always()
+        run: |
+          f=revision-logos/resultado.json; [ -f "$f" ] || f=logos-resultado.json
+          if [ -f "$f" ]; then
+            python - "$f" <<'PY'
+          import json, os, sys
+          r = json.load(open(sys.argv[1], encoding="utf-8"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Logotipos de fichas\n\n")
+              for k in ("pendientes_al_empezar", "fichas_leidas", "logos", "peso_total_bytes", "motivos"):
+                  f.write(f"- **{k}:** {r.get(k)}\n")
+          PY
+          fi
+      - name: Guardar informe
+        if: always() && env.SIMULAR == 'no'
+        uses: actions/upload-artifact@v4
+        with:
+          name: logos-${{ github.run_id }}
+          path: |
+            logos-plan.json
+            logos-resultado.json
+          if-no-files-found: ignore
+          retention-days: 30
