@@ -41,7 +41,7 @@ CARPETA_LOGOS = ROOT / "logos"
 CLAVE_ESTADO = "logos_web_propia"
 REINTENTO_DIAS = 60
 MAX_BYTES_IMAGEN = 1_500_000
-MAX_BYTES_SVG = 60_000
+MAX_BYTES_SVG = 400_000
 CAJA = (240, 120)  # doble de lo que se ve (120x60) para pantallas nítidas
 SECTORES = ("ocio", "negocio")
 
@@ -57,7 +57,7 @@ AJENOS = re.compile(
     r"michelin|soles[\s_-]*repsol|guia[\s_-]*repsol|award|premio|certific|sello|\biso[\s_-]?\d|"
     r"placeholder|default|dummy|blank|spinner|loading|lazy|pixel|spacer|1x1|"
     r"partner|sponsor|patrocin|colabora|cliente|marca[s]?[\s_-]*(?:que|con)|"
-    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital|gdpr|cookie|/plugins/|advantix")
+    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital|gdpr|cookie|/plugins/|advantix|composici[oó]n")
 TIPOS_ENTIDAD = re.compile(r"(?i)organization|business|restaurant|store|hotel|lodging|bar|cafe|shop|club|"
                            r"service|clinic|dentist|school|agency|establishment|place|brand")
 
@@ -219,7 +219,14 @@ def reducir(datos, tipo=""):
     """Devuelve (extension, bytes, es_claro) de una copia pequeña, o (None, motivo, False) si no vale."""
     cabeza = datos[:400].lstrip().lower()
     if "svg" in tipo or cabeza.startswith(b"<svg") or (cabeza.startswith(b"<?xml") and b"<svg" in datos[:2000].lower()):
-        return ("svg", datos, False) if es_svg_seguro(datos) else (None, "svg_no_seguro_o_grande", False)
+        # 11-dic: un SVG blanco no se distingue por el nombre; se pasa a imagen y se trata como las demás.
+        if not es_svg_seguro(datos):
+            return None, "svg_no_seguro_o_grande", False
+        try:
+            import cairosvg
+            datos = cairosvg.svg2png(bytestring=datos, output_width=CAJA[0] * 2, unsafe=False)
+        except Exception:
+            return None, "svg_no_se_puede_dibujar", False
     try:
         from PIL import Image
     except ImportError:  # pragma: no cover
@@ -308,8 +315,6 @@ def buscar_logo(ficha):
             descartes.append({"url": url, "motivo": motivo})
             continue
         ext, contenido, claro = reducir(datos, tipo_img)
-        if ext == "svg":
-            claro = bool(re.search(r"(?i)blanc|white|claro|negativ", urllib.parse.unquote(url)))
         if not ext:
             descartes.append({"url": url, "motivo": contenido})
             continue
@@ -436,6 +441,9 @@ def self_test():
     assert es_svg_seguro(b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>')
     assert not es_svg_seguro(b'<svg onload="alert(1)"></svg>')
     assert not es_svg_seguro(b'<svg><script>x</script></svg>')
+    ext, _d, claro = reducir(b'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><rect x="120" y="30" width="170" height="40" fill="#fff"/><circle cx="50" cy="50" r="40" fill="#eee"/></svg>', "image/svg+xml")
+    assert ext == "webp" and claro is True, (ext, claro)
+    assert candidatos('<header><img class="logo" src="/up/composicion-logos-blanco-90.png"></header>', "https://e.es/", "Esencia", "e.es") == []
     from PIL import Image, ImageDraw
     def png(w, h, dibujar=True):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
