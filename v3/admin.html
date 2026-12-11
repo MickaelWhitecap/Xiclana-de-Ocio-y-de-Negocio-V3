@@ -63,6 +63,13 @@ h3{color:var(--acc)}
 .counter-grid button.tile strong{display:block;font-size:1.35rem}.counter-grid button.tile small{display:block;color:var(--mut)}
 .queue-actions{border-top:1px solid var(--bd);padding-top:.9rem}
 #list .more{margin-top:.3rem}
+/* Pestañas: un apartado por pestaña; la elegida se recuerda en la dirección (#fichas, #anuncios…). */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:.4rem;background:var(--card);border:1.5px solid var(--tit);border-radius:14px;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px #0002}
+.tabs .tab{background:transparent;color:var(--ink);border:1px solid var(--bd);padding:.5rem .85rem;font-weight:700;border-radius:9px}
+.tabs .tab:hover{border-color:var(--acc)}
+.tabs .tab[aria-selected="true"]{background:var(--btn);color:#fff;border-color:var(--btn);box-shadow:inset 0 -3px 0 var(--tit-bar)}
+.tab-badge{display:inline-block;min-width:1.4em;margin-left:.4rem;padding:0 .4em;border-radius:99px;background:var(--tit-bar);color:#172f42;font-size:.78rem;line-height:1.5;text-align:center}
+@media(max-width:760px){.tabs{gap:.3rem;padding:.3rem;position:static}.tabs .tab{padding:.45rem .6rem;font-size:.9rem;flex:1 1 auto}}
 </style>
 <style id="banner-vista-previa">
 /* Vista previa del Espacio 3 en Administración: mismo diseño que la web pública */
@@ -100,15 +107,16 @@ h3{color:var(--acc)}
 </form></section>
 <section id="app" class="hidden">
 <div class="panel topline"><div><strong id="who"></strong><div class="muted">Las fichas verificadas se guardan en la base de datos y prevalecen sobre los datos automáticos.</div></div><button id="new-record">＋ Nueva ficha</button></div>
-<section class="panel" id="today-panel">
+<nav class="tabs" id="admin-tabs" role="tablist" aria-label="Apartados de la administración"><button type="button" role="tab" class="tab" id="tab-resumen" data-tab="resumen" aria-selected="false">Resumen<span class="tab-badge hidden" data-badge="resumen"></span></button><button type="button" role="tab" class="tab" id="tab-fichas" data-tab="fichas" aria-selected="false">Editar fichas<span class="tab-badge hidden" data-badge="fichas"></span></button><button type="button" role="tab" class="tab" id="tab-duplicados" data-tab="duplicados" aria-selected="false">Duplicados<span class="tab-badge hidden" data-badge="duplicados"></span></button><button type="button" role="tab" class="tab" id="tab-candidatas" data-tab="candidatas" aria-selected="false">Candidatas y propuestas<span class="tab-badge hidden" data-badge="candidatas"></span></button><button type="button" role="tab" class="tab" id="tab-anuncios" data-tab="anuncios" aria-selected="false">Anuncios<span class="tab-badge hidden" data-badge="anuncios"></span></button><button type="button" role="tab" class="tab" id="tab-agenda" data-tab="agenda" aria-selected="false">Agenda<span class="tab-badge hidden" data-badge="agenda"></span></button><button type="button" role="tab" class="tab" id="tab-categorias" data-tab="categorias" aria-selected="false">Categorías<span class="tab-badge hidden" data-badge="categorias"></span></button><button type="button" role="tab" class="tab" id="tab-papelera" data-tab="papelera" aria-selected="false">Papelera<span class="tab-badge hidden" data-badge="papelera"></span></button></nav>
+<section class="panel" id="today-panel" data-tab-panel="resumen">
  <div class="topline"><div><h2 style="margin:.2rem 0">Resumen del día</h2><div class="muted">Lo que pide atención hoy. Pulsa una cifra para ir a su apartado.</div></div></div>
  <div id="today-summary" class="counter-grid"><span class="muted">Cargando…</span></div>
 </section>
-<section class="panel" id="queue-panel" style="margin-bottom:.6rem">
+<section class="panel" id="queue-panel" style="margin-bottom:.6rem" data-tab-panel="fichas">
  <div class="topline"><div><h2 style="margin:.2rem 0">Editar y verificar fichas</h2><div class="muted">Busca cualquier ficha para modificarla, o usa los filtros como cola de trabajo: abre una, compruébala y pulsa «Verificada y siguiente» o «Dudosa y siguiente». La siguiente se abre sola.</div></div><div id="queue-progress" class="queue-progress"></div></div>
 </section>
 <datalist id="category-options"></datalist>
-<div class="grid">
+<div class="grid" data-tab-panel="fichas">
 <aside class="panel"><label for="search">Buscar por nombre, categoría o dirección</label><input id="search" type="search" placeholder="Ej. restaurante, calle…">
 <div class="queue-filters">
  <div><label for="q-estado">Estado</label><select id="q-estado"><option value="pendiente">Sin verificar</option><option value="">Todas</option><option value="verificada">Verificadas</option><option value="insuficiente">Datos dudosos</option></select></div>
@@ -158,12 +166,12 @@ h3{color:var(--acc)}
 <div id="empty-editor" class="muted">Elige una ficha de la lista o pulsa «Nueva ficha».</div>
 </section>
 </div>
-<section class="panel" id="counter-panel">
+<section class="panel" id="counter-panel" data-tab-panel="resumen">
  <div class="topline"><div><h2 style="margin:.2rem 0">Contador de datos de las fichas</h2><div class="muted">Mide cuántos de los 7 datos útiles (dirección, teléfono, correo, web, horario, descripción y redes sociales) tienen las fichas activas, comparado con la línea base del <span id="counter-base-date"></span>.</div></div><button id="counter-download" type="button" class="secondary">Descargar CSV de hoy</button></div>
  <div id="counter-summary" class="counter-grid"></div>
  <div style="overflow-x:auto"><table id="counter-table" class="counter-table"><thead><tr><th scope="col">Dato</th><th scope="col">Fichas con el dato</th><th scope="col">%</th><th scope="col">Línea base</th><th scope="col">Evolución</th></tr></thead><tbody></tbody></table></div>
 </section>
-<section class="panel">
+<section class="panel" id="categories-panel" data-tab-panel="categorias">
 <div class="topline"><div><h2 style="margin:.2rem 0">Categorías</h2><div class="muted">Crea categorías propias para organizar fichas manuales. Solo aparecerán en la web cuando haya al menos una ficha en ellas.</div></div></div>
 <form id="category-form" class="fields" style="margin-top:.8rem">
 <div><label for="category-name">Nueva categoría</label><input id="category-name" maxlength="100" placeholder="Parking, Camping…" required></div>
@@ -174,7 +182,7 @@ h3{color:var(--acc)}
 </section>
 
 
-<section class="panel" id="advertising-panel">
+<section class="panel" id="advertising-panel" data-tab-panel="anuncios">
  <div class="topline"><div><h2 style="margin:.2rem 0">Gestión de los tres espacios publicitarios</h2><div class="muted">Cada espacio se administra por separado. Solo las campañas activas y dentro de sus fechas se mostrarán en la web pública.</div></div><button type="button" id="ads-refresh" class="secondary">Actualizar espacios</button></div>
  <div class="grid" style="margin-top:1rem">
   <section class="panel" style="margin:0;background:var(--soft)"><h3>Espacio 1 · Patrocinador principal</h3><form class="fields ad-form" data-slot="1">
@@ -217,13 +225,13 @@ h3{color:var(--acc)}
  <p class="muted">El texto gancho debe ser corto; la promoción describe el beneficio concreto. El estado «Activo» no publica la campaña fuera de las fechas indicadas.</p>
 </section>
 
-<section class="panel" id="ad-history-panel">
+<section class="panel" id="ad-history-panel" data-tab-panel="anuncios">
  <div class="topline"><div><h2 style="margin:.2rem 0">Historial de anuncios publicados</h2><div class="muted">Cada anuncio que se publica queda guardado aquí. Pulsa «Volver a publicar» para cargarlo en su espacio, revisa las fechas y pulsa «Guardar».</div></div>
  <div class="actions" style="margin:0"><select id="hist-slot" aria-label="Espacio"><option value="">Todos los espacios</option><option value="3">Espacio 3 · Banner superior</option><option value="1">Espacio 1 · Patrocinador principal</option><option value="2">Espacio 2 · Oferta destacada</option></select></div></div>
  <div id="hist-list" class="hist-list"></div>
 </section>
 
-<section class="panel" id="stats-panel">
+<section class="panel" id="stats-panel" data-tab-panel="anuncios">
  <div class="topline"><div><h2 style="margin:.2rem 0">Visitas y resultados de los anuncios</h2><div class="muted">Cifras anónimas, sin cookies: la web solo suma contadores por día. Úsalas para enseñar a los anunciantes cuánta gente ve su anuncio.</div></div>
  <div class="actions" style="margin:0"><select id="stats-days" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select><button type="button" id="stats-refresh" class="secondary">Actualizar cifras</button></div></div>
  <div class="counter-grid" id="stats-summary"></div>
@@ -231,7 +239,7 @@ h3{color:var(--acc)}
  <p class="muted" id="stats-note">Las cifras empiezan a contar desde el día en que se publicó este contador.</p>
 </section>
 
-<section class="panel" id="events-panel">
+<section class="panel" id="events-panel" data-tab-panel="agenda">
  <div class="topline"><div><h2 style="margin:.2rem 0">Agenda de eventos</h2><div class="muted">Los eventos publicados salen en la portada de la web hasta el día después de terminar. Escribe el texto con tus palabras: no copies textos ni carteles de otras webs sin permiso.</div></div>
  <div class="actions" style="margin:0"><button type="button" id="events-new" class="secondary">＋ Nuevo evento</button></div></div>
  <form id="event-form" class="fields hidden" style="margin:.8rem 0">
@@ -253,7 +261,7 @@ h3{color:var(--acc)}
  <p class="muted" id="events-note"></p>
 </section>
 
-<section class="panel" id="duplicates-panel">
+<section class="panel" id="duplicates-panel" data-tab-panel="duplicados">
  <div class="topline"><div><h2 style="margin:.2rem 0">Fichas duplicadas</h2><div class="muted">Parejas que el vigilante cree que son el mismo negocio. Elige qué ficha se queda y pulsa «Fusionar», o «Son distintas» si no lo son (ya no volverán a salir). Las fusiones se pueden deshacer.</div></div><button id="dup-refresh" type="button" class="secondary">Actualizar</button></div>
  <div class="queue-filters" style="margin-top:.6rem"><div><label for="dup-clase">Mostrar</label><select id="dup-clase"><option value="casi seguro">Casi seguras</option><option value="probable">Probables</option><option value="dudoso">Dudosas</option><option value="">Todas</option></select></div></div>
  <div id="dup-summary" class="muted" style="margin:.5rem 0"></div>
@@ -261,22 +269,22 @@ h3{color:var(--acc)}
  <div id="dup-list"><span class="muted">Cargando parejas…</span></div>
 </section>
 
-<section class="panel" id="trash-panel">
+<section class="panel" id="trash-panel" data-tab-panel="papelera">
 <div class="topline"><div><h2 style="margin:.2rem 0">Papelera de fichas</h2><div class="muted">Las fichas eliminadas se conservan aquí y se pueden restaurar sin reconstruirlas.</div></div><button id="trash-refresh" type="button" class="secondary">Actualizar papelera</button></div>
 <div id="trash-list" style="margin-top:.7rem"><span class="muted">Cargando papelera…</span></div>
 </section>
 
-<section class="panel" id="address-proposals-panel">
+<section class="panel" id="address-proposals-panel" data-tab-panel="candidatas">
  <div class="topline"><div><h2 style="margin:.2rem 0">Propuestas de direcciones OSM</h2><div class="muted">Sugerencias para fichas existentes. Solo se aplican con tu aprobación y nunca sustituyen una dirección ya registrada.</div></div><button id="address-proposals-refresh" type="button" class="secondary">Actualizar direcciones</button></div>
  <div id="address-proposals-list" style="margin-top:.7rem"><span class="muted">Cargando propuestas de direcciones…</span></div>
 </section>
 
-<section class="panel" id="automatic-candidates-panel">
+<section class="panel" id="automatic-candidates-panel" data-tab-panel="candidatas">
  <div class="topline"><div><h2 style="margin:.2rem 0">Candidatas automáticas de OpenStreetMap</h2><div class="muted">No se publican solas. Revisa los datos y pulsa «Aprobar y publicar» solo cuando correspondan a un establecimiento o lugar real y distinto.</div></div><button id="automatic-candidates-refresh" type="button" class="secondary">Actualizar candidatas</button></div>
  <div id="automatic-candidates-list" style="margin-top:.7rem"><span class="muted">Cargando candidatas…</span></div>
 </section>
 
-<section class="panel" id="proposals-panel">
+<section class="panel" id="proposals-panel" data-tab-panel="candidatas">
  <div class="topline"><div><h2 style="margin:.2rem 0">Fichas provisionales</h2><div class="muted">Registra negocios y lugares de ocio como propuestas privadas. Solo pasan a la web pública cuando las apruebas.</div></div><button id="proposal-refresh" type="button" class="secondary">Actualizar propuestas</button></div>
  <form id="proposal-form" class="fields" style="margin-top:.8rem">
   <div><label for="pr-n">Nombre del establecimiento o lugar *</label><input id="pr-n" maxlength="180" required placeholder="Nombre del negocio o lugar de ocio"></div>
@@ -311,6 +319,19 @@ h3{color:var(--acc)}
 (function(){const btn=document.getElementById("theme-toggle"),root=document.documentElement;
  function paint(){const dark=root.dataset.theme==="dark";btn.textContent=dark?"☀️ Modo día":"🌙 Modo noche";btn.setAttribute("aria-pressed",String(dark));btn.title=dark?"Cambiar a fondo claro":"Cambiar a fondo oscuro"}
  btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("admin-theme",root.dataset.theme)}catch(e){}paint()});paint()})();
+</script>
+<script>
+/* Pestañas de la administración: muestra solo los apartados de la pestaña elegida y la recuerda en la dirección. */
+(function(){const NOMBRES=["resumen","fichas","duplicados","candidatas","anuncios","agenda","categorias","papelera"];
+ function elegida(){const h=decodeURIComponent((location.hash||"").slice(1));return NOMBRES.includes(h)?h:"resumen"}
+ function mostrar(n){document.querySelectorAll("[data-tab-panel]").forEach(el=>el.classList.toggle("hidden",el.dataset.tabPanel!==n));
+  document.querySelectorAll("#admin-tabs .tab").forEach(b=>{const on=b.dataset.tab===n;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1})}
+ window.abrirPestana=function(n){if(!NOMBRES.includes(n))return;if(elegida()!==n)history.replaceState(null,"","#"+n);mostrar(n)};
+ window.marcarPestana=function(n,num){const b=document.querySelector('[data-badge="'+n+'"]');if(!b)return;const v=Number(num)||0;b.textContent=v>999?"999+":v.toLocaleString("es-ES");b.classList.toggle("hidden",!v)};
+ const nav=document.getElementById("admin-tabs");
+ nav.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;abrirPestana(b.dataset.tab);window.scrollTo({top:0})});
+ nav.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=NOMBRES.indexOf(elegida()),j=(i+(e.key==="ArrowRight"?1:-1)+NOMBRES.length)%NOMBRES.length;abrirPestana(NOMBRES[j]);document.getElementById("tab-"+NOMBRES[j]).focus()});
+ window.addEventListener("hashchange",()=>mostrar(elegida()));mostrar(elegida())})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
 <script src="./supabase-config.js"></script>
@@ -404,7 +425,7 @@ function dupCard(pair){
   const dl=document.createElement("dl");
   const rows=x?[["Fuente",FUENTES[fuenteDe(x)]||fuenteDe(x)],["Estado",({verificada:"Verificada",pendiente:"Pendiente",insuficiente:"Datos dudosos"}[x.estado_verificacion||"pendiente"]||"Pendiente")+(x.posible_duplicado_de?" · oculta por posible duplicado":"")],["Categoría",x.c],["Dirección",x.a],["Teléfono",x.p],["Correo",x.e],["Web",x.w],["Horario",x.h],["Datos útiles",visitorCompleteness(x)+"/7"]]:[["Id",id]];
   rows.forEach(([k,v])=>{if(v===undefined||v===null||String(v).trim()==="")v="—";const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=String(v);dl.append(dt,dd)});col.append(dl);
-  if(x){const open=document.createElement("button");open.type="button";open.className="secondary";open.style.cssText="margin-top:.5rem;padding:.35rem .7rem";open.textContent="Abrir ficha";open.onclick=()=>{selectItem(id);$("#queue-panel").scrollIntoView({behavior:"smooth"})};col.append(open)}
+  if(x){const open=document.createElement("button");open.type="button";open.className="secondary";open.style.cssText="margin-top:.5rem;padding:.35rem .7rem";open.textContent="Abrir ficha";open.onclick=()=>{selectItem(id);abrirPestana("fichas");$("#queue-panel").scrollIntoView({behavior:"smooth"})};col.append(open)}
   cols.append(col);
  });
  Object.entries(colEls).forEach(([k,el])=>el.classList.toggle("keep",k===keep));
@@ -558,7 +579,7 @@ function renderQueueProgress(items){
  root.append(t,bar,sm);
 }
 const summaryCounts={};
-function goToQueue(estado){const sel=$("#q-estado");if(sel&&estado!==undefined){sel.value=estado;queueLimit=QUEUE_PAGE;saveQueueFilters();refreshList()}$("#queue-panel").scrollIntoView({behavior:"smooth",block:"start"})}
+function goToQueue(estado){const sel=$("#q-estado");if(sel&&estado!==undefined){sel.value=estado;queueLimit=QUEUE_PAGE;saveQueueFilters();refreshList()}abrirPestana("fichas");$("#queue-panel").scrollIntoView({behavior:"smooth",block:"start"})}
 function renderSummary(){
  const root=$("#today-summary");if(!root||!user)return;const items=visibleItems||[];const hoy=localDateInput(),en30=new Date(Date.now()+30*864e5);const lim=en30.getFullYear()+"-"+String(en30.getMonth()+1).padStart(2,"0")+"-"+String(en30.getDate()).padStart(2,"0");
  const pend=items.filter(x=>estadoDe(x)==="pendiente").length,dud=items.filter(x=>estadoDe(x)==="insuficiente").length,ver=items.filter(x=>estadoDe(x)==="verificada"&&localDay(x.verified_at)===hoy).length;
@@ -567,10 +588,11 @@ function renderSummary(){
  const tiles=[["Fichas por verificar",fmt(pend),"Abrir la cola",()=>goToQueue("pendiente")],
   ["Verificadas hoy",fmt(ver),"Ver las verificadas",()=>goToQueue("verificada")],
   ["Datos dudosos",fmt(dud),"Revisarlas",()=>goToQueue("insuficiente")],
-  ["Propuestas de negocios",fmt(summaryCounts.propuestas),"Pendientes de aprobar",()=>$("#proposals-panel").scrollIntoView({behavior:"smooth"})],
-  ["Candidatas OSM",fmt(summaryCounts.candidatas),"Sin resolver",()=>$("#automatic-candidates-panel").scrollIntoView({behavior:"smooth"})],
-  ["Posibles duplicados",fmt(summaryCounts.duplicados),"Parejas por revisar",()=>$("#duplicates-panel").scrollIntoView({behavior:"smooth"})],
-  ["Eventos próximos",fmt(prox),"En los próximos 30 días",()=>$("#events-panel").scrollIntoView({behavior:"smooth"})]];
+  ["Propuestas de negocios",fmt(summaryCounts.propuestas),"Pendientes de aprobar",()=>{abrirPestana("candidatas");$("#proposals-panel").scrollIntoView({behavior:"smooth"})}],
+  ["Candidatas OSM",fmt(summaryCounts.candidatas),"Sin resolver",()=>{abrirPestana("candidatas");$("#automatic-candidates-panel").scrollIntoView({behavior:"smooth"})}],
+  ["Posibles duplicados",fmt(summaryCounts.duplicados),"Parejas por revisar",()=>{abrirPestana("duplicados");$("#duplicates-panel").scrollIntoView({behavior:"smooth"})}],
+  ["Eventos próximos",fmt(prox),"En los próximos 30 días",()=>{abrirPestana("agenda");$("#events-panel").scrollIntoView({behavior:"smooth"})}]];
+ marcarPestana("candidatas",(summaryCounts.propuestas||0)+(summaryCounts.candidatas||0));marcarPestana("duplicados",summaryCounts.duplicados||0);marcarPestana("fichas",pend);
  root.replaceChildren(...tiles.map(([label,value,note,go])=>{const b=document.createElement("button");b.type="button";b.className="tile";const sm=document.createElement("small"),st=document.createElement("strong"),n=document.createElement("small");sm.textContent=label;st.textContent=value;n.textContent=note;b.append(sm,st,n);b.onclick=go;return b}));
 }
 function refreshList(){
@@ -1406,7 +1428,7 @@ restoreQueueFilters();
 $("#q-reset").onclick=()=>{$("#search").value="";QUEUE_FILTERS.forEach(id=>{const el=document.getElementById(id);el.value=id==="q-estado"?"":(id==="q-orden"?"facil":"")});$("#q-contacto").checked=false;queueLimit=QUEUE_PAGE;saveQueueFilters();refreshList()};
 $("#save-button").addEventListener("click",()=>{queueNextAfterSave=undefined});
 $("#q-verify-next").onclick=()=>saveAndNext("verificada");$("#q-doubt-next").onclick=()=>saveAndNext("insuficiente");
-$("#q-skip").onclick=()=>{const next=nextQueueId(selectedId);if(next){selectItem(next);$("#form-title").scrollIntoView({behavior:"smooth",block:"start"})}else message("No hay más fichas con estos filtros.")};$("#new-record").onclick=startNew;$("#cancel").onclick=cancelEdit;$("#dup-refresh").onclick=async()=>{try{await loadData();message("Lista de duplicados actualizada.","ok")}catch(err){message("No se pudo actualizar: "+err.message,"error")}};$("#dup-clase").onchange=()=>{dupShown=20;renderDuplicates()};$("#trash-refresh").onclick=async()=>{try{await loadData();message("Papelera actualizada.","ok")}catch(err){message("No se pudo actualizar la papelera: "+err.message,"error")}};
+$("#q-skip").onclick=()=>{const next=nextQueueId(selectedId);if(next){selectItem(next);$("#form-title").scrollIntoView({behavior:"smooth",block:"start"})}else message("No hay más fichas con estos filtros.")};$("#new-record").onclick=()=>{abrirPestana("fichas");startNew()};$("#cancel").onclick=cancelEdit;$("#dup-refresh").onclick=async()=>{try{await loadData();message("Lista de duplicados actualizada.","ok")}catch(err){message("No se pudo actualizar: "+err.message,"error")}};$("#dup-clase").onchange=()=>{dupShown=20;renderDuplicates()};$("#trash-refresh").onclick=async()=>{try{await loadData();message("Papelera actualizada.","ok")}catch(err){message("No se pudo actualizar la papelera: "+err.message,"error")}};
  $("#delete-button").onclick=async()=>{
   if(!user||!selectedId||String(selectedId).startsWith("new:"))return;
   const item=effectiveItems().find(x=>x.id===selectedId);if(!item)return;
