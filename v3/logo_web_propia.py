@@ -57,7 +57,7 @@ AJENOS = re.compile(
     r"michelin|soles[\s_-]*repsol|guia[\s_-]*repsol|award|premio|certific|sello|\biso[\s_-]?\d|"
     r"placeholder|default|dummy|blank|spinner|loading|lazy|pixel|spacer|1x1|"
     r"partner|sponsor|patrocin|colabora|cliente|marca[s]?[\s_-]*(?:que|con)|"
-    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital|gdpr|cookie|/plugins/|advantix|composici[oó]n")
+    r"logo[\s_-]*(?:footer|pie)|footer[\s_-]*logo|kit_digital|gdpr|cookie|/plugins/|advantix|composici[oó]n|opiniones|verificad|skeepers|rese[ñn]as|reviews?\b")
 TIPOS_ENTIDAD = re.compile(r"(?i)organization|business|restaurant|store|hotel|lodging|bar|cafe|shop|club|"
                            r"service|clinic|dentist|school|agency|establishment|place|brand")
 
@@ -197,12 +197,21 @@ def candidatos(cuerpo_html, url_base, nombre="", host=""):
         return re.search(r"(?i)logo|brand|marca|emblem|isotipo|site-?title|custom-logo", i["src"] + " " + i["alt"] + " " + i["contexto"])
     buenas = [(puntos(i), i["orden"], i) for i in lector_html.imagenes]
     buenas = [x for x in buenas if (x[0] >= 3 and dice_logo(x[2])) or x[0] >= 5]
-    for _p, _o, img in sorted(buenas, key=lambda x: (-x[0], x[1]))[:3]:
+    # Fuertes: el archivo o su texto alternativo dicen «logo» o el nombre del negocio. Las demás
+    # (solo el contenedor lo dice) van detrás del icono de la web (11-dic: «adtab.png» en Garola).
+    def fuerte(i):
+        t = rad.norm(i["alt"] + " " + urllib.parse.unquote(i["src"]))
+        return bool(re.search(r"logo|brand|marca|isotipo", t) or any(c in t for c in claves)
+                    or (len(dominio) >= 4 and dominio in t.replace(" ", "")))
+    elegidas = [x[2] for x in sorted(buenas, key=lambda x: (-x[0], x[1]))[:3]]
+    for img in [i for i in elegidas if fuerte(i)]:
         añadir(img["src"], "imagen_logo_portada")
     iconos = sorted(lector_html.iconos, key=lambda i: ("apple-touch" not in i["rel"], -_mayor_tamano(i["sizes"])))
     for ico in iconos:
         if "apple-touch" in ico["rel"] or _mayor_tamano(ico["sizes"]) >= 96:
             añadir(ico["href"], "icono_web")
+    for img in [i for i in elegidas if not fuerte(i)]:
+        añadir(img["src"], "imagen_logo_portada")
     return salida
 
 
@@ -247,7 +256,7 @@ def reducir(datos, tipo=""):
     w, h = im.size
     if max(w, h) < 48 or min(w, h) < 16:
         return None, "imagen_demasiado_pequena", False
-    if not (1 / 6 <= w / h <= 6):
+    if not (1 / 6 <= w / h <= 9):  # los logotipos de solo letras son muy apaisados
         return None, "proporcion_rara", False
     muestra = im.copy()
     muestra.thumbnail((64, 64))
@@ -456,7 +465,11 @@ def self_test():
     assert ext == "webp" and len(datos) < 12_000 and not claro
     assert Image.open(io.BytesIO(datos)).size[0] <= CAJA[0]
     assert reducir(png(20, 20))[:2] == (None, "imagen_demasiado_pequena")
-    assert reducir(png(900, 60))[:2] == (None, "proporcion_rara")
+    assert reducir(png(1200, 60))[:2] == (None, "proporcion_rara")
+    assert reducir(png(700, 100))[0] == "webp"  # logotipo de letras (Generali, Garola)
+    lista = candidatos('<head><link rel="apple-touch-icon" href="/a.png"></head><header class="logo"><a href="/"><img src="/img/adtab.png"></a></header>', "https://garola.com/", "Garola", "garola.com")
+    assert [u for u, _o in lista] == ["https://garola.com/a.png", "https://garola.com/img/adtab.png"], lista
+    assert candidatos('<header><img class="logo" src="/i/OpinionesVerificadas-Logo.svg"></header>', "https://g.es/", "G", "g.es") == []
     assert reducir(png(200, 200, dibujar=False))[:2] == (None, "imagen_transparente")
     assert reducir(b"<html>no</html>")[:2] == (None, "no_es_imagen")
     # Logo blanco sobre transparente (11-dic: «logo-blanco.png»): se marca como claro.
