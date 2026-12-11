@@ -903,11 +903,37 @@ function hueco(){const k=(DEST&&DEST.contacto)||"";const c=el("div","sp libre");
 function pintarDest(){const a=activos().map((d,i)=>({d,l:d.lado?String(d.lado).toLowerCase()[0]:(i%2?"d":"i")}));
 ["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k);m.slice(0,1).forEach(x=>box.append(tarjetaSp(x.d)));if(k==="i"){const img=el("img","espacio1-foto");img.src="espacio-1-flamenca.webp?v=20261119";img.width=840;img.height=1126;img.decoding="async";img.alt="Figura flamenca del Centro de Interpretación del Vino y la Sal de Chiclana";img.loading="lazy";box.append(img)}if(!m.length){const q=hueco();if(q)box.append(q)}});
 const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;pintarBanner(a.find(x=>x.l==="b"));a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=3&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
+/* Funde con el banner el fondo liso de un logotipo (p. ej. un JPG con fondo gris claro):
+   rellena desde los bordes los píxeles del color del fondo y los vuelve transparentes.
+   Si la imagen ya es transparente, no tiene fondo uniforme o el servidor no permite leerla, se deja tal cual. */
+function fundirFondoLogo(im,url){
+ const sinCambios=()=>{im.removeAttribute("crossorigin");im.onerror=null;im.onload=null;im.src=url};
+ im.crossOrigin="anonymous";im.onerror=sinCambios;
+ im.onload=()=>{im.onload=null;im.onerror=null;try{
+  const W0=im.naturalWidth,H0=im.naturalHeight;if(!W0||!H0)return;
+  const k=Math.min(1,600/Math.max(W0,H0)),W=Math.round(W0*k),H=Math.round(H0*k);
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");g.drawImage(im,0,0,W,H);
+  const id=g.getImageData(0,0,W,H),px=id.data;
+  const esq=[0,W-1,(H-1)*W,H*W-1].map(i=>[px[i*4],px[i*4+1],px[i*4+2],px[i*4+3]]);
+  if(esq.some(c=>c[3]<230))return;
+  const bg=[0,1,2].map(j=>esq.reduce((s,c)=>s+c[j],0)/4);
+  const dist=i=>Math.max(Math.abs(px[i*4]-bg[0]),Math.abs(px[i*4+1]-bg[1]),Math.abs(px[i*4+2]-bg[2]));
+  if(esq.some((c,n)=>dist([0,W-1,(H-1)*W,H*W-1][n])>28))return;
+  const T1=34,T2=72,vis=new Uint8Array(W*H),q=new Int32Array(W*H);let a=0,b=0;
+  const meter=i=>{if(!vis[i]){vis[i]=1;if(dist(i)<T2)q[b++]=i}};
+  for(let x=0;x<W;x++){meter(x);meter((H-1)*W+x)}for(let y=0;y<H;y++){meter(y*W);meter(y*W+W-1)}
+  while(a<b){const i=q[a++],d=dist(i);
+   px[i*4+3]=d<=T1?0:Math.round(px[i*4+3]*(d-T1)/(T2-T1));
+   if(d>T1)continue;const x=i%W;
+   if(x>0)meter(i-1);if(x<W-1)meter(i+1);if(i>=W)meter(i-W);if(i<W*(H-1))meter(i+W)}
+  g.putImageData(id,0,0);im.src=cv.toDataURL("image/png");
+ }catch(e){}};
+ im.src=url}
 function pintarBanner(x){const box=$("#banner-sup");if(!box)return;box.textContent="";const d=x&&x.d;
  const c=el("div","bs"),t=el("div","bs-txt"),a=el("div","bs-a"),ok=u=>u&&/^https?:\/\//i.test(u);
  c.insertAdjacentHTML("afterbegin",'<svg class="bs-olas" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 95 Q50 55 100 95 T200 95 T300 95 T400 95" fill="none" stroke="#fff" stroke-width="6"/></svg>');
  if(d){c.dataset.slot=3;
-  if(ok(d.imagen)){const im=el("img","bs-logo");im.src=d.imagen;im.alt="Logotipo de "+(d.n||"anunciante");im.decoding="async";c.append(im)}else c.append(el("div","bs-ic","⭐"));
+  if(ok(d.imagen)){const im=el("img","bs-logo");im.alt="Logotipo de "+(d.n||"anunciante");im.decoding="async";fundirFondoLogo(im,d.imagen);c.append(im)}else c.append(el("div","bs-ic","⭐"));
   t.append(el("div","bs-tag","Publicidad · Recomendado"),el("h3","",d.n));if(d.lema)t.append(el("p","",d.lema));if(d.promo)t.append(el("span","bs-of",String(d.promo)));
   if(ok(d.w)){const l=el("a","b1","Ver más →");l.href=d.w;l.target="_blank";l.rel="noopener sponsored";a.append(l)}
   if(d.p){const n=String(d.p).split(/[;,\/]/)[0].replace(/[^\d+]/g,""),l=el("a","b2","📞 Llamar");l.href="tel:"+(/^\d{9}$/.test(n)?"+34"+n:n);a.append(l)}}
