@@ -1,0 +1,1422 @@
+{
+  "pendientes_al_empezar": 542,
+  "fichas_leidas": 120,
+  "logos": 93,
+  "peso_total_bytes": 734032,
+  "motivos": {
+    "candidatos_descartados": 11,
+    "logo_encontrado": 93,
+    "sin_logo_en_portada": 12,
+    "error": 2,
+    "robots_no_permite": 2
+  },
+  "detalle": [
+    {
+      "id": "detector:ChIJ1wDzApgzDA0Rv6axwJ8BXQo",
+      "nombre": "El Farito",
+      "web": "https://restaurantefarito.es/",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://static.wixstatic.com/media/d16366_2102b989067541f08375ce40a92d958f~mv2.png/v1/fill/w_168,h_187,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20BLANCO%20TRANSAPARENTE.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_2102b989067541f08375ce40a92d958f%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/d16366_2102b989067541f08375ce40a92d958f%7Emv2.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_2102b989067541f08375ce40a92d958f%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/d16366_2102b989067541f08375ce40a92d958f%7Emv2.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "detector:ChIJ33rMj2UzDA0Ro0AoFwBlBsk",
+      "nombre": "Don Bigote Gastrobar",
+      "web": "https://donbigotegastrobar.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJ33rMj2UzDA0Ro0AoFwBlBsk-aa3cea.svg",
+      "origen": "datos_estructurados",
+      "url": "https://donbigotegastrobar.com/wp-content/uploads/2026/08/db-logo-teal.svg",
+      "pagina": "https://donbigotegastrobar.com/",
+      "peso": 18762
+    },
+    {
+      "id": "detector:ChIJ66qqqk8xDA0RFWwtkwbnaNs",
+      "nombre": "Restaurante Cataria",
+      "web": "https://restaurantecataria.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJ66qqqk8xDA0RFWwtkwbnaNs-66c7e1-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://restaurantecataria.com/wp-content/uploads/2024/03/cataria-logo-blanco.png",
+      "pagina": "https://restaurantecataria.com/",
+      "peso": 3466
+    },
+    {
+      "id": "detector:ChIJDVnGcjIzDA0R7pvBcDYNN3s",
+      "nombre": "Hola India Restaurant",
+      "web": "https://holaindiachiclana.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJDVnGcjIzDA0R7pvBcDYNN3s-c6b05d.webp",
+      "origen": "icono_web",
+      "url": "https://www.holaindiachiclana.com/wp-content/uploads/2025/06/hola-indian.jpg",
+      "pagina": "https://www.holaindiachiclana.com/",
+      "peso": 6088
+    },
+    {
+      "id": "detector:ChIJfbNL6l41DA0RkNKGLhAfPS0",
+      "nombre": "Malavida",
+      "web": "https://malavidarestaurante.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJfbNL6l41DA0RkNKGLhAfPS0-c17a73.webp",
+      "origen": "datos_estructurados",
+      "url": "https://malavidarestaurante.com/wp-content/uploads/2025/10/Diseno-sin-titulo-36.png",
+      "pagina": "https://malavidarestaurante.com/",
+      "peso": 1354
+    },
+    {
+      "id": "detector:ChIJO2IDd2ozDA0R9zgjHzxZVkA",
+      "nombre": "All Stars Burger House",
+      "web": "https://allstarsburgerhouse.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJO2IDd2ozDA0R9zgjHzxZVkA-19cd02.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://allstarsburgerhouse.es/assets/img/logo-clean.webp",
+      "pagina": "https://allstarsburgerhouse.es/",
+      "peso": 8534
+    },
+    {
+      "id": "detector:ChIJSQsPsvE1DA0R_dLOaTKricw",
+      "nombre": "Don Gatto - Chiclana",
+      "web": "https://dongatto.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJSQsPsvE1DA0R_dLOaTKricw-04375f.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.dongatto.es/logo.png",
+      "pagina": "https://www.dongatto.es/",
+      "peso": 5300
+    },
+    {
+      "id": "detector:ChIJudjbJ1wzDA0R8T5ULCtjOvU",
+      "nombre": "Greda",
+      "web": "https://gredarestaurante.com/",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "detector:ChIJYzseXGkzDA0R3icpGwANp-A",
+      "nombre": "Wine not?",
+      "web": "https://winenotchiclana.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "detector_ChIJYzseXGkzDA0R3icpGwANp-A-1131a6-claro.webp",
+      "origen": "datos_estructurados",
+      "url": "https://winenotchiclana.com/wp-content/uploads/2025/07/favicon-winenot.png",
+      "pagina": "https://winenotchiclana.com/",
+      "peso": 3596
+    },
+    {
+      "id": "manual:31c1f6bb86109cb2cdd6",
+      "nombre": "Iglesia de San Juan Bautista",
+      "web": "https://www.iglesiamayor.com",
+      "motivo": "logo_encontrado",
+      "archivo": "manual_31c1f6bb86109cb2cdd6-a70575-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "http://www.iglesiamayor.com/wp-content/uploads/2021/04/logo-iglesia-mayorb.png",
+      "pagina": "https://www.iglesiamayor.com",
+      "peso": 2628
+    },
+    {
+      "id": "manual:3da1e819-76c4-4558-aeae-683988b300b0",
+      "nombre": "Centollo Dive",
+      "web": "https://centollodive.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "manual_3da1e819-76c4-4558-aeae-683988b30-87db49.webp",
+      "origen": "datos_estructurados",
+      "url": "https://centollodive.es/wp-content/uploads/2024/02/logo-centollo-black.png",
+      "pagina": "https://centollodive.es/",
+      "peso": 8988
+    },
+    {
+      "id": "manual:5f1945013854e4291e29",
+      "nombre": "Castillo de Sancti Petri",
+      "web": "https://www.elcastillodesanctipetri.com",
+      "motivo": "logo_encontrado",
+      "archivo": "manual_5f1945013854e4291e29-5d3f9b.webp",
+      "origen": "datos_estructurados",
+      "url": "https://elcastillodesanctipetri.com/wp-content/uploads/2026/02/cropped-favicon-el-castillo.png",
+      "pagina": "https://elcastillodesanctipetri.com/",
+      "peso": 9646
+    },
+    {
+      "id": "manual:68d63688-e0cc-4ce8-8d72-87935a367e03",
+      "nombre": "Actividades Náuticas Gurri",
+      "web": "https://actividadesnauticasgurri.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "manual_68d63688-e0cc-4ce8-8d72-87935a367-2a5763.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://actividadesnauticasgurri.com/images/logo.png",
+      "pagina": "https://actividadesnauticasgurri.com/",
+      "peso": 11488
+    },
+    {
+      "id": "manual:70302956-dd7d-420a-bce0-643bbbbdae61",
+      "nombre": "Eolo School",
+      "web": "https://eoloschool.es/",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://eoloschool.es/images/logo.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://eoloschool.es/images/logo.gif",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "manual:ff80d59d-caab-4e1a-b1d1-1a3b74b46af7",
+      "nombre": "Camping La Rana Verde",
+      "web": "https://www.campinglaranaverde.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "manual_ff80d59d-caab-4e1a-b1d1-1a3b74b46-cbca17-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.campinglaranaverde.com/wp-content/uploads/2022/03/logoSup.png",
+      "pagina": "https://www.campinglaranaverde.com/",
+      "peso": 10800
+    },
+    {
+      "id": "oficial:00840abca4a438b77e75",
+      "nombre": "Albarco.com",
+      "web": "https://www.albarco.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_00840abca4a438b77e75-a5ee7a.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.albarco.com/images/web/logo.png",
+      "pagina": "https://www.albarco.com",
+      "peso": 8868
+    },
+    {
+      "id": "oficial:05e7e2f7b1dc64d1d38b",
+      "nombre": "Hostal la Campa",
+      "web": "https://www.hostallacampa.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_05e7e2f7b1dc64d1d38b-02faa7.webp",
+      "origen": "icono_web",
+      "url": "https://hostallacampa.com/wp-content/uploads/2026/03/cropped-favicon-blanco-180x180.jpg",
+      "pagina": "https://hostallacampa.com/",
+      "peso": 712
+    },
+    {
+      "id": "oficial:06519928bdaee17a93a0",
+      "nombre": "Hotel Valentín Sancti Petri",
+      "web": "https://www.valentinsanctipetri.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_06519928bdaee17a93a0-a25025.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.valentinsanctipetri.com/content/imgsxml/config/logo-sanctipetri-home841.svg",
+      "pagina": "https://www.valentinsanctipetri.com/es/",
+      "peso": 7169
+    },
+    {
+      "id": "oficial:10ebce6a4de7b477302e",
+      "nombre": "La Estancia Golf Club",
+      "web": "https://www.golflaestancia.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://cdn.prod.website-files.com/602c65262931b4060daecf06/61a629f398e415672bc61f5f_golf_256.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "oficial:140aa95fd366376e93ae",
+      "nombre": "Cortijo los Gallos",
+      "web": "https://www.hotelcortijolosgallos.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_140aa95fd366376e93ae-5bde84.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.hotelcortijolosgallos.com/images/LogoHotelCabecera.jpg",
+      "pagina": "https://www.hotelcortijolosgallos.com",
+      "peso": 3958
+    },
+    {
+      "id": "oficial:1b562834bbb3ad3bb9a0",
+      "nombre": "Hotel Boutique Aromas de Mar",
+      "web": "https://www.hotelaromademar.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://irp.cdn-website.com/6a4a9d87/dms3rep/multi/logo-f6cc147188+%281%29.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6a4a9d87/dms3rep/multi/opt/LOGOTIPO_-_sin_estrellas-apaisado-removebg-preview-1920w.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6a4a9d87/dms3rep/multi/opt/LOGOTIPO_-_sin_estrellas-apaisado-removebg-preview-367w.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://irp.cdn-website.com/6a4a9d87/dms3rep/multi/opt/Hotel+Aroma+de+Mar_6.A_8-1453ffb2-1920w.jpg",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "oficial:1cbe8f5267fd661a2a4e",
+      "nombre": "Academia Outsail",
+      "web": "https://www.outsail.es",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_1cbe8f5267fd661a2a4e-d14eb4.webp",
+      "origen": "icono_web",
+      "url": "https://outsail.es/wp-content/uploads/2023/01/cropped-favicon-outsail-180x180.jpg",
+      "pagina": "https://outsail.es/",
+      "peso": 2480
+    },
+    {
+      "id": "oficial:2516b08b42d46103e7b6",
+      "nombre": "Club de Tenis \"La Barrosa\"",
+      "web": "https://clublabarrosa.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_2516b08b42d46103e7b6-cb069c.webp",
+      "origen": "datos_estructurados",
+      "url": "https://clublabarrosa.com/wp-content/uploads/2020/06/Club-La-Barrosa.jpg",
+      "pagina": "https://clublabarrosa.com",
+      "peso": 6494
+    },
+    {
+      "id": "oficial:293bb3b4ae5e426f7cdd",
+      "nombre": "Al Sur Apartamentos Turísticos",
+      "web": "https://www.alsurvacaciones.com",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "oficial:2ebf001f269b909d84b5",
+      "nombre": "Hotel Mariantonia",
+      "web": "https://www.mariantoniahotel.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_2ebf001f269b909d84b5-41b655-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.mariantoniahotel.com/wp-content/uploads/2015/04/logo-oasis-blanco-peq.png",
+      "pagina": "https://www.mariantoniahotel.com",
+      "peso": 9640
+    },
+    {
+      "id": "oficial:2f2e76e7274303e40b4e",
+      "nombre": "Hospedería Santiago",
+      "web": "https://www.hospederiasantiago.com",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "oficial:3763330800cc6c9fd7b1",
+      "nombre": "Chiclana Natural (Medio Ambiente)",
+      "web": "https://www.chiclananatural.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_3763330800cc6c9fd7b1-553c5b.webp",
+      "origen": "datos_estructurados",
+      "url": "https://chiclananatural.com/wp-content/uploads/2024/11/cropped-faviconcn-1.png",
+      "pagina": "https://chiclananatural.com/",
+      "peso": 9486
+    },
+    {
+      "id": "oficial:39e413d8ffd6ae21776e",
+      "nombre": "Marisma Sancti Petri",
+      "web": "https://www.hotelmarismasanctipetri.es",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_39e413d8ffd6ae21776e-eef30b-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://hotelmarismasanctipetri.es/wp-content/uploads/2026/04/logoheader.webp",
+      "pagina": "https://hotelmarismasanctipetri.es/",
+      "peso": 11512,
+      "descartes": [
+        {
+          "url": "https://hotelmarismasanctipetri.nubedev.es/wp-content/uploads/2026/05/Hotel-Marisma-Sancti-Petri-Logo.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "oficial:423096c983aa24881a41",
+      "nombre": "Why-not-fly Escuela de Kitesurf",
+      "web": "https://www.why-not-fly.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_423096c983aa24881a41-1c65bd-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.why-not-fly.com/assets/img/logokite2.png",
+      "pagina": "https://www.why-not-fly.com",
+      "peso": 7700
+    },
+    {
+      "id": "oficial:455b2d15a3c4506172ea",
+      "nombre": "Club de Golf \"Campano\"",
+      "web": "https://www.golfcampano.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_455b2d15a3c4506172ea-bd1f00.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://golfcampano.es/wp-content/uploads/2016/07/logocampano_web_trans.png",
+      "pagina": "https://golfcampano.es/",
+      "peso": 8026
+    },
+    {
+      "id": "oficial:54b3c7e7468fcb0858e3",
+      "nombre": "Esencia Surf School",
+      "web": "https://www.esenciasurfschool.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_54b3c7e7468fcb0858e3-294d36-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://esenciasurfschool.com/wp-content/uploads/2024/05/composicion-logos-blanco-90.png",
+      "pagina": "https://esenciasurfschool.com/",
+      "peso": 5750
+    },
+    {
+      "id": "oficial:570f9c37af77bfd73d5c",
+      "nombre": "Aparthotel Las Dunas",
+      "web": "https://www.aparthotelasdunas.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_570f9c37af77bfd73d5c-9cb1c2-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://cdn2.paraty.es/aparthotel-dunas/images/3b416f74296cf45",
+      "pagina": "https://www.aparthotelasdunas.com",
+      "peso": 4476
+    },
+    {
+      "id": "oficial:62cdcd5ff7955e0bad87",
+      "nombre": "Medina Mudéjar",
+      "web": "https://medinamudejar.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_62cdcd5ff7955e0bad87-c52f39.webp",
+      "origen": "icono_web",
+      "url": "https://medinamudejar.com/wp-content/uploads/2021/05/cropped-favicon-180x180.png",
+      "pagina": "https://medinamudejar.com/",
+      "peso": 5460
+    },
+    {
+      "id": "oficial:658158848536c30b426e",
+      "nombre": "Yeguada \"La Patiña\"",
+      "web": "https://www.hipicalapatina.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_658158848536c30b426e-b7210e-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.hipicalapatina.com/img/logo_blanco.png",
+      "pagina": "https://www.hipicalapatina.com",
+      "peso": 6742
+    },
+    {
+      "id": "oficial:666b933674555d731894",
+      "nombre": "Novo Resort",
+      "web": "https://www.novoresort.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_666b933674555d731894-6390b4.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://i0.wp.com/novoresort.com/wp-content/uploads/2023/03/nuevologo_resort.png?fit=694%2C228&ssl=1",
+      "pagina": "https://novoresort.com/",
+      "peso": 11592
+    },
+    {
+      "id": "oficial:69c0d1be602b8dfca6b3",
+      "nombre": "Puerto Deportivo \"Sancti Petri\"",
+      "web": "https://www.puertosdeandalucia.es",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_69c0d1be602b8dfca6b3-81bc49.webp",
+      "origen": "icono_web",
+      "url": "https://www.puertosdeandalucia.es/images/favicon.png",
+      "pagina": "https://www.puertosdeandalucia.es",
+      "peso": 3090,
+      "descartes": [
+        {
+          "url": "https://www.puertosdeandalucia.es/templates/yootheme/cache/logotipo-appa-202408-6bb4456c.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "oficial:6bf2713f5b0860398dd8",
+      "nombre": "Sancti Petri Hill Golf",
+      "web": "https://www.sanctipetrihillsgolf.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_6bf2713f5b0860398dd8-169d00.webp",
+      "origen": "datos_estructurados",
+      "url": "https://sanctipetrihillsgolf.com/wp-content/uploads/2021/05/Recurso-1.png",
+      "pagina": "https://sanctipetrihillsgolf.com/es/",
+      "peso": 6956
+    },
+    {
+      "id": "oficial:80eae20f98c7c986c7f6",
+      "nombre": "Charter Alcántara",
+      "web": "https://alcantaracharter.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_80eae20f98c7c986c7f6-4fbbc9-claro.webp",
+      "origen": "datos_estructurados",
+      "url": "https://alcantaracharter.com/wp-content/uploads/2023/11/NICOPESCALOGOBLANCO.webp",
+      "pagina": "https://alcantaracharter.com/",
+      "peso": 5826
+    },
+    {
+      "id": "oficial:813f69ef14d32f498327",
+      "nombre": "Novo Jet",
+      "web": "https://www.novojet.net",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_813f69ef14d32f498327-2135db.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://novojet.net/wp-content/uploads/2023/02/LOGO-novojet.png",
+      "pagina": "https://novojet.net/",
+      "peso": 9636,
+      "descartes": [
+        {
+          "url": "https://novojet.latostadev.es/wp-content/uploads/2023/02/LOGO-novojet.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "oficial:81e45eab4a9f35e54e02",
+      "nombre": "Valentin Sancti Petri Spa",
+      "web": "https://www.valentinhotels.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_81e45eab4a9f35e54e02-cd40ce.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.valentinhotels.com/content/img/newlogos/valentin_hotelsresorts.svg",
+      "pagina": "https://www.valentinhotels.com/es/",
+      "peso": 5379,
+      "descartes": [
+        {
+          "url": "https://www.valentinhotels.com/logo.png",
+          "motivo": "error_descarga",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "id": "oficial:842029dfae5e6887770c",
+      "nombre": "Aparthotel Novo Sancti Petri",
+      "web": "https://www.aparthotelnovosanctipetri.com",
+      "motivo": "error",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "oficial:8e629fe7d4b2c2ddef4c",
+      "nombre": "Spa Iberostar Selection Andalucía Playa",
+      "web": "https://www.iberostar.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_8e629fe7d4b2c2ddef4c-8d7f83-claro.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://assets4.cdn.iberostar.com/assets/logo_beachfront_white-39031ec7bd91b5f358b1d65cb93e08dd7cee31ff37550dd66cc154fc4b560b52.svg",
+      "pagina": "https://www.iberostar.com/en/",
+      "peso": 13611,
+      "descartes": [
+        {
+          "url": "https://www.iberostar.com/en/logo.svg",
+          "motivo": "error_descarga",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "id": "oficial:94b518f9e95ec53a3246",
+      "nombre": "Hotel Vincci Costa Golf",
+      "web": "https://www.vinccicostagolf.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_94b518f9e95ec53a3246-0a73e6-claro.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.vinccicostagolf.com/uploads/hotel/3/logos/logo_vincci_blanco_Z99C42f.svg",
+      "pagina": "https://www.vinccicostagolf.com/es/",
+      "peso": 20978
+    },
+    {
+      "id": "oficial:bc553825c15286021ef4",
+      "nombre": "Centro de Interpretación del Vino y la Sal",
+      "web": "https://www.vinoysal.es",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "oficial:c1bc4f9177af16b7651f",
+      "nombre": "Matchpoint",
+      "web": "https://www.matchpoint-world.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_c1bc4f9177af16b7651f-248afc.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.matchpoint-world.com/wp-content/uploads/2024/03/Matchpoint-World-mit-Info-150x150.jpg",
+      "pagina": "https://www.matchpoint-world.com",
+      "peso": 2642,
+      "descartes": [
+        {
+          "url": "https://www.matchpoint-world.com/wp-content/uploads/2023/07/matchpoint-world-logo.jpg",
+          "motivo": "error_descarga",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "id": "oficial:c3a8573884056bacd538",
+      "nombre": "SPA SENSATION Hotel Iberostar Royal Andalus",
+      "web": "https://www.iberostar.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_c3a8573884056bacd538-c4434b-claro.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://assets4.cdn.iberostar.com/assets/logo_beachfront_white-39031ec7bd91b5f358b1d65cb93e08dd7cee31ff37550dd66cc154fc4b560b52.svg",
+      "pagina": "https://www.iberostar.com/en/",
+      "peso": 13611,
+      "descartes": [
+        {
+          "url": "https://www.iberostar.com/en/logo.svg",
+          "motivo": "error_descarga",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "id": "oficial:d70c71fdc839e8e507a5",
+      "nombre": "Centro Deportivo Supera. Piscina Municipal Cubierta",
+      "web": "https://www.centrosupera.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_d70c71fdc839e8e507a5-1c119c-claro.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.centrosupera.com/wp-content/themes/centrosupera/assets/logo-blanco.svg",
+      "pagina": "https://www.centrosupera.com",
+      "peso": 3572
+    },
+    {
+      "id": "oficial:e4f5be40d91c5cd46119",
+      "nombre": "Oasis Escuela de Surf",
+      "web": "https://www.oasissurfinglife.com",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_e4f5be40d91c5cd46119-b69256.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://oasissurfinglife.com/wp-content/uploads/2023/06/logo-oasis-2.png",
+      "pagina": "https://oasissurfinglife.com/",
+      "peso": 9074
+    },
+    {
+      "id": "oficial:ee84b4cf747cd42b9449",
+      "nombre": "Hotel Azalea Playa",
+      "web": "https://www.hotelazaleaplaya.com",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "oficial:ee96c3921b8b2b24c9a7",
+      "nombre": "Hostal Noli",
+      "web": "https://www.hostalnoli.com",
+      "motivo": "robots_no_permite"
+    },
+    {
+      "id": "oficial:eef249fb4b4a3027d258",
+      "nombre": "Museo de Chiclana",
+      "web": "https://www.museodechiclana.es",
+      "motivo": "logo_encontrado",
+      "archivo": "oficial_eef249fb4b4a3027d258-0a82cf.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.museodechiclana.es/sites/museodechiclana.es/files/logo_museo_de_chiclana_marron_0_0.png",
+      "pagina": "https://www.museodechiclana.es",
+      "peso": 8402
+    },
+    {
+      "id": "oficial:f1bd32945f20ef0c567d",
+      "nombre": "Chiclana Family Golf",
+      "web": "https://www.familygolfpark.es",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://static.wixstatic.com/media/d16366_e7eb6f97d00e46dfbc061e9361839071~mv2.png/v1/crop/x_19,y_44,w_597,h_315/fill/w_134,h_71,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20Family%20Golf%203%20blanc.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_901c6a2576dd42a7b9b77e95fc9ea5a9~mv2.png/v1/fill/w_340,h_221,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20Family%20Golf%20blanco.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_8a471f8294944ae6bbe78d11b3da4576%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/d16366_8a471f8294944ae6bbe78d11b3da4576%7Emv2.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_8a471f8294944ae6bbe78d11b3da4576%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/d16366_8a471f8294944ae6bbe78d11b3da4576%7Emv2.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm-extra:node:11499617412",
+      "nombre": "Claudia Kaiser",
+      "web": "https://www.claudiakaiser.es",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm-extra:node:12978473976",
+      "nombre": "Wu Shu Dragón Rojo",
+      "web": "https://kungfudragonrojo.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm-extra_node_12978473976-d75ab5-claro.webp",
+      "origen": "datos_estructurados",
+      "url": "https://kungfudragonrojo.com/logo.png",
+      "pagina": "https://kungfudragonrojo.com",
+      "peso": 7266
+    },
+    {
+      "id": "osm-extra:node:13541492395",
+      "nombre": "Asociación Puerta del Dragón",
+      "web": "https://puertadeldragon.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm-extra_node_13541492395-197a67.webp",
+      "origen": "datos_estructurados",
+      "url": "https://puertadeldragon.com/wp-content/uploads/2019/04/logo.jpg",
+      "pagina": "https://puertadeldragon.com",
+      "peso": 5548
+    },
+    {
+      "id": "osm-extra:node:14362830257",
+      "nombre": "Trasteros Chiclana",
+      "web": "https://trasteroschiclana.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm-extra_node_14362830257-20f0d5.webp",
+      "origen": "datos_estructurados",
+      "url": "https://trasteroschiclana.com/wp-content/uploads/2024/05/cropped-logotipo-sin-fondo.png",
+      "pagina": "https://trasteroschiclana.com/",
+      "peso": 10744
+    },
+    {
+      "id": "osm:node:11392470354",
+      "nombre": "Atenas Playa",
+      "web": "http://www.atenasplaya.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_11392470354-61f300-claro.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://atenasplaya.com/assets/svg/logo-white.svg",
+      "pagina": "https://atenasplaya.com/",
+      "peso": 9560
+    },
+    {
+      "id": "osm:node:12806531801",
+      "nombre": "Bodega Manuel Aragón (El Sanatorio)",
+      "web": "https://www.bodegamanuelaragon.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_12806531801-32fbcf-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.bodegamanuelaragon.com/themes/organic2/assets/vnlab/img/logo-menu.png",
+      "pagina": "https://www.bodegamanuelaragon.com/es/",
+      "peso": 7946,
+      "descartes": [
+        {
+          "url": "https://www.bodegamanuelaragon.com/img/bodegas-manuel-aragon-sanatorio-logo-1638182502.jpg",
+          "motivo": "proporcion_rara"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:12992888407",
+      "nombre": "Vidal suministros eléctricos",
+      "web": "https://suministrosvidal.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_12992888407-6e1149.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://suministrosvidal.com/wp-content/uploads/2023/07/cropped-logo.jpg",
+      "pagina": "https://suministrosvidal.com",
+      "peso": 2086
+    },
+    {
+      "id": "osm:node:13088731784",
+      "nombre": "Taxi La Barrosa",
+      "web": "https://taxilabarrosa.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13088731784-799bd1.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://taxilabarrosa.com/wp-content/uploads/2019/07/cropped-Taxi-La-Barrosa-logo-1-250x98.jpg",
+      "pagina": "https://taxilabarrosa.com",
+      "peso": 3390
+    },
+    {
+      "id": "osm:node:13430304301",
+      "nombre": "La Pizzería La Barrosa",
+      "web": "http://www.restaurantelapizzeria.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13430304301-427c16.svg",
+      "origen": "imagen_logo_portada",
+      "url": "http://www.restaurantelapizzeria.com/img/logo.svg",
+      "pagina": "http://www.restaurantelapizzeria.com",
+      "peso": 22178
+    },
+    {
+      "id": "osm:node:13431198801",
+      "nombre": "HomeB",
+      "web": "http://www.homeb.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13431198801-d29f70.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://homeb.es/wp-content/uploads/2021/05/HOMEB-carr.png",
+      "pagina": "https://homeb.es/",
+      "peso": 4832
+    },
+    {
+      "id": "osm:node:13432056901",
+      "nombre": "Clínica Dental Los Gallos",
+      "web": "https://clinicadentallosgallos.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13432056901-3faa96.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://clinicasmartinezmolina.es/img/marca/logo-los-gallos-teal.png",
+      "pagina": "https://clinicasmartinezmolina.es/chiclana",
+      "peso": 9524
+    },
+    {
+      "id": "osm:node:13448571802",
+      "nombre": "Ferretería Montero",
+      "web": "https://ferreteriamontero.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13448571802-9f5057.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.ferreteriamontero.es/images/logo%20(1).gif",
+      "pagina": "https://www.ferreteriamontero.es/",
+      "peso": 10512
+    },
+    {
+      "id": "osm:node:13448572701",
+      "nombre": "Kuantto Cocinas",
+      "web": "https://kuantto.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13448572701-8fdc70.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://kuantto.com/wp-content/uploads/2024/05/Kuantto-solo-e1719403519551.png",
+      "pagina": "https://kuantto.com/",
+      "peso": 2406
+    },
+    {
+      "id": "osm:node:13462010201",
+      "nombre": "Todojardin",
+      "web": "http://www.todojardin.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13462010201-1dcede.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.todojardin.es/uploads/5/5/3/2/55328289/published/todojardin-especialistas-en-mobiliario-y-decoracion-de-jardines-y-exterior-en-estepona-y-chiclana.png?1569242587",
+      "pagina": "https://www.todojardin.es/",
+      "peso": 10862
+    },
+    {
+      "id": "osm:node:13462188501",
+      "nombre": "Lola Burgos",
+      "web": "http://www.lolaburgos.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13462188501-1cec43.webp",
+      "origen": "icono_web",
+      "url": "https://www.lolaburgos.com/wp-content/uploads/2021/12/cropped-favicon-180x180.png",
+      "pagina": "https://www.lolaburgos.com/",
+      "peso": 9952
+    },
+    {
+      "id": "osm:node:13463707601",
+      "nombre": "Alameda Inmobiliaria",
+      "web": "http://www.inmobiliariaalameda.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13463707601-e0a8f5.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.inmobiliariaalameda.com/img/header/logo.png",
+      "pagina": "https://www.inmobiliariaalameda.com/",
+      "peso": 3210
+    },
+    {
+      "id": "osm:node:13463719701",
+      "nombre": "Cheltron",
+      "web": "https://cheltron.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13463719701-8cf611.webp",
+      "origen": "icono_web",
+      "url": "https://cheltron.com/wp-content/uploads/2026/04/favicon-cheltron.png",
+      "pagina": "https://cheltron.com/",
+      "peso": 2842
+    },
+    {
+      "id": "osm:node:13463934201",
+      "nombre": "Afoga Ingenieros",
+      "web": "https://afogaingenieros.es/",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:13463952001",
+      "nombre": "Juan Carlos Vidal Material Electrico",
+      "web": "http://www.jcvidal.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13463952001-0c5b7b.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.jcvidal.es/uploads/1/1/5/5/11550514/logo.png",
+      "pagina": "https://www.jcvidal.es/",
+      "peso": 10086
+    },
+    {
+      "id": "osm:node:13464974101",
+      "nombre": "Cocinas El Pinar",
+      "web": "http://www.cocinaselpinar.com",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:13471028902",
+      "nombre": "El italiano de Fabio",
+      "web": "https://elitalianodefabio.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13471028902-f396d3.webp",
+      "origen": "datos_estructurados",
+      "url": "https://elitalianodefabio.es/wp-content/uploads/2023/03/cropped-302318823_666410765190784_8184328965586047516_n-removebg-preview.png",
+      "pagina": "https://elitalianodefabio.es",
+      "peso": 10768
+    },
+    {
+      "id": "osm:node:13472161501",
+      "nombre": "Carnicería Frutería Hermanos Marín",
+      "web": "https://hermanosmarinchiclana.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13472161501-bcf9e5.webp",
+      "origen": "datos_estructurados",
+      "url": "https://hermanosmarinchiclana.es/wp-content/uploads/2021/07/Captura-de-pantalla-2021-07-06-a-las-14.27.25-2-e1625575164866.png",
+      "pagina": "https://hermanosmarinchiclana.es/",
+      "peso": 5948
+    },
+    {
+      "id": "osm:node:13482914401",
+      "nombre": "Erizo Gastrobar",
+      "web": "https://erizogastrobar.com/",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://1107185c43.clvaw-cdnwnd.com/972f1781781765f9798fdeeecc981a8a/200000071-aef16aef18/IMG_20260328_154537.jpeg?ph=1107185c43",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:13482942401",
+      "nombre": "Fit Box Chiclana",
+      "web": "http://www.fitboxchiclana.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13482942401-e5634a.webp",
+      "origen": "imagen_logo_portada",
+      "url": "http://fitboxchiclana.es/wp-content/uploads/2017/09/logo2.png",
+      "pagina": "https://fitboxchiclana.es/",
+      "peso": 3380
+    },
+    {
+      "id": "osm:node:13484015301",
+      "nombre": "Centro Veterinario Santa Ana-Chiclana de la Frontera",
+      "web": "http://www.clinicasantana.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13484015301-2092b4-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "http://www.clinicasantana.com/s/misc/logo.jpg?t=1794899908",
+      "pagina": "http://www.clinicasantana.com",
+      "peso": 4612
+    },
+    {
+      "id": "osm:node:13495201801",
+      "nombre": "Albitana - rent a car",
+      "web": "https://www.albitana.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13495201801-028fcf.webp",
+      "origen": "datos_estructurados",
+      "url": "https://www.albitana.es/wp-content/uploads/2024/10/cropped-cropped-LOGO_web_albitana.png",
+      "pagina": "https://www.albitana.es",
+      "peso": 8102
+    },
+    {
+      "id": "osm:node:13495468101",
+      "nombre": "Salón Bella Montero Peluquería y Estética natural “Secretos del Agua\"",
+      "web": "http://www.salonbellamontero.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13495468101-358759.webp",
+      "origen": "icono_web",
+      "url": "https://salonbellamontero.com/wp-content/uploads/2022/12/cropped-logo-png-1-180x180.png",
+      "pagina": "https://salonbellamontero.com/",
+      "peso": 5120,
+      "descartes": [
+        {
+          "url": "https://bella.centrosuro.com/wp-content/uploads/2022/12/cropped-logo-png-1.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:13504816801",
+      "nombre": "Talleres Periver",
+      "web": "https://talleresperiver.es/",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:13504856401",
+      "nombre": "Pino & Jacaranda",
+      "web": "https://www.pinoyjacaranda.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13504856401-aa2427.webp",
+      "origen": "datos_estructurados",
+      "url": "https://www.pinoyjacaranda.com/cdn/shop/files/P_J_Ancho_Marino_192938.png?v=1614327318&width=5362",
+      "pagina": "https://www.pinoyjacaranda.com",
+      "peso": 7466
+    },
+    {
+      "id": "osm:node:13504858001",
+      "nombre": "Pizzería Di Piero I",
+      "web": "http://pizzeriadipiero.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13504858001-7386c3.webp",
+      "origen": "icono_web",
+      "url": "https://pizzeriadipiero.es/wp-content/uploads/2023/07/cropped-logos-di-piero-PNG-180x180.png",
+      "pagina": "https://pizzeriadipiero.es/",
+      "peso": 5376
+    },
+    {
+      "id": "osm:node:13505059501",
+      "nombre": "Mis Paellas",
+      "web": "http://mispaellas.es",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:13507832001",
+      "nombre": "Kite Surf Chiclana",
+      "web": "http://www.kitesurfchiclana.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13507832001-5b2763.webp",
+      "origen": "icono_web",
+      "url": "https://kitesurfchiclana.com/wp-content/uploads/2023/04/cropped-1-180x180.png",
+      "pagina": "https://kitesurfchiclana.com/",
+      "peso": 10222
+    },
+    {
+      "id": "osm:node:13507841702",
+      "nombre": "Inmobiliaria Beltrán y Bellido",
+      "web": "https://www.beltranybellido.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13507841702-362d9c.svg",
+      "origen": "datos_estructurados",
+      "url": "https://www.beltranybellido.com/wp-content/uploads/2025/05/Logo-Beltran-Principal.svg",
+      "pagina": "https://www.beltranybellido.com",
+      "peso": 32751
+    },
+    {
+      "id": "osm:node:13508577701",
+      "nombre": "Ferretería Alba",
+      "web": "http://ferreteriaalba.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13508577701-b07bd7.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://ferreteriaalba.com/assets/images/logo-alba.svg",
+      "pagina": "https://ferreteriaalba.com/",
+      "peso": 26554
+    },
+    {
+      "id": "osm:node:13514608801",
+      "nombre": "Nómadas Grill",
+      "web": "http://www.nomadasgrill.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13514608801-338528.webp",
+      "origen": "icono_web",
+      "url": "https://nomadasgrill.com/wp-content/uploads/2022/07/cropped-favicon-180x180.jpg",
+      "pagina": "https://nomadasgrill.com/",
+      "peso": 1054,
+      "descartes": [
+        {
+          "url": "https://nomadasgrill.com/wp-content/uploads/2022/07/NomadasLogo.svg",
+          "motivo": "svg_no_seguro_o_grande"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:13514820501",
+      "nombre": "Talleres Juan González e Hijos",
+      "web": "http://www.opelchiclana.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://cdnwp.dealerk.com/8c54192f/uploads/sites/1042/2024/08/logo-opel.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://cdnwp.dealerk.com/8c54192f/uploads/sites/812/2024/08/logo-opel-0x32.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://cdnwp.dealerk.com/8c54192f/uploads/sites/1042/2024/08/cropped-favicon-180x180.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://cdnwp.dealerk.com/8c54192f/uploads/sites/1042/2024/08/cropped-favicon-192x192.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:13516609902",
+      "nombre": "Talleres Collantes",
+      "web": "https://tallerescollantes.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13516609902-752e0e.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://tallerescollantes.com/assets/img/logo.png",
+      "pagina": "https://tallerescollantes.com/",
+      "peso": 8506
+    },
+    {
+      "id": "osm:node:13520510201",
+      "nombre": "Agencia Generali Seguros",
+      "web": "https://alonsohilariogarciabarranco.seguros.generali.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13520510201-3da9d7.svg",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.generali.es/themes/custom/generali/images/logo/color-logo.svg",
+      "pagina": "https://www.generali.es/agente/alonsohilariogarciabarranco",
+      "peso": 15675
+    },
+    {
+      "id": "osm:node:13883801627",
+      "nombre": "NOVA sunset club",
+      "web": "http://www.novasunsetclub.com",
+      "motivo": "error",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "osm:node:13888202351",
+      "nombre": "Arena Bay Club de mar",
+      "web": "https://arenabayclubdemar.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_13888202351-afa8c8.webp",
+      "origen": "datos_estructurados",
+      "url": "https://arenabayclubdemar.com/wp-content/uploads/2021/06/cropped-logo_org.png",
+      "pagina": "https://arenabayclubdemar.com/",
+      "peso": 11532
+    },
+    {
+      "id": "osm:node:1566460469",
+      "nombre": "El Motorista",
+      "web": "http://www.elmotorista.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1566460469-20f7c3.webp",
+      "origen": "icono_web",
+      "url": "https://www.elmotorista.es/wp-content/uploads/2025/12/cropped-favicon-180x180.webp",
+      "pagina": "https://www.elmotorista.es/",
+      "peso": 1314
+    },
+    {
+      "id": "osm:node:1568342580",
+      "nombre": "Antonia Butrón",
+      "web": "http://www.antoniabutron.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://antoniabutron.com/wp-content/uploads/2025/10/Logo-Antonia-Butron-redondo-Antonia-Butron.avif",
+          "motivo": "no_es_imagen"
+        },
+        {
+          "url": "https://antoniabutron.com/wp-content/uploads/2025/10/Logo-Antonia-Butron-redondo-2-Antonia-Butron.avif",
+          "motivo": "no_es_imagen"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:1568351660",
+      "nombre": "Librería Navarro",
+      "web": "http://www.navarrolibreria.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1568351660-7b3b12-claro.webp",
+      "origen": "datos_estructurados",
+      "url": "https://www.navarrolibreria.com/images/logo-white.png",
+      "pagina": "https://www.navarrolibreria.com/",
+      "peso": 13108
+    },
+    {
+      "id": "osm:node:1582580382",
+      "nombre": "Náutica Rivas",
+      "web": "https://nauticarivas.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1582580382-b4d853.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://nauticarivas.com/wp-content/uploads/2024/02/logonautica-1024x942.png",
+      "pagina": "https://nauticarivas.com",
+      "peso": 7632
+    },
+    {
+      "id": "osm:node:1601503262",
+      "nombre": "Cachito Novo",
+      "web": "https://cachitonovo.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1601503262-bd289a-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://cachitonovo.com/wp-content/uploads/2024/03/preloader_cachitonovo.png",
+      "pagina": "https://cachitonovo.com/",
+      "peso": 6068
+    },
+    {
+      "id": "osm:node:1616831323",
+      "nombre": "Hornos La Española",
+      "web": "http://hornoslaespanola.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1616831323-ba8904.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.hornoslaespanola.es/wp-content/uploads/2025/04/favicon.png",
+      "pagina": "https://www.hornoslaespanola.es/",
+      "peso": 2324,
+      "descartes": [
+        {
+          "url": "https://www.hornoslaespanola.es/wp-content/uploads/2025/03/Logo_espanola.svg",
+          "motivo": "svg_no_seguro_o_grande"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:1647366914",
+      "nombre": "Restaurante El Santuario",
+      "web": "http://www.restauranteelsantuario.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://static.parastorage.com/client/pfavico.ico",
+          "motivo": "imagen_transparente"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:1657465551",
+      "nombre": "La sartén",
+      "web": "https://www.restaurantelasartencadiz.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1657465551-76c638.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://le-de.cdn-website.com/539cb93f256547e0b94183f259d3a547/dms3rep/multi/opt/restaurantelasarten-1920w.png",
+      "pagina": "https://www.restaurantelasartencadiz.es",
+      "peso": 2686,
+      "descartes": [
+        {
+          "url": "https://de.cdn-website.com/539cb93f256547e0b94183f259d3a547/dms3rep/multi/restaurantelasarten.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:1659253170",
+      "nombre": "Automotor Chiclana",
+      "web": "https://www.automotorchiclana.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://static.wixstatic.com/media/245e46_9beb798e2e5a4076aacd7e00e88e4c50~mv2.jpg/v1/crop/x_0,y_278,w_800,h_209/fill/w_277,h_72,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Automotor%20Chiclana%20sq%20Rojo%20Negro.jpg",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/245e46_c12d09d86de14c958ee56140f0d9c050~mv2.jpg/v1/fill/w_147,h_106,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/245e46_c12d09d86de14c958ee56140f0d9c050~mv2.jpg",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/245e46_f92c493417884fdfb6110a72c9fdbbcf~mv2.jpg/v1/fill/w_70,h_76,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/245e46_f92c493417884fdfb6110a72c9fdbbcf~mv2.jpg",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/245e46_d723f3a63fd5473bb0ffe185a4164b54%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/245e46_d723f3a63fd5473bb0ffe185a4164b54%7Emv2.png",
+          "motivo": "robots_no_permite"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:1837835296",
+      "nombre": "El Fogón de Mariana",
+      "web": "https://fogondemariana.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_1837835296-5ec74a.webp",
+      "origen": "icono_web",
+      "url": "https://fogondemariana.com/wp-content/uploads/2024/03/isotipo-300x300.jpg",
+      "pagina": "https://fogondemariana.com/",
+      "peso": 3184
+    },
+    {
+      "id": "osm:node:2087581024",
+      "nombre": "Chiringuito Mojama Beach",
+      "web": "http://www.mojamabeach.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_2087581024-ca2254.webp",
+      "origen": "icono_web",
+      "url": "https://mojamabeach.com/wp-content/uploads/2023/07/favicon-300x300.png",
+      "pagina": "https://mojamabeach.com/",
+      "peso": 13472
+    },
+    {
+      "id": "osm:node:2093826346",
+      "nombre": "Nueva Optica Chiclana",
+      "web": "http://www.nuevaopticachiclana.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_2093826346-f2c68a.webp",
+      "origen": "icono_web",
+      "url": "https://www-static.nuevaopticachiclana.com/wp-content/uploads/2018/01/cropped-FAVICON-180x180.png",
+      "pagina": "https://www.nuevaopticachiclana.com/",
+      "peso": 11262
+    },
+    {
+      "id": "osm:node:2791751169",
+      "nombre": "La Libertad",
+      "web": "http://www.farmacialalibertad.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_2791751169-79c576.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.farmacialalibertad.com/s/misc/logo.jpg?t=1794487651",
+      "pagina": "https://www.farmacialalibertad.com/",
+      "peso": 2210
+    },
+    {
+      "id": "osm:node:2845672423",
+      "nombre": "Vida Padre",
+      "web": "https://vidapadre.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_2845672423-f18fb0.webp",
+      "origen": "icono_web",
+      "url": "https://vidapadre.com/wp-content/uploads/2022/07/cropped-obj__logo-vidapadre-180x180.png",
+      "pagina": "https://vidapadre.com/",
+      "peso": 5278
+    },
+    {
+      "id": "osm:node:4159832393",
+      "nombre": "Garola",
+      "web": "http://www.agricentrogarola.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4159832393-bfb4e2.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://agricentrogarola.com/img-optimizadas/adtab.png",
+      "pagina": "https://agricentrogarola.com/",
+      "peso": 6358,
+      "descartes": [
+        {
+          "url": "https://agricentrogarola.com/img-optimizadas/newlogo.svg",
+          "motivo": "svg_no_seguro_o_grande"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:4159971404",
+      "nombre": "Eufratelli",
+      "web": "http://www.pizzeriaeufratelli.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4159971404-c961d6.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://files.123inventatuweb.com/48/13/48137de5-d4dc-4fff-acf8-71a4d65b9e75.jpg",
+      "pagina": "https://www.pizzeriaeufratelli.com/",
+      "peso": 4308
+    },
+    {
+      "id": "osm:node:4243377389",
+      "nombre": "Neumáticos Antonio Paradela e Hijos, S.L.",
+      "web": "http://www.aparadela.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4243377389-ce224b.webp",
+      "origen": "imagen_logo_portada",
+      "url": "http://www.aparadela.com/Logo_paradela1.jpg",
+      "pagina": "http://www.aparadela.com",
+      "peso": 7560
+    },
+    {
+      "id": "osm:node:4247082759",
+      "nombre": "Farmacia La Plaza",
+      "web": "https://www.farmalaplaza.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4247082759-c968b0-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.farmalaplaza.com/molla/assets/images/logo.png",
+      "pagina": "https://www.farmalaplaza.com",
+      "peso": 6098
+    },
+    {
+      "id": "osm:node:4261090595",
+      "nombre": "Clínica dental poniente",
+      "web": "https://www.dentalponiente.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4261090595-f858ba.webp",
+      "origen": "datos_estructurados",
+      "url": "https://dentalponiente.com/wp-content/uploads/2025/11/logo-dental-poniente.webp",
+      "pagina": "https://dentalponiente.com/",
+      "peso": 4142
+    },
+    {
+      "id": "osm:node:4261228201",
+      "nombre": "Artemisa",
+      "web": "https://floristeriaartemisa.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4261228201-0e3e1e.webp",
+      "origen": "icono_web",
+      "url": "https://floristeriaartemisa.com/wp-content/uploads/2020/06/cropped-favicon_artemisa-180x180.png",
+      "pagina": "https://floristeriaartemisa.com/",
+      "peso": 6188
+    },
+    {
+      "id": "osm:node:4261236790",
+      "nombre": "Estética dental chiclana",
+      "web": "http://www.esteticadentalchiclana.com",
+      "motivo": "candidatos_descartados",
+      "descartes": [
+        {
+          "url": "https://static.wixstatic.com/media/d16366_d7b7eaa7b0a54e9abe37c29a69f43246~mv2.png/v1/fill/w_223,h_130,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20TRANSPARENTE.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/d16366_c04fb7835f0241a1ac6e9f3b324b0afd~mv2.png/v1/fill/w_266,h_130,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20MODERNO%202.png",
+          "motivo": "robots_no_permite"
+        },
+        {
+          "url": "https://static.parastorage.com/client/pfavico.ico",
+          "motivo": "imagen_transparente"
+        }
+      ]
+    },
+    {
+      "id": "osm:node:4590000689",
+      "nombre": "Restaurante Popeye",
+      "web": "https://restaurantepopeye.es/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4590000689-7c1588-claro.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://restaurantepopeye.es/wp-content/uploads/2021/03/Sin-titulo-5D.png",
+      "pagina": "https://restaurantepopeye.es/",
+      "peso": 3922
+    },
+    {
+      "id": "osm:node:4693191246",
+      "nombre": "Sushi Panda",
+      "web": "http://www.sushipanda.es",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4693191246-3ef3fd.webp",
+      "origen": "icono_web",
+      "url": "https://sushipanda.es/wp-content/uploads/2020/12/cropped-favicon-180x180.png",
+      "pagina": "https://sushipanda.es/",
+      "peso": 2938
+    },
+    {
+      "id": "osm:node:4708434290",
+      "nombre": "Chiringuito Bongo",
+      "web": "http://www.chiringuitobongo.com",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_4708434290-d75909.webp",
+      "origen": "imagen_logo_portada",
+      "url": "https://www.bongoplaya.com/wp-content/uploads/2020/02/cropped-bongo.jpg",
+      "pagina": "https://www.bongoplaya.com/",
+      "peso": 4172
+    },
+    {
+      "id": "osm:node:4708463091",
+      "nombre": "La Casa del Farero",
+      "web": "https://lacasadelfarero.es",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:4708465290",
+      "nombre": "Chiringuito Apretaíto",
+      "web": "http://elapretaito.blogspot.com",
+      "motivo": "sin_logo_en_portada"
+    },
+    {
+      "id": "osm:node:4715573180",
+      "nombre": "Pizzería Vanus",
+      "web": "https://pizzeriavanus.com/",
+      "motivo": "robots_no_permite"
+    },
+    {
+      "id": "osm:node:5083193891",
+      "nombre": "INMOBILIARIA CAMPOMAR",
+      "web": "https://www.inmo-campomar.com/",
+      "motivo": "logo_encontrado",
+      "archivo": "osm_node_5083193891-32ff73.svg",
+      "origen": "datos_estructurados",
+      "url": "https://inmo-campomar.com/wp-content/uploads/2022/04/campomar-logo.svg",
+      "pagina": "https://inmo-campomar.com/",
+      "peso": 26306
+    }
+  ]
+}
