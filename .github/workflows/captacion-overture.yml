@@ -29,7 +29,9 @@ on:
       - ".github/workflows/captacion-overture.yml"
 
 permissions:
-  contents: read
+  # write solo para guardar los resultados en la rama captacion-overture-resultados
+  # (nunca en main ni en las fichas).
+  contents: write
 
 concurrency:
   group: captacion-overture
@@ -64,6 +66,24 @@ jobs:
         if: always()
         run: |
           if [ -f captacion-overture/resumen.md ]; then cat captacion-overture/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Guardar los resultados en la rama captacion-overture-resultados
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          [ -f captacion-overture/alta.sql ] || { echo "No hay resultados nuevos que guardar."; exit 0; }
+          version=$(python -c 'import json; print(json.load(open("captacion-overture/resumen.json"))["version"])')
+          if [ "$EVENTO" = "push" ]; then destino="pruebas/$version-$RUN_ID"; else destino="$version"; fi
+          rama=captacion-overture-resultados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/res && cp -r captacion-overture/. /tmp/res/
+          if git fetch --depth 1 origin "$rama" 2>/dev/null; then git checkout -q -B "$rama" FETCH_HEAD
+          else git checkout -q --orphan "$rama" && git rm -rqf . && printf '# Resultados de la captación mensual de Overture\n\nCada carpeta es una versión. Los SQL los ejecuta Miguel en el SQL Editor de la V3 tras revisar los dudosos.\n' > README.md; fi
+          rm -rf "$destino" && mkdir -p "$destino" && cp -r /tmp/res/. "$destino/"
+          git add -A && git commit -qm "Captación Overture $version (ejecución $RUN_ID)" && git push -q origin "$rama"
+          echo "Resultados en https://github.com/${GITHUB_REPOSITORY}/tree/$rama/$destino" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

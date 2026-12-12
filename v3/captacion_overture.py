@@ -367,7 +367,11 @@ def vacio(v):
     return not str(v or "").strip()
 
 
-def comparar(lugares, items, version, fecha):
+def comparar(lugares, items, version, fecha, ya_estaban=None):
+    """ya_estaban: ids de Overture que ya venían en la versión anterior. Esos ya se
+    revisaron (y los rechazados se rechazaron a propósito): solo sirven para
+    completar fichas, no se vuelven a proponer como altas ni dudosos."""
+    ya_estaban = ya_estaban or set()
     activas = [x for x in items if not x.get("_xiclana_deleted")]
     borradas = [x for x in items if x.get("_xiclana_deleted")]
     por_id = {str(x.get("id")): x for x in items}
@@ -407,6 +411,9 @@ def comparar(lugares, items, version, fecha):
             continue
         if lg["oid"] in conocidos:
             cuenta["captado_antes"] += 1
+            continue
+        if lg["oid"] in ya_estaban:
+            cuenta["ya_estaba_en_la_version_anterior"] += 1
             continue
         if fichas_borradas and D.buscar_en_catalogo(lg, cerca_borradas.de(lg["lat"], lg["lon"]))[0] == "en_catalogo":
             cuenta["en_papelera"] += 1
@@ -557,7 +564,7 @@ def escribir_csv(ruta, filas, extra):
                        [f"https://www.openstreetmap.org/?mlat={x['lat']}&mlon={x['lon']}#map=19/{x['lat']}/{x['lon']}"])
 
 
-def escribir_salida(carpeta, version, fecha, total, en_chiclana, r):
+def escribir_salida(carpeta, version, fecha, total, en_chiclana, r, anterior="", aviso=""):
     carpeta = pathlib.Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
     (carpeta / "alta.sql").write_text(sql_alta(r["altas"], version, fecha), encoding="utf-8")
@@ -569,7 +576,7 @@ def escribir_salida(carpeta, version, fecha, total, en_chiclana, r):
     escribir_csv(carpeta / "revisar.csv", r["revisar"], ["motivo"])
     campos = Counter(k for c in r["completar"] for k in ("w", "r", "p") if c.get(k))
     resumen = {
-        "version": version, "fecha": fecha, "lugares_en_la_caja": total, "lugares_en_chiclana": en_chiclana,
+        "version": version, "version_anterior": anterior, "aviso": aviso, "fecha": fecha, "lugares_en_la_caja": total, "lugares_en_chiclana": en_chiclana,
         "altas": len(r["altas"]), "altas_por_categoria": dict(Counter(a["c"] for a in r["altas"]).most_common()),
         "fichas_a_completar": len(r["completar"]),
         "datos_a_completar": {"web": campos["w"], "redes": campos["r"], "telefono": campos["p"]},
@@ -577,6 +584,10 @@ def escribir_salida(carpeta, version, fecha, total, en_chiclana, r):
     }
     (carpeta / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8")
     md = [f"## Captación de Overture Maps {version}", "",
+          f"Comparada con la versión anterior {anterior or '(ninguna)'}: solo se proponen sitios nuevos.", ""]
+    if aviso:
+        md += [f"**Aviso:** {aviso}", ""]
+    md += [
           f"- Lugares de Overture en Chiclana: **{en_chiclana}**",
           f"- Sitios nuevos para dar de alta: **{resumen['altas']}** (`alta.sql`)",
           f"- Fichas que se pueden completar: **{resumen['fichas_a_completar']}** "
@@ -631,6 +642,8 @@ def self_test():
     assert r["completar"] and r["completar"][0]["id"] == "osm:2" and "r" not in r["completar"][0], r["completar"]
     assert r["cuenta"]["captado_antes"] == 1 and r["cuenta"]["en_papelera"] == 1, r["cuenta"]
     assert r["cuenta"]["posible_particular"] == 1 and r["cuenta"]["tipo_excluido"] == 1 and r["cuenta"]["cerrado"] == 1
+    r2 = comparar(lugares, items, "2026-12-16.0", "2026-12-17", ya_estaban={"abc"})
+    assert not r2["altas"] and r2["cuenta"]["ya_estaba_en_la_version_anterior"] == 1 and r2["completar"], r2["cuenta"]
     s = sql_alta(r["altas"], "2026-12-16.0", "2026-12-17")
     assert "on conflict (id) do nothing" in s and "612" not in s
     assert "O''" in lit("O'") and "delete from listings" in sql_deshacer_alta(r["altas"], "v", "f")
@@ -645,6 +658,7 @@ def main():
     p.add_argument("--version", default="", help="Versión de Overture (vacío = la última publicada).")
     p.add_argument("--catalogo", default="", help="JSON del catálogo ya exportado (si no, se exporta de Supabase).")
     p.add_argument("--overture", default="", help="JSON de lugares ya descargado (para pruebas).")
+    p.add_argument("--anterior", default="", help="Versión con la que comparar (vacío = la anterior).")
     p.add_argument("--salida", default="captacion-overture")
     p.add_argument("--forzar", action="store_true", help="Preparar aunque la versión ya se haya procesado.")
     p.add_argument("--guardar-estado", action="store_true",
@@ -685,8 +699,23 @@ def main():
     print(json.dumps({"evento": "descargado", "lugares": len(filas)}), flush=True)
     en_chiclana = [x for x in filas if es_chiclana(x)]
     lugares = [lugar(x) for x in en_chiclana]
-    r = comparar(lugares, items, version, fecha)
-    resumen = escribir_salida(args.salida, version, fecha, len(filas), len(en_chiclana), r)
+
+    # Versión anterior: la última preparada o, si no, la publicada justo antes.
+    anterior = args.anterior
+    if not anterior and not args.overture:
+        previas = [v for v in versiones_publicadas(sesion) if v < version]
+        ultima = str(estado.get("ultima_version") or "")
+        anterior = ultima if ultima and ultima < version else (previas[-1] if previas else "")
+    ya_estaban, aviso = set(), ""
+    if anterior:
+        ya_estaban = {str(x.get("id")) for x in descargar(sesion, anterior) if es_chiclana(x)}
+        nuevos = sum(1 for lg in lugares if lg["oid"] not in ya_estaban)
+        print(json.dumps({"evento": "anterior", "version": anterior, "lugares": len(ya_estaban), "nuevos": nuevos}), flush=True)
+        if lugares and nuevos > len(lugares) / 2:
+            aviso = (f"{nuevos} de {len(lugares)} lugares tienen identificador nuevo respecto a {anterior}: "
+                     "puede que Overture haya cambiado los identificadores. Revisar con más cuidado.")
+    r = comparar(lugares, items, version, fecha, ya_estaban)
+    resumen = escribir_salida(args.salida, version, fecha, len(filas), len(en_chiclana), r, anterior, aviso)
     resumen["status"] = "preparada"
     print(json.dumps(resumen, ensure_ascii=False))
 
