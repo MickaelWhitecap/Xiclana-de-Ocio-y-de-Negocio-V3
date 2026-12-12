@@ -1,0 +1,6 @@
+-- Alta de 0 sitios que faltaban, de Overture Maps 2026-11-18.0 (datos abiertos, CDLA-Permissive-2.0).
+-- Preparado automáticamente el 2026-12-12. Quedan «Pendiente de verificar». Solo teléfonos fijos.
+-- No toca ninguna ficha existente. La barrera de duplicados oculta los que se parezcan a otra ficha.
+-- Pegar entero en Supabase (V3, pewfqucupmbkgamwvaic) > SQL Editor y pulsar Run.
+-- Para deshacer: deshacer-alta.sql
+-- No hay altas este mes.
