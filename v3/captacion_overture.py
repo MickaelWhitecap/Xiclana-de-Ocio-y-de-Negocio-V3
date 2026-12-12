@@ -240,9 +240,17 @@ def es_movil(tel):
     return d[:1] in ("6", "7")
 
 
+def es_fijo_espanol(tel):
+    d = re.sub(r"\D", "", str(tel or ""))
+    if d.startswith("34") and len(d) == 11:
+        d = d[2:]
+    return len(d) == 9 and d[:1] in ("8", "9")
+
+
 def telefono_fijo(x):
+    """Solo fijos españoles (8xx/9xx): ni móviles (RGPD) ni números extranjeros."""
     for t in x.get("phones") or []:
-        if t and not es_movil(t):
+        if t and es_fijo_espanol(t):
             return str(t)
     return ""
 
@@ -632,6 +640,7 @@ def escribir_salida(carpeta, version, fecha, total, en_chiclana, r, anterior="",
 
 def self_test():
     assert es_movil("+34 612 34 56 78") and es_movil("711223344") and not es_movil("+34 956 40 29 89")
+    assert es_fijo_espanol("+34 956 40 29 89") and not es_fijo_espanol("+595991938318") and not es_fijo_espanol("612345678")
     assert categoria("private_lodging") is None and categoria("beach") is None
     assert categoria("christian_place_of_worship") is None
     assert categoria("restaurant") == ("ocio", "Restaurante")
