@@ -1,0 +1,38 @@
+{
+  "version": "2026-11-18.0",
+  "version_anterior": "2026-10-21.0",
+  "aviso": "",
+  "fecha": "2026-12-12",
+  "lugares_en_la_caja": 9061,
+  "lugares_en_chiclana": 4960,
+  "altas": 11,
+  "altas_por_categoria": {
+    "Restaurante": 2,
+    "Hotel": 2,
+    "Discoteca": 1,
+    "Electrónica": 1,
+    "Alimentación": 1,
+    "Bar": 1,
+    "Servicios y negocios": 1,
+    "Instalación deportiva": 1,
+    "Ferretería": 1
+  },
+  "fichas_a_completar": 97,
+  "datos_a_completar": {
+    "web": 31,
+    "redes": 63,
+    "telefono": 22
+  },
+  "dudosos_a_revisar": 8,
+  "otros_a_revisar": 92,
+  "motivos": {
+    "ya_en_catalogo": 2232,
+    "cerrado": 218,
+    "ya_estaba_en_la_version_anterior": 2142,
+    "captado_antes": 147,
+    "poca_fiabilidad": 92,
+    "sin_contacto": 84,
+    "tipo_excluido": 26,
+    "dudoso": 8
+  }
+}

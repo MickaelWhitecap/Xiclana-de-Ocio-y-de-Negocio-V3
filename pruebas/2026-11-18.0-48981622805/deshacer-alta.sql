@@ -1,0 +1,7 @@
+-- Deshace alta.sql (Overture 2026-11-18.0, preparado el 2026-12-12): borra solo esas fichas nuevas.
+set local xiclana.saltar_vigilancia = 'si';
+delete from listings where id in ('overture:48529ad7-04d9-40e7-b027-62f26a9f97b9', 'overture:dcd67506-cf8a-427b-9dea-a0a8bd52e087', 'overture:133c82c9-ae45-4cfd-bff1-2e86d425be53', 'overture:e3f3d412-ad35-4e42-927e-bddc5d65c0d1', 'overture:34f4cd8f-4a01-43ca-90ab-5308a823a667', 'overture:d26865e8-df49-4111-8934-cbc539fb94e5', 'overture:51103a58-384a-4d46-894c-26bf8045eae9', 'overture:1079cba7-0b6a-4ad3-95db-d0f47d721448', 'overture:8d3b05c4-687a-47a0-83a4-cc5ce2816ad7', 'overture:b32de6fe-426c-40a1-87af-1e24e176e442', 'overture:cb1e2e05-1d7b-434c-87f5-8559a23379c2')
+  and data->>'fuente_estado' like 'Alta desde Overture Maps el 2026-12-12%';
+
+-- Comprobación: debe salir 0
+select count(*) from listings where id in ('overture:48529ad7-04d9-40e7-b027-62f26a9f97b9', 'overture:dcd67506-cf8a-427b-9dea-a0a8bd52e087', 'overture:133c82c9-ae45-4cfd-bff1-2e86d425be53', 'overture:e3f3d412-ad35-4e42-927e-bddc5d65c0d1', 'overture:34f4cd8f-4a01-43ca-90ab-5308a823a667', 'overture:d26865e8-df49-4111-8934-cbc539fb94e5', 'overture:51103a58-384a-4d46-894c-26bf8045eae9', 'overture:1079cba7-0b6a-4ad3-95db-d0f47d721448', 'overture:8d3b05c4-687a-47a0-83a4-cc5ce2816ad7', 'overture:b32de6fe-426c-40a1-87af-1e24e176e442', 'overture:cb1e2e05-1d7b-434c-87f5-8559a23379c2');
