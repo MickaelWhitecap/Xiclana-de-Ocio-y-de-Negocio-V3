@@ -175,6 +175,7 @@ def descargar(sesion, version):
     oeste, sur, este, norte = CAJA
     filas = []
     for clave in claves:
+        print(json.dumps({"evento": "leyendo", "fichero": clave[-48:]}), flush=True)
         f = pq.ParquetFile(io.BufferedReader(Rangos(BUCKET + clave), buffer_size=1 << 20))
         md = f.metadata
         ix = {md.schema.column(i).path: i for i in range(md.num_columns)}
@@ -327,6 +328,29 @@ def _catalogo_en_fichero(items, tmp):
     return D.cargar_catalogo(ruta)
 
 
+class Cercanas:
+    """Para no comparar cada lugar con las 3.000 fichas: solo las que no tienen
+    coordenadas y las que están a menos de ~500 m (buscar_en_catalogo descarta
+    de todas formas las que están a más de 400 m)."""
+
+    CELDA = 0.005  # grados (~450-550 m)
+
+    def __init__(self, fichas):
+        self.sin_coord = [f for f in fichas if f["lat"] is None]
+        self.celdas = {}
+        for f in fichas:
+            if f["lat"] is not None:
+                self.celdas.setdefault(self._celda(f["lat"], f["lon"]), []).append(f)
+
+    def _celda(self, lat, lon):
+        return int(math.floor(lat / self.CELDA)), int(math.floor(lon / self.CELDA))
+
+    def de(self, lat, lon):
+        y, x = self._celda(lat, lon)
+        cerca = [f for dy in (-1, 0, 1) for dx in (-1, 0, 1) for f in self.celdas.get((y + dy, x + dx), ())]
+        return self.sin_coord + cerca
+
+
 def vacio(v):
     return not str(v or "").strip()
 
@@ -339,6 +363,7 @@ def comparar(lugares, items, version, fecha):
     with tempfile.TemporaryDirectory() as tmp:
         fichas_borradas = _catalogo_en_fichero(borradas, tmp) if borradas else []
         fichas = _catalogo_en_fichero(activas, tmp)  # el último carga los pesos de palabras
+    cerca_activas, cerca_borradas = Cercanas(fichas), Cercanas(fichas_borradas)
 
     r = {"altas": [], "completar": [], "dudosos": [], "revisar": []}
     cuenta = Counter()
@@ -350,7 +375,7 @@ def comparar(lugares, items, version, fecha):
         if lg["cerrado"]:
             cuenta["cerrado"] += 1
             continue
-        estado, ficha = D.buscar_en_catalogo(lg, fichas)
+        estado, ficha = D.buscar_en_catalogo(lg, cerca_activas.de(lg["lat"], lg["lon"]))
         if estado == "en_catalogo":
             cuenta["ya_en_catalogo"] += 1
             item = por_id.get(str(ficha["id"])) or {}
@@ -371,7 +396,7 @@ def comparar(lugares, items, version, fecha):
         if lg["oid"] in conocidos:
             cuenta["captado_antes"] += 1
             continue
-        if fichas_borradas and D.buscar_en_catalogo(lg, fichas_borradas)[0] == "en_catalogo":
+        if fichas_borradas and D.buscar_en_catalogo(lg, cerca_borradas.de(lg["lat"], lg["lon"]))[0] == "en_catalogo":
             cuenta["en_papelera"] += 1
             continue
         if estado == "dudoso":
@@ -623,6 +648,7 @@ def main():
     if not version:
         raise RuntimeError("No se encontró ninguna versión publicada de Overture.")
 
+    print(json.dumps({"evento": "version", "version": version}), flush=True)
     if args.catalogo:
         data = json.loads(pathlib.Path(args.catalogo).read_text(encoding="utf-8"))
     else:
@@ -644,6 +670,7 @@ def main():
         return
 
     filas = json.loads(pathlib.Path(args.overture).read_text(encoding="utf-8")) if args.overture else descargar(sesion, version)
+    print(json.dumps({"evento": "descargado", "lugares": len(filas)}), flush=True)
     en_chiclana = [x for x in filas if es_chiclana(x)]
     lugares = [lugar(x) for x in en_chiclana]
     r = comparar(lugares, items, version, fecha)

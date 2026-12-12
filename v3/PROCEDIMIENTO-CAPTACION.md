@@ -13,7 +13,7 @@ Contador de datos) mide el resultado.
 
 | Fase | Qué hace | Herramienta | Cuándo corre |
 |---|---|---|---|
-| 1. Detectar | Saber qué negocios existen (solo pistas: nombre, calle, tipo) | Overture Maps (`/captacion-datos/scripts`), OSM (`auditoria-osm-municipal.yml`), detector de Google en el cupo gratis (`detector_google_places.py`), visitas de Miguel, «Añadir un sitio» | Overture y OSM cada mes; Google solo con cupo |
+| 1. Detectar | Saber qué negocios existen (solo pistas: nombre, calle, tipo) | Overture Maps (`captacion_overture.py`, `captacion-overture.yml`), OSM (`auditoria-osm-municipal.yml`), detector de Google en el cupo gratis (`detector_google_places.py`), visitas de Miguel, «Añadir un sitio» | Overture: cada jueves mira si hay versión nueva y la prepara; OSM: lunes; Google solo con cupo |
 | 2. Comparar y dar de alta | Cruzar pistas con el catálogo; revisar **también** los «dudosos» | `cmp.py`, detector (familias y palabras de zona), barrera de duplicados en la base de datos | Cada vez que llega una lista |
 | 3. Buscar la web propia | A cada ficha **sin web** se le busca su web | `buscar_web_propia.py` (`buscar-web-propia.yml`) | Lunes y jueves 03:53 |
 | 4. Leer la web propia | A cada ficha **con web** se le leen los huecos y se verifica | `rastreo_fichas_con_web.py` + `leer_web_propia.py` (`rastreo-fichas-con-web.yml`) | Lunes y jueves 04:23 |
@@ -21,6 +21,17 @@ Contador de datos) mide el resultado.
 
 La fase 3 va antes que la 4: una ficha a la que se le encuentra web se lee en la
 misma pasada, y la fase 4 relee lo que haya quedado.
+
+### Overture cada mes
+
+`captacion-overture.yml` comprueba cada jueves si Overture ha publicado versión
+nueva (sale a mitad de mes). Si la hay, `captacion_overture.py` la descarga, la
+cruza con el catálogo (también la papelera y lo ya captado antes) y deja en los
+artefactos de la ejecución: `alta.sql`, `completar.sql`, sus deshacer,
+`dudosos.csv`, `revisar.csv` (posibles particulares y poca fiabilidad) y un
+resumen. **No escribe en las fichas**: se revisan los dudosos y una muestra de
+las altas, y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
+`site_settings.catalogo.captacion_overture` qué versión ya preparó.
 
 ## Reglas que no se saltan
 
@@ -65,6 +76,7 @@ misma pasada, y la fase 4 relee lo que haya quedado.
 | 26-nov | Ohana, «Costa de la Luz» | Un alquiler vacacional y una villa aceptados como restaurante y hotel: la «calle» coincidía solo por «Barrosa» y «bar» casaba dentro de «Barrosa» | Las palabras de zona no cuentan como calle; la categoría debe ser palabra entera; nombres solo de zona no se buscan |
 | 26-nov | BigMat, Don Gatto | Correo de plantilla (`info@website.com`) y descripción mal descodificada | Correos de plantilla y textos con «�» se descartan |
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
+| 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
 
 ## Comprobación de un sitio notorio
 
