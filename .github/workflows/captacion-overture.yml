@@ -79,6 +79,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/res && cp -r captacion-overture/. /tmp/res/
+          git clean -fdxq   # que no se cuele nada más (la carpeta de salida ni __pycache__)
           if git fetch --depth 1 origin "$rama" 2>/dev/null; then git checkout -q -B "$rama" FETCH_HEAD
           else git checkout -q --orphan "$rama" && git rm -rqf . && printf '# Resultados de la captación mensual de Overture\n\nCada carpeta es una versión. Los SQL los ejecuta Miguel en el SQL Editor de la V3 tras revisar los dudosos.\n' > README.md; fi
           rm -rf "$destino" && mkdir -p "$destino" && cp -r /tmp/res/. "$destino/"

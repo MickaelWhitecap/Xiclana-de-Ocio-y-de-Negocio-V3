@@ -363,6 +363,14 @@ class Cercanas:
         return self.sin_coord + cerca
 
 
+def mismo_nombre_en_otro_sitio(lg, fichas):
+    for f in fichas:
+        if D.familias_compatibles(lg["tipo"], f.get("c")) and \
+                max((D.parecido(lg["nombre"], n) for n in f["nombres"]), default=0.0) >= 1.0:
+            return f
+    return None
+
+
 def vacio(v):
     return not str(v or "").strip()
 
@@ -418,6 +426,15 @@ def comparar(lugares, items, version, fecha, ya_estaban=None):
         if fichas_borradas and D.buscar_en_catalogo(lg, cerca_borradas.de(lg["lat"], lg["lon"]))[0] == "en_catalogo":
             cuenta["en_papelera"] += 1
             continue
+        if estado == "falta":
+            # Overture repite a veces un negocio con otro identificador y en otra
+            # posición (copias de Meta a cientos de metros): si el mismo nombre ya
+            # está en el catálogo en cualquier sitio, no es alta sino dudoso
+            # (lección 12-dic: Neksus, Las 5 farolas, Casa Cuatro).
+            lejos = mismo_nombre_en_otro_sitio(lg, fichas)
+            if lejos:
+                estado, ficha = "dudoso", lejos
+                cuenta["mismo_nombre_en_otro_sitio"] += 1
         if estado == "dudoso":
             cuenta["dudoso"] += 1
             r["dudosos"].append({**lg, "parecido_a": ficha["nombres"][0], "parecido_id": ficha["id"]})
@@ -642,6 +659,9 @@ def self_test():
     assert r["completar"] and r["completar"][0]["id"] == "osm:2" and "r" not in r["completar"][0], r["completar"]
     assert r["cuenta"]["captado_antes"] == 1 and r["cuenta"]["en_papelera"] == 1, r["cuenta"]
     assert r["cuenta"]["posible_particular"] == 1 and r["cuenta"]["tipo_excluido"] == 1 and r["cuenta"]["cerrado"] == 1
+    lejos = {**lg, "oid": "g", "nombre": "Bar El Sitio", "lat": 36.30, "lon": -6.20, "tipo": "bar"}
+    r3 = comparar([lejos], items, "v", "f")
+    assert not r3["altas"] and r3["dudosos"] and r3["cuenta"]["mismo_nombre_en_otro_sitio"] == 1, r3["cuenta"]
     r2 = comparar(lugares, items, "2026-12-16.0", "2026-12-17", ya_estaban={"abc"})
     assert not r2["altas"] and r2["cuenta"]["ya_estaba_en_la_version_anterior"] == 1 and r2["completar"], r2["cuenta"]
     s = sql_alta(r["altas"], "2026-12-16.0", "2026-12-17")

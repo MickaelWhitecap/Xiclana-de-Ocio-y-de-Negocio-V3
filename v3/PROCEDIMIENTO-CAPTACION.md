@@ -29,8 +29,10 @@ nueva (sale a mitad de mes). Si la hay, `captacion_overture.py` la descarga, la
 cruza con el catálogo (también la papelera y lo ya captado antes) y deja en los
 artefactos de la ejecución: `alta.sql`, `completar.sql`, sus deshacer,
 `dudosos.csv`, `revisar.csv` (posibles particulares y poca fiabilidad) y un
-resumen. **No escribe en las fichas**: se revisan los dudosos y una muestra de
-las altas, y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
+resumen, en la rama `captacion-overture-resultados` (una carpeta por versión).
+Solo propone lo que es nuevo respecto a la versión anterior (lo de antes ya se
+revisó). **No escribe en las fichas**: se revisan los dudosos y las altas una a
+una (son pocas cada mes), y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
 `site_settings.catalogo.captacion_overture` qué versión ya preparó.
 
 ## Reglas que no se saltan
@@ -77,6 +79,7 @@ las altas, y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
 | 26-nov | BigMat, Don Gatto | Correo de plantilla (`info@website.com`) y descripción mal descodificada | Correos de plantilla y textos con «�» se descartan |
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
 | 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
+| 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa |
 
 ## Comprobación de un sitio notorio
 
