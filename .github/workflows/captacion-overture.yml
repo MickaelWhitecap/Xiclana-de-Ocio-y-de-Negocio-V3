@@ -53,6 +53,7 @@ jobs:
         run: python v3/captacion_overture.py --self-test
       - name: Descargar, comparar y preparar los SQL
         env:
+          PYTHONUNBUFFERED: "1"
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
           VERSION: ${{ inputs.version }}
           # Una subida a la rama de trabajo es una prueba: prepara siempre y no anota nada.

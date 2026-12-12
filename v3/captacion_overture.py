@@ -33,6 +33,12 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import detector_google_places as D  # noqa: E402
+import functools  # noqa: E402
+
+# Se comparan miles de nombres contra miles de fichas: se recuerdan las palabras
+# de cada nombre en vez de recalcularlas en cada comparación (mismo resultado).
+D.palabras = functools.lru_cache(maxsize=None)(D.palabras)
+D.familia = functools.lru_cache(maxsize=None)(D.familia)
 
 BUCKET = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/"
 CAJA = (-6.26, 36.29, -6.02, 36.48)  # oeste, sur, este, norte (término de Chiclana y alrededores)
