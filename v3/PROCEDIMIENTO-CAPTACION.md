@@ -79,7 +79,7 @@ una (son pocas cada mes), y Miguel ejecuta los SQL en el SQL Editor. Solo anota 
 | 26-nov | BigMat, Don Gatto | Correo de plantilla (`info@website.com`) y descripción mal descodificada | Correos de plantilla y textos con «�» se descartan |
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
 | 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
-| 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa |
+| 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa; sin calle o de una cadena = a revisar |
 
 ## Comprobación de un sitio notorio
 

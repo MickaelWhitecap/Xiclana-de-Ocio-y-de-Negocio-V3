@@ -311,6 +311,7 @@ def lugar(x):
         "cerrado": str(x.get("operating_status") or "") in ("permanently_closed", "closed"),
         "web": web_propia(x), "redes": redes(x), "telefono": telefono_fijo(x), "movil": hay_movil(x),
         "direccion": direccion,
+        "marca": str((((x.get("brand") or {}).get("names") or {}).get("primary")) or ""),
         "origen": "+".join(sorted({str(s.get("dataset")) for s in x.get("sources") or []
                                    if s and s.get("dataset") not in (None, "Overture")})),
     }
@@ -449,6 +450,16 @@ def comparar(lugares, items, version, fecha, ya_estaban=None):
         if lg["confianza"] < 0.7:
             cuenta["poca_fiabilidad"] += 1
             r["revisar"].append({**lg, "motivo": "fiabilidad baja"})
+            continue
+        if not lg["direccion"]:
+            # Sin calle no se puede comprobar dónde está (Portobello Terraza,
+            # «Urbanización San Andrés Golf»): a revisar, no alta directa.
+            cuenta["sin_direccion"] += 1
+            r["revisar"].append({**lg, "motivo": "sin dirección"})
+            continue
+        if lg.get("marca"):
+            cuenta["cadena"] += 1
+            r["revisar"].append({**lg, "motivo": "cadena (" + lg["marca"] + ")"})
             continue
         if posible_particular(lg["nombre"], lg["tipo"], lg["web"]):
             cuenta["posible_particular"] += 1
@@ -637,6 +648,7 @@ def self_test():
          "socials": ["https://www.facebook.com/1"], "addresses": [{"freeform": "Calle Real 1", "postcode": "11130"}],
          "basic_category": "restaurant", "sources": [{"dataset": "meta"}]}
     lg = lugar(x)
+    assert lg["marca"] == "" and lugar({**x, "brand": {"names": {"primary": "Dia"}}})["marca"] == "Dia"
     assert lg["telefono"] == "+34 956 00 00 00" and lg["movil"], lg
     assert lg["web"] == "", "todociudad no es web propia"
     assert lg["direccion"].endswith("Chiclana de la Frontera") and es_chiclana(x)
@@ -662,6 +674,9 @@ def self_test():
     lejos = {**lg, "oid": "g", "nombre": "Bar El Sitio", "lat": 36.30, "lon": -6.20, "tipo": "bar"}
     r3 = comparar([lejos], items, "v", "f")
     assert not r3["altas"] and r3["dudosos"] and r3["cuenta"]["mismo_nombre_en_otro_sitio"] == 1, r3["cuenta"]
+    r4 = comparar([{**lg, "oid": "h", "nombre": "Terraza Nueva", "direccion": ""},
+                   {**lg, "oid": "i", "nombre": "Dia Market", "marca": "Dia", "lat": 36.45, "lon": -6.15}], items, "v", "f")
+    assert not r4["altas"] and r4["cuenta"]["sin_direccion"] == 1 and r4["cuenta"]["cadena"] == 1, r4["cuenta"]
     r2 = comparar(lugares, items, "2026-12-16.0", "2026-12-17", ya_estaban={"abc"})
     assert not r2["altas"] and r2["cuenta"]["ya_estaba_en_la_version_anterior"] == 1 and r2["completar"], r2["cuenta"]
     s = sql_alta(r["altas"], "2026-12-16.0", "2026-12-17")
