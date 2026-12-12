@@ -1,0 +1,2 @@
+-- Deshace alta.sql (Overture 2026-11-18.0, preparado el 2026-12-12): borra solo esas fichas nuevas.
+-- No hubo altas.
