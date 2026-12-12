@@ -122,7 +122,13 @@ PALABRAS_NEGOCIO = set(
 
 def _sesion():
     import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
     s = requests.Session()
+    # S3 corta a veces la conexión: se reintenta hasta 6 veces con espera creciente.
+    reintentos = Retry(total=6, connect=6, read=6, backoff_factor=2,
+                       status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET", "HEAD"))
+    s.mount("https://", HTTPAdapter(max_retries=reintentos))
     s.headers["User-Agent"] = "Xiclana-RAD (captacion Overture)"
     return s
 
