@@ -1,0 +1,72 @@
+name: Captación mensual de Overture Maps
+
+# Fases 1 y 2 del procedimiento único (v3/PROCEDIMIENTO-CAPTACION.md).
+# Overture Maps publica una versión nueva cada mes (normalmente un miércoles a
+# mitad de mes). Esta tarea mira cada jueves si hay versión nueva y, si la hay,
+# prepara la lista de sitios que faltan y los SQL con su deshacer.
+# NUNCA escribe en las fichas: los SQL los ejecuta Miguel en el SQL Editor
+# después de revisar los dudosos. Solo anota qué versión ya preparó.
+on:
+  schedule:
+    - cron: "17 7 * * 4"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión de Overture (vacío = la última publicada)"
+        required: false
+        default: ""
+        type: string
+      forzar:
+        description: "Prepararla aunque ya se hubiera preparado"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "v3/captacion_overture.py"
+      - ".github/workflows/captacion-overture.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: captacion-overture
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    name: Preparar la captación de Overture
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar lector de Overture
+        run: pip install --quiet pyarrow requests
+      - name: Pruebas internas
+        run: python v3/captacion_overture.py --self-test
+      - name: Descargar, comparar y preparar los SQL
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VERSION: ${{ inputs.version }}
+          # Una subida a la rama de trabajo es una prueba: prepara siempre y no anota nada.
+          FORZAR: ${{ (github.event_name == 'push' || inputs.forzar) && '--forzar' || '' }}
+          ESTADO: ${{ github.event_name != 'push' && '--guardar-estado' || '' }}
+        run: python v3/captacion_overture.py --version "$VERSION" --salida captacion-overture $FORZAR $ESTADO
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f captacion-overture/resumen.md ]; then cat captacion-overture/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captacion-overture-${{ github.run_id }}
+          path: captacion-overture/
+          retention-days: 90
+          if-no-files-found: ignore
