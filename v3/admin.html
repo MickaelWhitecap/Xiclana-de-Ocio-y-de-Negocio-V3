@@ -554,14 +554,17 @@ function fillQueueFilters(items){
 function queueMatches(items=visibleItems){
  const q=queueNorm($("#search").value),estado=queueValue("q-estado"),fuente=queueValue("q-fuente"),tipo=queueValue("q-tipo"),zona=queueValue("q-zona"),cat=queueValue("q-cat"),orden=queueValue("q-orden")||"facil",contacto=$("#q-contacto").checked;
  const out=items.filter(x=>{
-  // Al escribir en el buscador se busca en todos los estados, para encontrar siempre cualquier ficha.
-  if(estado&&!q&&estadoDe(x)!==estado)return false;
-  if(fuente&&fuenteDe(x)!==fuente)return false;
-  if(tipo&&String(x.t||"")!==tipo)return false;
-  if(cat&&String(x.c||"Sin categoría")!==cat)return false;
-  if(zona&&zonaDe(x)!==zona)return false;
-  if(contacto&&!hasContact(x))return false;
-  if(!q)return true;
+  // Al escribir en el buscador se busca en TODAS las fichas, sin ningún filtro (caso Che Bar, 14-dic-2026:
+  // un filtro de tipo o «solo con contacto» recordado de otro día la escondía al buscarla por su nombre).
+  if(!q){
+   if(estado&&estadoDe(x)!==estado)return false;
+   if(fuente&&fuenteDe(x)!==fuente)return false;
+   if(tipo&&String(x.t||"")!==tipo)return false;
+   if(cat&&String(x.c||"Sin categoría")!==cat)return false;
+   if(zona&&zonaDe(x)!==zona)return false;
+   if(contacto&&!hasContact(x))return false;
+   return true;
+  }
   // Buscar también por identificador, fuente y cualquier campo importado.
   const searchableStatus=({verificada:"Verificada",pendiente:"Pendiente de verificar",insuficiente:"Datos Dudosos"}[estadoDe(x)]||"");
   return Object.entries(x).some(([k,v])=>k!=="fields"&&queueNorm(typeof v==="object"?JSON.stringify(v):v).includes(q))||queueNorm(searchableStatus).includes(q);
@@ -602,7 +605,7 @@ function refreshList(){
  try{renderCounter()}catch(error){console.warn("Contador de datos no disponible",error)}
  try{fillQueueFilters(visibleItems);renderQueueProgress(visibleItems);renderSummary()}catch(error){console.warn("Cola de verificación",error)}
  const matches=queueMatches(visibleItems),shown=matches.slice(0,queueLimit);
- list.textContent="";$("#count").textContent=matches.length.toLocaleString("es-ES")+" fichas"+(matches.length>shown.length?" · se ven "+shown.length:"")+(queueNorm($("#search").value)&&queueValue("q-estado")?" · buscando en todos los estados":"");
+ list.textContent="";$("#count").textContent=matches.length.toLocaleString("es-ES")+" fichas"+(matches.length>shown.length?" · se ven "+shown.length:"")+(queueNorm($("#search").value)?" · buscando en todas las fichas, sin filtros":"");
  shown.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="item"+(x.id===selectedId?" active":"");b.append(document.createTextNode(x.n||x.nombre||x.name||"Sin nombre"));const small=document.createElement("small");small.textContent=(x.c||"Sin categoría")+" · "+(x.a||"Sin dirección");b.append(small);const completeness=document.createElement("span");completeness.className="pill";completeness.textContent=visitorCompleteness(x)+"/7";completeness.title="Dirección, teléfono, correo, web, horario, descripción y redes sociales";b.append(completeness);const states={verificada:["Verificada","verified"],pendiente:["Pendiente de verificar","pending"],insuficiente:["Datos Dudosos","insufficient"]};const state=states[x.estado_verificacion||"pendiente"]||states.pendiente;const p=document.createElement("span");p.className="verification "+state[1];p.textContent=state[0];p.style.display="table";p.style.marginTop=".1rem";p.style.marginLeft="auto";p.style.fontWeight="400";b.append(p);b.onclick=()=>selectItem(x.id);list.append(b)});
  if(matches.length>shown.length){const more=document.createElement("button");more.type="button";more.className="secondary more";more.textContent="Ver "+Math.min(QUEUE_PAGE,matches.length-shown.length)+" más";more.onclick=()=>{queueLimit+=QUEUE_PAGE;refreshList()};list.append(more)}
  if(!matches.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No hay fichas con estos filtros.";list.append(empty)}
