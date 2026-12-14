@@ -35,6 +35,19 @@ revisó). **No escribe en las fichas**: se revisan los dudosos y las altas una a
 una (son pocas cada mes), y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
 `site_settings.catalogo.captacion_overture` qué versión ya preparó.
 
+### Código QR de cada ficha (14-dic-2026)
+
+Los QR de Instagram y WhatsApp no están publicados en la red: los crea la app al
+momento y no se pueden bajar con un robot (y no rastreamos Instagram, Facebook ni
+Maps). Por eso **no se captan imágenes de QR**: la web pública genera el QR en el
+navegador al abrir la ficha, desde su mejor enlace, en este orden:
+**web propia, si no Instagram, si no Facebook** (decisión de Miguel). No se
+guarda ninguna imagen y no cuesta nada. Un QR puesto a mano en Administración
+(`q`, `qe`) manda siempre sobre el automático.
+
+Así el QR va solo detrás de las fases 3 y 4: cada web o red que se le encuentra
+a una ficha le da también su QR, sin ningún paso más.
+
 ## Reglas que no se saltan
 
 1. **Simular antes de escribir.** Toda tanda nueva se ejecuta primero en modo
@@ -80,6 +93,7 @@ una (son pocas cada mes), y Miguel ejecuta los SQL en el SQL Editor. Solo anota 
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
 | 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
 | 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa; sin calle o de una cadena = a revisar |
+| 14-dic | QR de las fichas | Se pidió «captar los QR de la red», pero los de Instagram y WhatsApp no están publicados; además `vendor/` no se publicaba y «Generar QR» de Administración fallaba en la web | QR automático en el navegador desde web, Instagram o Facebook; `publicar-v3.yml` copia `v3/vendor/` |
 
 ## Comprobación de un sitio notorio
 
