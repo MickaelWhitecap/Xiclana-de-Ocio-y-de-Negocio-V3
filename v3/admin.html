@@ -567,7 +567,9 @@ function queueMatches(items=visibleItems){
   }
   // Buscar también por identificador, fuente y cualquier campo importado.
   const searchableStatus=({verificada:"Verificada",pendiente:"Pendiente de verificar",insuficiente:"Datos Dudosos"}[estadoDe(x)]||"");
-  return Object.entries(x).some(([k,v])=>k!=="fields"&&queueNorm(typeof v==="object"?JSON.stringify(v):v).includes(q))||queueNorm(searchableStatus).includes(q);
+  // También sin espacios ni signos: «chebar» encuentra «Che Bar» y «che-bar» también.
+  const compacto=v=>queueNorm(v).replace(/[^a-z0-9ñ]+/g,""),qc=compacto(q);
+  return Object.entries(x).some(([k,v])=>k!=="fields"&&queueNorm(typeof v==="object"?JSON.stringify(v):v).includes(q))||queueNorm(searchableStatus).includes(q)||(qc.length>=3&&compacto(x.n||x.nombre||x.name).includes(qc));
  });
  const byName=(a,b)=>String(a.n||a.nombre||a.name||"").localeCompare(String(b.n||b.nombre||b.name||""),"es");
  if(orden==="nombre")return out.sort(byName);
