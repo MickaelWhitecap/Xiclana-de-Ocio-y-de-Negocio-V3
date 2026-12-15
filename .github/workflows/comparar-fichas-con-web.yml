@@ -1,0 +1,39 @@
+name: Simulación - comparar fichas con su web (no cambia nada)
+
+# Pedido por Miguel (15-dic-2026): contar cuántas fichas cambiarían de estado si
+# se verifican las que coinciden con su web. Solo lee: no escribe en Supabase.
+# Deja el resultado (JSON + CSV) en la carpeta resultados-comparar-web/ de la rama.
+on:
+  push:
+    branches: [claude/project-thread-mao422]
+    paths:
+      - v3/comparar_fichas_con_web.py
+      - .github/workflows/comparar-fichas-con-web.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparar fichas con su web (solo lectura)
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python v3/comparar_fichas_con_web.py --hilos 24 2>&1 | grep -v '"peticion_'
+      - name: Guardar resultado en la rama
+        if: always()
+        run: |
+          mkdir -p resultados-comparar-web
+          mv comparar-fichas-web.json comparar-fichas-web.csv resultados-comparar-web/ || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add resultados-comparar-web
+          git commit -m "Resultado de la simulación: fichas que coinciden con su web" || exit 0
+          git push
