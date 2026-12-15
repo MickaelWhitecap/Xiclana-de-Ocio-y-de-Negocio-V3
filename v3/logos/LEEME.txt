@@ -1,0 +1,2 @@
+Logotipos de las fichas: copias pequeñas (WebP o SVG) sacadas de la web propia de cada negocio por v3/logo_web_propia.py.
+No editar a mano. La ficha apunta aquí con data.l = "logos/<archivo>".

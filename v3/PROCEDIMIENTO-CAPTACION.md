@@ -9,6 +9,10 @@ Los siete datos que buscamos en cada ficha: **dirección, teléfono, correo, web
 horario, descripción y redes**. El contador de completitud (Administración >
 Contador de datos) mide el resultado.
 
+Además, cuando el negocio lo tiene, su **logotipo** (desde el 11-dic-2026): se saca
+solo de su web propia ya confirmada y se guarda una copia pequeña propia en
+`v3/logos` (decisión de Miguel: gasto cero y sin ancho de banda de Supabase).
+
 ## Las cinco fases (siempre en este orden)
 
 | Fase | Qué hace | Herramienta | Cuándo corre |
@@ -17,6 +21,7 @@ Contador de datos) mide el resultado.
 | 2. Comparar y dar de alta | Cruzar pistas con el catálogo; revisar **también** los «dudosos» | `cmp.py`, detector (familias y palabras de zona), barrera de duplicados en la base de datos | Cada vez que llega una lista |
 | 3. Buscar la web propia | A cada ficha **sin web** se le busca su web | `buscar_web_propia.py` (`buscar-web-propia.yml`) | Lunes y jueves 03:53 |
 | 4. Leer la web propia | A cada ficha **con web** se le leen los huecos y se verifica | `rastreo_fichas_con_web.py` + `leer_web_propia.py` (`rastreo-fichas-con-web.yml`) | Lunes y jueves 04:23 |
+| 4 bis. Logotipo | A cada ficha con web **ya confirmada** (fuente `web_oficial`) y sin logo se le busca el logotipo en la portada y se guarda una copia de ~4 KB | `logo_web_propia.py` (`logos-web-propia.yml`) | Lunes y jueves 06:53 |
 | 5. Vigilar | Encontrar errores y duplicados nuevos | `auditoria_revisar()` (pg_cron 04:15 UTC), vigilancia de duplicados (03:45 UTC), contador | Cada día |
 
 La fase 3 va antes que la 4: una ficha a la que se le encuentra web se lee en la
@@ -91,6 +96,7 @@ a una ficha le da también su QR, sin ningún paso más.
 | 26-nov | Ohana, «Costa de la Luz» | Un alquiler vacacional y una villa aceptados como restaurante y hotel: la «calle» coincidía solo por «Barrosa» y «bar» casaba dentro de «Barrosa» | Las palabras de zona no cuentan como calle; la categoría debe ser palabra entera; nombres solo de zona no se buscan |
 | 26-nov | BigMat, Don Gatto | Correo de plantilla (`info@website.com`) y descripción mal descodificada | Correos de plantilla y textos con «�» se descartan |
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
+| 11-dic | Logotipos | Muchas webs llevan sellos ajenos marcados como «logo» (Kit Digital, fondos europeos, pagos, redes, plantillas) y la foto para redes no es el logo | `logo_web_propia.py`: solo webs ya confirmadas, nunca `og:image`, lista `AJENOS`, pie de página excluido, imagen con tamaño y proporción reales; hoja de revisión en cada simulación |
 | 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
 | 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa; sin calle o de una cadena = a revisar |
 | 14-dic | QR de las fichas | Se pidió «captar los QR de la red», pero los de Instagram y WhatsApp no están publicados; además `vendor/` no se publicaba y «Generar QR» de Administración fallaba en la web | QR automático en el navegador desde web, Instagram o Facebook; `publicar-v3.yml` copia `v3/vendor/` |
