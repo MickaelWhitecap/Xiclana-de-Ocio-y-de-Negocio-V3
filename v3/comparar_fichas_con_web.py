@@ -106,7 +106,6 @@ def comparar(ficha, estado):
         paginas, motivo = None, "error"
     fila["lectura"] = motivo
     if not paginas:
-        fila.update(coincide="", propuesta=estado, razon="no se pudo leer la web")
         return fila
     partes, tels_web, mails_web = [], set(), set()
     for url, (p, j) in paginas:
@@ -129,29 +128,93 @@ def comparar(ficha, estado):
     p0 = paginas[0][1][0]
     presentacion = " ".join(p0.title_parts) + " " + " ".join(p0.meta.get(k, "") for k in ("description", "og:description", "og:title"))
     otro = lector.otro_municipio(presentacion)
-    coincide = c_tel or c_mail or (c_nom and c_dir)
     fila.update(nombre_en_web="sí" if c_nom else "no", telefono_coincide="sí" if c_tel else ("no" if tels_ficha else "ficha sin tel."),
                 correo_coincide="sí" if c_mail else ("no" if mails_ficha else "ficha sin correo"),
                 direccion_coincide="sí" if c_dir else ("no" if ficha.get("a") else "ficha sin dirección"),
                 web_nombra_chiclana="sí" if chiclana else "no", otro_municipio=otro,
-                telefonos_web=" / ".join(sorted(tels_web))[:120], coincide="sí" if coincide else "no")
-    if otro and not (c_tel or c_mail or c_dir):
-        fila.update(propuesta="insuficiente", razon=f"la web se presenta en {otro}")
-    elif coincide:
-        fila.update(propuesta="verificada", razon="la web publica " + ", ".join(
-            x for x, ok in (("el mismo teléfono", c_tel), ("el mismo correo", c_mail), ("nombre y dirección", c_nom and c_dir)) if ok))
-    elif estado == "verificada" and not (c_nom or c_tel or c_mail or c_dir):
-        fila.update(propuesta="pendiente", razon="la web no nombra el negocio ni publica ninguno de sus datos")
-    else:
-        fila.update(propuesta=estado, razon="sin coincidencia suficiente; se deja como está")
+                telefonos_coinciden=" / ".join(sorted(tels_ficha & tels_web)),
+                telefonos_web=" / ".join(sorted(tels_web))[:120])
     return fila
+
+
+def decidir(fila, telefonos_compartidos):
+    """Propuesta de estado a partir de lo leído. Reglas prudentes (revisión del 15-dic-2026):
+    - un directorio (esplaces.me, páginas amarillas...) no es la web del negocio;
+    - un teléfono que comparten 3 o más fichas (centralita de una cadena) no basta;
+    - el teléfono solo basta si la web también nombra el negocio o publica su correo;
+    - las fichas en «Datos dudosos» no se tocan: su duda es de ubicación o identidad;
+    - «otro municipio» solo si la web no nombra Chiclana en ningún sitio (ni en la
+      dirección de la página) y el municipio no forma parte del nombre de la ficha."""
+    estado = fila["estado_actual"]
+    if fila.get("lectura") != "leida":
+        return estado, "no se pudo leer la web"
+    host = lector.host_de(fila["web"])
+    if any(host == h or host.endswith("." + h) for h in rad.HOSTS_NO_WEB_PROPIA + ("esplaces.me",)):
+        return estado, "el enlace es un directorio, no la web del negocio"
+    si = lambda k: fila.get(k) == "sí"
+    propios = [t for t in str(fila.get("telefonos_coinciden") or "").split(" / ") if t and telefonos_compartidos.get(t, 0) < 3]
+    c_tel = bool(propios) and (si("nombre_en_web") or si("correo_coincide"))
+    c_mail, c_nom, c_dir = si("correo_coincide"), si("nombre_en_web"), si("direccion_coincide")
+    otro = fila.get("otro_municipio") or ""
+    chiclana = si("web_nombra_chiclana") or "chiclana" in fila["web"].lower()
+    if estado == "insuficiente":
+        return estado, "ficha en Datos dudosos: se deja para revisión humana"
+    if otro and not chiclana and otro not in rad.norm(fila["nombre"]) and not (fila.get("telefonos_coinciden") or c_mail or c_dir):
+        return "insuficiente", f"la web se presenta en {otro.title()} y no nombra Chiclana"
+    if c_tel or c_mail or (c_nom and c_dir):
+        return "verificada", "la web publica " + ", ".join(
+            x for x, ok in (("el mismo teléfono", c_tel), ("el mismo correo", c_mail), ("nombre y dirección", c_nom and c_dir)) if ok)
+    if estado == "verificada" and not (c_nom or fila.get("telefonos_coinciden") or c_mail or c_dir):
+        return "pendiente", "la web no nombra el negocio ni publica ninguno de sus datos"
+    return estado, "sin coincidencia suficiente; se deja como está"
+
+
+def resumir(out):
+    compartidos = Counter(t for f in out for t in set(rad.extract_phones(f.get("telefono_ficha") or "")))
+    for f in out:
+        f["propuesta"], f["razon"] = decidir(f, compartidos)
+        f["coincide"] = "sí" if f["propuesta"] == "verificada" else ""
+    trans = Counter((f["estado_actual"], f["propuesta"]) for f in out)
+    return {
+        "fichas_con_web": len(out),
+        "antes": dict(Counter(f["estado_actual"] for f in out)),
+        "despues": dict(Counter(f["propuesta"] for f in out)),
+        "cambios": {f"{a} -> {b}": n for (a, b), n in sorted(trans.items()) if a != b},
+        "sin_cambio": {a: n for (a, b), n in sorted(trans.items()) if a == b},
+        "lectura": dict(Counter(f["lectura"] for f in out)),
+        "razones": dict(Counter(f"{f['estado_actual']} -> {f['propuesta']}: {f['razon']}" for f in out)),
+    }
+
+
+def escribir(out, resumen, carpeta="."):
+    carpeta = pathlib.Path(carpeta)
+    (carpeta / "comparar-fichas-web.json").write_text(json.dumps({"resumen": resumen, "detalle": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    campos = ["id", "nombre", "estado_actual", "propuesta", "razon", "web", "lectura", "nombre_en_web",
+              "telefono_coincide", "correo_coincide", "direccion_coincide", "web_nombra_chiclana", "otro_municipio",
+              "telefono_ficha", "telefonos_web", "correo_ficha", "direccion_ficha"]
+    with open(carpeta / "comparar-fichas-web.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=campos, extrasaction="ignore")
+        w.writeheader()
+        for f in sorted(out, key=lambda x: (x["estado_actual"] == x["propuesta"], x["estado_actual"], x["propuesta"], x["nombre"])):
+            w.writerow(f)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--hilos", type=int, default=24)
     ap.add_argument("--limite", type=int, default=0)
+    ap.add_argument("--reclasificar", help="Recalcula propuestas desde un comparar-fichas-web.json ya leído.")
     args = ap.parse_args()
+    if args.reclasificar:
+        out = json.loads(pathlib.Path(args.reclasificar).read_text(encoding="utf-8"))["detalle"]
+        for f in out:  # informes antiguos sin esta columna
+            if "telefonos_coinciden" not in f and f.get("lectura") == "leida":
+                web = set(str(f.get("telefonos_web") or "").split(" / "))
+                f["telefonos_coinciden"] = " / ".join(sorted(set(rad.extract_phones(f.get("telefono_ficha") or "")) & web))
+        resumen = resumir(out)
+        escribir(out, resumen, pathlib.Path(args.reclasificar).parent)
+        print(json.dumps(resumen, ensure_ascii=False, indent=1))
+        return
     base, key = catalog.connection()
     filas = catalog.fetch_all(base, key, "listings", "id,data,is_published,is_deleted", "id.asc")
     fichas = []
@@ -175,25 +238,8 @@ def main():
             out.append(fu.result())
             if n % 50 == 0:
                 print(f"{n}/{len(fichas)} en {round(time.monotonic() - inicio)} s", flush=True)
-    trans = Counter((f["estado_actual"], f["propuesta"]) for f in out)
-    resumen = {
-        "fichas_con_web": len(out),
-        "antes": dict(Counter(f["estado_actual"] for f in out)),
-        "despues": dict(Counter(f["propuesta"] for f in out)),
-        "cambios": {f"{a} -> {b}": n for (a, b), n in sorted(trans.items()) if a != b},
-        "sin_cambio": {a: n for (a, b), n in sorted(trans.items()) if a == b},
-        "lectura": dict(Counter(f["lectura"] for f in out)),
-        "razones": dict(Counter(f"{f['estado_actual']} -> {f['propuesta']}: {f['razon']}" for f in out)),
-    }
-    pathlib.Path("comparar-fichas-web.json").write_text(json.dumps({"resumen": resumen, "detalle": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-    campos = ["id", "nombre", "estado_actual", "propuesta", "razon", "web", "lectura", "coincide", "nombre_en_web",
-              "telefono_coincide", "correo_coincide", "direccion_coincide", "web_nombra_chiclana", "otro_municipio",
-              "telefono_ficha", "telefonos_web", "correo_ficha", "direccion_ficha"]
-    with open("comparar-fichas-web.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=campos, extrasaction="ignore")
-        w.writeheader()
-        for f in sorted(out, key=lambda x: (x["estado_actual"] == x["propuesta"], x["estado_actual"], x["propuesta"], x["nombre"])):
-            w.writerow(f)
+    resumen = resumir(out)
+    escribir(out, resumen)
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
 
 
