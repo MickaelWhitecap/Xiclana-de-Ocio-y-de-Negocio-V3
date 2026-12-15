@@ -90,6 +90,7 @@ h3{color:var(--acc)}
 .bs-a a:hover{transform:translateY(-2px)}.bs-a a.b1:hover{box-shadow:0 10px 24px rgba(246,185,59,.5)}
 @media(max-width:600px){.bs{padding:1.15rem;gap:1rem}.bs-logo{max-height:90px}.bs-ic{width:64px;height:64px;font-size:1.8rem}.bs-a a{flex:1 1 auto;text-align:center}}
 @media(prefers-reduced-motion:reduce){.bs-a a{transition:none}.bs-a a:hover{transform:none}}
+.qr-box{border:1px dashed var(--bd);border-radius:10px;padding:.8rem}.qr-main{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.qr-pasos{flex:1 1 320px}.qr-pasos ol{margin:.4rem 0 .2rem 1.2rem;padding:0;line-height:1.5}.qr-box .qr-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}.qr-vista{width:150px;height:150px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:10px;text-align:center}.qr-vista img{width:146px;height:146px;object-fit:contain;background:#fff;border-radius:9px;padding:.3rem}.qr-box label.button.secondary{background:var(--field)!important;color:var(--ink)!important;border:1px solid var(--bd)}.qr-extra{margin-top:.7rem}.qr-extra summary{cursor:pointer}
 .ad-upload-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.45rem}.ad-upload-row img{max-height:56px;max-width:140px;border-radius:8px;background:#0d2238;padding:.3rem}
 .hist-list{display:grid;gap:.6rem;margin-top:.8rem}.hist-item{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);border-radius:12px;padding:.7rem .8rem;background:var(--soft)}.hist-item img{height:44px;width:auto;max-width:110px;border-radius:8px;background:#0d2238;padding:.25rem}.hist-txt{flex:1 1 240px;min-width:0}.hist-txt b{display:block}.hist-actions{display:flex;gap:.4rem;flex-wrap:wrap}
 </style>
@@ -152,6 +153,7 @@ h3{color:var(--acc)}
 <div class="wide"><label for="w">4. Página web (URL completa)</label><input id="w" name="w" type="url" placeholder="https://…" maxlength="500"></div>
 <div class="wide"><label for="h">5. Horario</label><input id="h" name="h" maxlength="300"></div>
 <div class="wide"><label for="r">7. Redes sociales (enlaces completos, separados por espacios)</label><input id="r" name="r" maxlength="500" placeholder="https://www.instagram.com/… https://www.facebook.com/…"></div>
+<div class="wide qr-box" id="qr-box"><strong>Código QR</strong><div class="qr-main"><div class="qr-pasos"><ol><li>En Instagram (o donde esté), haz <b>clic derecho sobre el QR</b> y elige <b>«Copiar imagen»</b>.</li><li>Vuelve aquí y pulsa <b>«📋 Pegar QR»</b>.</li><li>Cuando veas el QR a la derecha, pulsa <b>«Guardar ficha»</b> (abajo del todo).</li></ol><div class="qr-row"><button id="qr-paste" type="button">📋 Pegar QR</button><label class="button secondary" style="margin:0">Subir archivo<input id="qr-file" type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" hidden></label><button id="qr-remove" type="button" class="secondary">Quitar QR</button></div></div><div class="qr-vista"><img id="qr-preview" alt="QR de la ficha" hidden><span id="qr-empty" class="muted">Sin QR todavía</span></div></div><details class="qr-extra"><summary>¿No tienes la imagen del QR? Créalo a partir de un enlace</summary><label for="qe">Enlace (por ejemplo, tu Instagram o tu WhatsApp)</label><input id="qe" name="qe" type="url" maxlength="500" placeholder="https://www.instagram.com/tu_cuenta · https://wa.me/34600000000"><div class="qr-row"><button id="qr-generate" type="button" class="secondary">Crear QR con este enlace</button></div><input id="q" name="q" type="hidden"></details></div>
 <div class="wide"><label for="s">Dato destacado (no computa)</label><input id="s" name="s" maxlength="500"></div>
 <div class="wide"><label for="d">6. Descripción</label><textarea id="d" name="d" rows="4" maxlength="3000"></textarea></div>
 <div><label for="lat">Latitud (opcional; no computa)</label><input id="lat" name="lat" type="number" step="any"></div>
@@ -341,7 +343,7 @@ h3{color:var(--acc)}
 const $=s=>document.querySelector(s), status=$("#status"), login=$("#login"), app=$("#app"), logout=$("#logout"), form=$("#record-form"), list=$("#list");
 const config=window.XICLANA_SUPABASE||{};
 let client=null,user=null,baseItems=[],overrides=[],categories=[],proposals=[],reviewCandidates=[],addressProposals=[],selectedId=null,isNew=false,visibleItems=[],adSlots=[];
-const fieldNames=["n","t","c","a","p","e","w","h","r","s","d","lat","lon"];
+const fieldNames=["n","t","c","a","p","e","w","h","r","q","qe","s","d","lat","lon"];
  // Evita que validaciones HTML heredadas bloqueen silenciosamente el guardado de otro campo.
 form.noValidate=true;
 function message(text,type=""){status.textContent=text;status.className="status"+(type?" "+type:"");status.classList.remove("hidden")}
@@ -552,17 +554,22 @@ function fillQueueFilters(items){
 function queueMatches(items=visibleItems){
  const q=queueNorm($("#search").value),estado=queueValue("q-estado"),fuente=queueValue("q-fuente"),tipo=queueValue("q-tipo"),zona=queueValue("q-zona"),cat=queueValue("q-cat"),orden=queueValue("q-orden")||"facil",contacto=$("#q-contacto").checked;
  const out=items.filter(x=>{
-  // Al escribir en el buscador se busca en todos los estados, para encontrar siempre cualquier ficha.
-  if(estado&&!q&&estadoDe(x)!==estado)return false;
-  if(fuente&&fuenteDe(x)!==fuente)return false;
-  if(tipo&&String(x.t||"")!==tipo)return false;
-  if(cat&&String(x.c||"Sin categoría")!==cat)return false;
-  if(zona&&zonaDe(x)!==zona)return false;
-  if(contacto&&!hasContact(x))return false;
-  if(!q)return true;
+  // Al escribir en el buscador se busca en TODAS las fichas, sin ningún filtro (caso Che Bar, 14-dic-2026:
+  // un filtro de tipo o «solo con contacto» recordado de otro día la escondía al buscarla por su nombre).
+  if(!q){
+   if(estado&&estadoDe(x)!==estado)return false;
+   if(fuente&&fuenteDe(x)!==fuente)return false;
+   if(tipo&&String(x.t||"")!==tipo)return false;
+   if(cat&&String(x.c||"Sin categoría")!==cat)return false;
+   if(zona&&zonaDe(x)!==zona)return false;
+   if(contacto&&!hasContact(x))return false;
+   return true;
+  }
   // Buscar también por identificador, fuente y cualquier campo importado.
   const searchableStatus=({verificada:"Verificada",pendiente:"Pendiente de verificar",insuficiente:"Datos Dudosos"}[estadoDe(x)]||"");
-  return Object.entries(x).some(([k,v])=>k!=="fields"&&queueNorm(typeof v==="object"?JSON.stringify(v):v).includes(q))||queueNorm(searchableStatus).includes(q);
+  // También sin espacios ni signos: «chebar» encuentra «Che Bar» y «che-bar» también.
+  const compacto=v=>queueNorm(v).replace(/[^a-z0-9ñ]+/g,""),qc=compacto(q);
+  return Object.entries(x).some(([k,v])=>k!=="fields"&&queueNorm(typeof v==="object"?JSON.stringify(v):v).includes(q))||queueNorm(searchableStatus).includes(q)||(qc.length>=3&&compacto(x.n||x.nombre||x.name).includes(qc));
  });
  const byName=(a,b)=>String(a.n||a.nombre||a.name||"").localeCompare(String(b.n||b.nombre||b.name||""),"es");
  if(orden==="nombre")return out.sort(byName);
@@ -600,7 +607,7 @@ function refreshList(){
  try{renderCounter()}catch(error){console.warn("Contador de datos no disponible",error)}
  try{fillQueueFilters(visibleItems);renderQueueProgress(visibleItems);renderSummary()}catch(error){console.warn("Cola de verificación",error)}
  const matches=queueMatches(visibleItems),shown=matches.slice(0,queueLimit);
- list.textContent="";$("#count").textContent=matches.length.toLocaleString("es-ES")+" fichas"+(matches.length>shown.length?" · se ven "+shown.length:"")+(queueNorm($("#search").value)&&queueValue("q-estado")?" · buscando en todos los estados":"");
+ list.textContent="";$("#count").textContent=matches.length.toLocaleString("es-ES")+" fichas"+(matches.length>shown.length?" · se ven "+shown.length:"")+(queueNorm($("#search").value)?" · buscando en todas las fichas, sin filtros":"");
  shown.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="item"+(x.id===selectedId?" active":"");b.append(document.createTextNode(x.n||x.nombre||x.name||"Sin nombre"));const small=document.createElement("small");small.textContent=(x.c||"Sin categoría")+" · "+(x.a||"Sin dirección");b.append(small);const completeness=document.createElement("span");completeness.className="pill";completeness.textContent=visitorCompleteness(x)+"/7";completeness.title="Dirección, teléfono, correo, web, horario, descripción y redes sociales";b.append(completeness);const states={verificada:["Verificada","verified"],pendiente:["Pendiente de verificar","pending"],insuficiente:["Datos Dudosos","insufficient"]};const state=states[x.estado_verificacion||"pendiente"]||states.pendiente;const p=document.createElement("span");p.className="verification "+state[1];p.textContent=state[0];p.style.display="table";p.style.marginTop=".1rem";p.style.marginLeft="auto";p.style.fontWeight="400";b.append(p);b.onclick=()=>selectItem(x.id);list.append(b)});
  if(matches.length>shown.length){const more=document.createElement("button");more.type="button";more.className="secondary more";more.textContent="Ver "+Math.min(QUEUE_PAGE,matches.length-shown.length)+" más";more.onclick=()=>{queueLimit+=QUEUE_PAGE;refreshList()};list.append(more)}
  if(!matches.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No hay fichas con estos filtros.";list.append(empty)}
@@ -726,9 +733,9 @@ async function addAlternateContact(){
 }
 function localDateInput(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function normalizeDateInput(value){const s=String(value||"").trim();if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})$/);return m?m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0"):""}
-function selectItem(id){const x=effectiveItems().find(v=>v.id===id);if(!x)return;selectedId=id;isNew=!!x.is_new;$("#collab-panel").classList.remove("hidden");$("#queue-actions").classList.remove("hidden");$("#collab-issue").disabled=false;$("#collab-revoke").disabled=false;$("#collab-link-url").value="";$("#form-title").textContent=x.n;$("#record-meta").textContent=visitorCompleteness(x)+"/7 datos útiles · Estado: "+({verificada:"Verificada",pendiente:"Pendiente de verificar",insuficiente:"Datos Dudosos"}[x.estado_verificacion||"pendiente"]||"Pendiente de verificar");$("#delete-button").disabled=false;$("#empty-editor").classList.add("hidden");form.classList.remove("hidden");fieldNames.forEach(k=>{const input=form.elements[k];input.value=x[k]??""});$("#estado-verificacion").value=x.estado_verificacion||"pendiente";$("#f").value=x.f||"";$("#v").value=normalizeDateInput(x.v);renderAlternateContacts(x);refreshList()}
+function selectItem(id){const x=effectiveItems().find(v=>v.id===id);if(!x)return;selectedId=id;isNew=!!x.is_new;$("#collab-panel").classList.remove("hidden");$("#queue-actions").classList.remove("hidden");$("#collab-issue").disabled=false;$("#collab-revoke").disabled=false;$("#collab-link-url").value="";$("#form-title").textContent=x.n;$("#record-meta").textContent=visitorCompleteness(x)+"/7 datos útiles · Estado: "+({verificada:"Verificada",pendiente:"Pendiente de verificar",insuficiente:"Datos Dudosos"}[x.estado_verificacion||"pendiente"]||"Pendiente de verificar");$("#delete-button").disabled=false;$("#empty-editor").classList.add("hidden");form.classList.remove("hidden");fieldNames.forEach(k=>{const input=form.elements[k];input.value=x[k]??""});$("#estado-verificacion").value=x.estado_verificacion||"pendiente";$("#f").value=x.f||"";$("#v").value=normalizeDateInput(x.v);renderAlternateContacts(x);qrPreview();refreshList()}
 $("#estado-verificacion").addEventListener("change",()=>{if($("#estado-verificacion").value==="verificada"&&!$("#v").value)$("#v").value=localDateInput()});
-function startNew(){selectedId="new:"+crypto.randomUUID();isNew=true;$("#collab-panel").classList.add("hidden");$("#queue-actions").classList.add("hidden");$("#alternate-contacts").classList.add("hidden");$("#form-title").textContent="Nueva ficha";$("#record-meta").textContent="Se añadirá al directorio público";$("#delete-button").disabled=true;$("#empty-editor").classList.add("hidden");form.classList.remove("hidden");form.reset();$("#t").value="negocio";$("#estado-verificacion").value="pendiente";$("#v").value=new Date().toISOString().slice(0,10);refreshList()}
+function startNew(){selectedId="new:"+crypto.randomUUID();isNew=true;$("#collab-panel").classList.add("hidden");$("#queue-actions").classList.add("hidden");$("#alternate-contacts").classList.add("hidden");$("#form-title").textContent="Nueva ficha";$("#record-meta").textContent="Se añadirá al directorio público";$("#delete-button").disabled=true;$("#empty-editor").classList.add("hidden");form.classList.remove("hidden");form.reset();$("#t").value="negocio";$("#estado-verificacion").value="pendiente";$("#v").value=new Date().toISOString().slice(0,10);qrPreview();refreshList()}
 function cancelEdit(){selectedId=null;isNew=false;$("#collab-panel").classList.add("hidden");$("#queue-actions").classList.add("hidden");form.classList.add("hidden");$("#alternate-contacts").classList.add("hidden");$("#empty-editor").classList.remove("hidden");$("#form-title").textContent="Selecciona una ficha";$("#record-meta").textContent="";refreshList()}
 function candidateKey(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 // Misma regla que address_key() en rastreo_web_publico.py: «Av.» y «Avenida»,
@@ -1188,6 +1195,32 @@ function renderAd3Preview(){const box=$("#ad3-preview"),f=adForm(3);if(!box||!f)
  c.append(t);if(a.childNodes.length)c.append(a);box.append(c);
  const st=adForm(3).querySelector('[data-key="status"]').value,note=mk("p","muted",st==="active"?"Estado: activo. Saldrá en la web dentro de las fechas indicadas.":"Estado: no activo. Mientras tanto, la web muestra «Tu negocio aquí».");box.append(note)}
 wireAdUploads();
+// Código QR de la ficha (pedido por Miguel, 14-dic-2026): campo q = imagen del QR (Storage «anuncios», carpeta qr/), qe = enlace al que lleva.
+// Generar el QR se hace en el propio navegador con qrcode-generator (MIT, vendor/qrcode-generator.js): gasto cero.
+function qrPreview(){const u=$("#q").value.trim(),pv=$("#qr-preview");pv.hidden=!/^https?:\/\//.test(u);if(!pv.hidden)pv.src=u;else pv.removeAttribute("src");$("#qr-empty").hidden=!pv.hidden}
+function cargarLibreriaQR(){if(window.qrcode)return Promise.resolve(window.qrcode);return new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="./vendor/qrcode-generator.js";sc.onload=()=>window.qrcode?ok(window.qrcode):ko(new Error("No se pudo cargar el generador de QR."));sc.onerror=()=>ko(new Error("No se pudo cargar el generador de QR."));document.head.append(sc)})}
+function nombreArchivoQR(ext){const base=String($("#n").value||"ficha").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).toLowerCase()||"ficha";return "qr/"+base+"-"+Date.now()+"."+ext}
+async function subirQR(blob,ext){if(!user)throw new Error("No hay una sesión administrativa activa.");const path=nombreArchivoQR(ext);const {error}=await client.storage.from("anuncios").upload(path,blob,{cacheControl:"31536000",upsert:false,contentType:blob.type||undefined});if(error)throw error;$("#q").value=client.storage.from("anuncios").getPublicUrl(path).data.publicUrl;qrPreview()}
+// Las fotos grandes se reducen a 600 px como máximo para que la ficha pública gaste poco tráfico.
+async function reducirImagenQR(fl){if(fl.type==="image/svg+xml")return {blob:fl,ext:"svg"};const bmp=await createImageBitmap(fl);const lado=Math.max(bmp.width,bmp.height);if(lado<=600&&fl.size<=150*1024){const ext=fl.type==="image/png"?"png":fl.type==="image/webp"?"webp":"jpg";return {blob:fl,ext}}const k=Math.min(1,600/lado),cv=document.createElement("canvas");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,"image/webp",.92));if(!blob)throw new Error("No se pudo preparar la imagen.");return {blob,ext:"webp"}}
+function generarQRBlob(texto){const qr=window.qrcode(0,"M");qr.addData(unescape(encodeURIComponent(texto)));qr.make();const n=qr.getModuleCount(),margen=4,px=8,cv=document.createElement("canvas");cv.width=cv.height=(n+margen*2)*px;const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle="#000";for(let f=0;f<n;f++)for(let c=0;c<n;c++)if(qr.isDark(f,c))cx.fillRect((c+margen)*px,(f+margen)*px,px,px);return new Promise((ok,ko)=>cv.toBlob(b=>b?ok(b):ko(new Error("No se pudo crear la imagen del QR.")),"image/png"))}
+
+$("#qr-remove").addEventListener("click",()=>{$("#q").value="";$("#qe").value="";qrPreview();message("QR quitado de la ficha. Pulsa «Guardar ficha» para que desaparezca de la web.","ok")});
+const TIPOS_QR=["image/png","image/webp","image/jpeg","image/svg+xml"];
+// Las imágenes pegadas (capturas, QR copiado de Instagram…) pueden pesar más de 2 MB: se reducen antes de subirlas.
+async function procesarImagenQR(fl,origen){if(!TIPOS_QR.includes(fl.type)){message("Ese archivo no es una imagen PNG, WebP, JPG o SVG.","error");return}if(fl.type==="image/svg+xml"&&fl.size>2*1024*1024){message("La imagen pesa más de 2 MB. Usa una más ligera.","error");return}
+ message("Subiendo la imagen del QR…");try{const {blob,ext}=await reducirImagenQR(fl);if(blob.size>2*1024*1024)throw new Error("la imagen pesa más de 2 MB");await subirQR(blob,ext);message("QR "+origen+". Ya se ve a la derecha. Ahora pulsa «Guardar ficha» (abajo del todo) para que salga en la web.","ok")}catch(err){message("No se pudo subir el QR: "+(err.message||"error desconocido"),"error")}}
+$("#qr-file").addEventListener("change",async e=>{const inp=e.target,fl=inp.files&&inp.files[0];if(!fl)return;try{await procesarImagenQR(fl,"subido")}finally{inp.value=""}});
+// Pegar con el botón: lee el portapapeles (el navegador puede pedir permiso la primera vez).
+$("#qr-paste").addEventListener("click",async()=>{if(!navigator.clipboard?.read){message("Este navegador no deja leer el portapapeles con el botón. Haz clic en la página y pulsa Ctrl+V (⌘+V en Mac).","error");return}
+ try{const items=await navigator.clipboard.read();for(const it of items){const tipo=it.types.find(t=>t.startsWith("image/"));if(tipo){const blob=await it.getType(tipo);await procesarImagenQR(new File([blob],"qr-pegado",{type:blob.type||tipo}),"pegado");return}}
+  for(const it of items){if(it.types.includes("text/plain")){const t=(await (await it.getType("text/plain")).text()).trim();if(/^https?:\/\/\S+$/.test(t)){$("#qe").value=t;$("#qe").closest("details").open=true;message("Lo copiado es un enlace, no una imagen. Lo he puesto en «Créalo a partir de un enlace»: pulsa «Crear QR con este enlace».","ok");return}}}
+  message("No hay ninguna imagen copiada. En Instagram, pulsa «Descargar código QR» y usa «Subir imagen del QR», o copia la imagen y vuelve a pulsar «Pegar QR».","error")}
+ catch(err){message("No se pudo leer lo copiado ("+(err.message||"permiso denegado")+"). Prueba con Ctrl+V (⌘+V en Mac) o con «Subir imagen del QR».","error")}});
+// Pegar con Ctrl+V / ⌘+V mientras la ficha está abierta: solo actúa si lo copiado es una imagen; el texto se pega como siempre.
+document.addEventListener("paste",e=>{if(form.classList.contains("hidden"))return;const fl=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith("image/"));if(!fl)return;e.preventDefault();procesarImagenQR(fl,"pegado")});
+$("#qr-generate").addEventListener("click",async()=>{const enlace=$("#qe").value.trim();let u;try{u=new URL(enlace)}catch(_){message("Escribe primero el enlace completo, por ejemplo https://wa.me/34600000000.","error");$("#qe").closest("details").open=true;$("#qe").focus();return}if(!["http:","https:"].includes(u.protocol)){message("El enlace del QR debe empezar por http:// o https://.","error");return}
+ const b=$("#qr-generate");b.disabled=true;b.textContent="Generando…";try{await cargarLibreriaQR();await subirQR(await generarQRBlob(enlace),"png");message("QR generado. Ya se ve a la derecha. Ahora pulsa «Guardar ficha» (abajo del todo) para que salga en la web.","ok")}catch(err){message("No se pudo generar el QR: "+(err.message||"error desconocido"),"error")}finally{b.disabled=false;b.textContent="Crear QR con este enlace"}});
 if(adForm(3)){adForm(3).addEventListener("input",renderAd3Preview);adForm(3).addEventListener("change",renderAd3Preview);renderAd3Preview()}
 $("#ads-refresh").addEventListener("click",async()=>{try{await loadAdvertisingSlots();message("Espacios publicitarios actualizados.","ok")}catch(err){message(err.message,"error")}});
 
@@ -1362,6 +1395,7 @@ form.addEventListener("submit",async e=>{
   // Validar correo y web solo si se han modificado; no bloquear la edición por datos heredados.
   if(fields.e&&String(fields.e)!==String(original.e||"")&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.e))throw new Error("El correo electrónico introducido no tiene un formato válido.");
   if(fields.w&&String(fields.w)!==String(original.w||"")){let u;try{u=new URL(fields.w)}catch(_){throw new Error("La página web debe incluir una URL completa, por ejemplo https://ejemplo.es.")}if(!["http:","https:"].includes(u.protocol))throw new Error("La página web debe comenzar por http:// o https://.");}
+  [["q","La imagen del QR"],["qe","El enlace del QR"]].forEach(([k,label])=>{if(!fields[k])return;let u;try{u=new URL(fields[k])}catch(_){throw new Error(label+" debe ser una dirección completa que empiece por https://.")}if(!["http:","https:"].includes(u.protocol))throw new Error(label+" debe empezar por http:// o https://.")});
   const newRecord=String(selectedId).startsWith("new:"),id=newRecord?"manual:"+crypto.randomUUID():selectedId;
   fields.estado_verificacion=$("#estado-verificacion").value;
   fields.f=$("#f").value.trim();fields.v=normalizeDateInput($("#v").value);if(fields.estado_verificacion==="verificada"&&!fields.v){fields.v=localDateInput();$("#v").value=fields.v}

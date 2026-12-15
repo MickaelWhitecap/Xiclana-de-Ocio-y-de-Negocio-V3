@@ -17,7 +17,7 @@ solo de su web propia ya confirmada y se guarda una copia pequeña propia en
 
 | Fase | Qué hace | Herramienta | Cuándo corre |
 |---|---|---|---|
-| 1. Detectar | Saber qué negocios existen (solo pistas: nombre, calle, tipo) | Overture Maps (`/captacion-datos/scripts`), OSM (`auditoria-osm-municipal.yml`), detector de Google en el cupo gratis (`detector_google_places.py`), visitas de Miguel, «Añadir un sitio» | Overture y OSM cada mes; Google solo con cupo |
+| 1. Detectar | Saber qué negocios existen (solo pistas: nombre, calle, tipo) | Overture Maps (`captacion_overture.py`, `captacion-overture.yml`), OSM (`auditoria-osm-municipal.yml`), detector de Google en el cupo gratis (`detector_google_places.py`), visitas de Miguel, «Añadir un sitio» | Overture: cada jueves mira si hay versión nueva y la prepara; OSM: lunes; Google solo con cupo |
 | 2. Comparar y dar de alta | Cruzar pistas con el catálogo; revisar **también** los «dudosos» | `cmp.py`, detector (familias y palabras de zona), barrera de duplicados en la base de datos | Cada vez que llega una lista |
 | 3. Buscar la web propia | A cada ficha **sin web** se le busca su web | `buscar_web_propia.py` (`buscar-web-propia.yml`) | Lunes y jueves 03:53 |
 | 4. Leer la web propia | A cada ficha **con web** se le leen los huecos y se verifica | `rastreo_fichas_con_web.py` + `leer_web_propia.py` (`rastreo-fichas-con-web.yml`) | Lunes y jueves 04:23 |
@@ -26,6 +26,32 @@ solo de su web propia ya confirmada y se guarda una copia pequeña propia en
 
 La fase 3 va antes que la 4: una ficha a la que se le encuentra web se lee en la
 misma pasada, y la fase 4 relee lo que haya quedado.
+
+### Overture cada mes
+
+`captacion-overture.yml` comprueba cada jueves si Overture ha publicado versión
+nueva (sale a mitad de mes). Si la hay, `captacion_overture.py` la descarga, la
+cruza con el catálogo (también la papelera y lo ya captado antes) y deja en los
+artefactos de la ejecución: `alta.sql`, `completar.sql`, sus deshacer,
+`dudosos.csv`, `revisar.csv` (posibles particulares y poca fiabilidad) y un
+resumen, en la rama `captacion-overture-resultados` (una carpeta por versión).
+Solo propone lo que es nuevo respecto a la versión anterior (lo de antes ya se
+revisó). **No escribe en las fichas**: se revisan los dudosos y las altas una a
+una (son pocas cada mes), y Miguel ejecuta los SQL en el SQL Editor. Solo anota en
+`site_settings.catalogo.captacion_overture` qué versión ya preparó.
+
+### Código QR de cada ficha (14-dic-2026)
+
+Los QR de Instagram y WhatsApp no están publicados en la red: los crea la app al
+momento y no se pueden bajar con un robot (y no rastreamos Instagram, Facebook ni
+Maps). Por eso **no se captan imágenes de QR**: la web pública genera el QR en el
+navegador al abrir la ficha, desde su mejor enlace, en este orden:
+**web propia, si no Instagram, si no Facebook** (decisión de Miguel). No se
+guarda ninguna imagen y no cuesta nada. Un QR puesto a mano en Administración
+(`q`, `qe`) manda siempre sobre el automático.
+
+Así el QR va solo detrás de las fases 3 y 4: cada web o red que se le encuentra
+a una ficha le da también su QR, sin ningún paso más.
 
 ## Reglas que no se saltan
 
@@ -71,6 +97,9 @@ misma pasada, y la fase 4 relee lo que haya quedado.
 | 26-nov | BigMat, Don Gatto | Correo de plantilla (`info@website.com`) y descripción mal descodificada | Correos de plantilla y textos con «�» se descartan |
 | 27-nov | Centollo Dive | La web coincidía por teléfono y nombraba Chiclana, pero se presenta «en Tarifa»; la ficha quedó verificada | Regla 10: `otro_municipio` en `leer_web_propia.py`; la ficha pasa a «Datos dudosos» (fases 3 y 4) |
 | 11-dic | Logotipos | Muchas webs llevan sellos ajenos marcados como «logo» (Kit Digital, fondos europeos, pagos, redes, plantillas) y la foto para redes no es el logo | `logo_web_propia.py`: solo webs ya confirmadas, nunca `og:image`, lista `AJENOS`, pie de página excluido, imagen con tamaño y proporción reales; hoja de revisión en cada simulación |
+| 12-dic | Overture «cada mes» | Figuraba como mensual, pero no había ninguna tarea: solo se hizo a mano el 21-nov; desde el 26-nov no entraron sitios nuevos | `captacion-overture.yml` prepara cada versión nueva sola; el estado `captacion_overture` dice cuál fue la última |
+| 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa; sin calle o de una cadena = a revisar |
+| 14-dic | QR de las fichas | Se pidió «captar los QR de la red», pero los de Instagram y WhatsApp no están publicados; además `vendor/` no se publicaba y «Generar QR» de Administración fallaba en la web | QR automático en el navegador desde web, Instagram o Facebook; `publicar-v3.yml` copia `v3/vendor/` |
 
 ## Comprobación de un sitio notorio
 
