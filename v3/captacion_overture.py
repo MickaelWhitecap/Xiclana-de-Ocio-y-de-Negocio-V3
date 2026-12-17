@@ -273,6 +273,28 @@ def hay_movil(x):
     return any(es_movil(t) for t in x.get("phones") or [])
 
 
+# Plataformas y portales que no son la web de un negocio (lección 17-dic).
+PLATAFORMAS = ("twitter.com", "x.com", "facebook.com", "instagram.com", "airbnb.", "booking.com", "wallapop.com",
+               "bit.ly", "t.me", "wa.me", "myshopify.com", "systeme.io", "ueniweb.com", "placeweb.site",
+               "negocio.site", "g.page", "goo.gl", "linktr.ee", "wixsite.com", "turismochiclana.es",
+               "hoteldiario.com", "farmasi.", "exialoe.", "telepizza.", "titanlux.", "goldcar.", "mapfre.",
+               "benetton.", "allianz.", "endesa.", "kis-espana.", "aldiana.com")
+
+
+def web_aceptable(url):
+    """Solo la portada de un dominio propio: ni plataformas, ni páginas interiores
+    de cadenas (goldcar.es/oficinas/sevilla...), ni enlaces con ?utm o promociones."""
+    url = str(url or "").strip()
+    m = re.match(r"^https?://([^/?#]+)(/[^?#]*)?(\?[^#]*)?", url, re.I)
+    if not m:
+        return False
+    host = re.sub(r"^www\.", "", m.group(1).lower())
+    ruta = (m.group(2) or "/").strip("/")
+    if any(p in host for p in PLATAFORMAS) or m.group(3):
+        return False
+    return ruta.count("/") == 0 and len(ruta) <= 20
+
+
 def web_propia(x):
     try:
         import leer_web_propia as L
@@ -281,7 +303,7 @@ def web_propia(x):
         no_propios = ()
     for w in x.get("websites") or []:
         host = re.sub(r"^www\.", "", re.sub(r"^https?://", "", str(w)).split("/")[0].lower())
-        if host and not any(host == h or host.endswith("." + h) for h in no_propios):
+        if host and not any(host == h or host.endswith("." + h) for h in no_propios) and web_aceptable(w):
             return str(w)
     return ""
 
@@ -625,7 +647,8 @@ def sql_completar(completar, version, fecha):
             "  updated_at = now()\nfrom u\nwhere l.id=u.id and coalesce(u.nw,u.nr,u.np) is not null;\n\n"
             f"-- Comprobación: fichas completadas con esta versión (debe salir {len(completar)} o menos)\n"
             "select count(*) as fichas_completadas from listings\n"
-            f"where data->'fuentes_datos' @> '[{{\"fuente\":\"{FUENTE}\",\"version\":\"{version}\",\"fecha\":\"{fecha}\"}}]';\n")
+            f"where data->'fuentes_datos' @> '[{{\"fuente\":\"{FUENTE}\",\"version\":\"{version}\",\"fecha\":\"{fecha}\"}}]'\n"
+            f"  and not (id like 'overture:%' and data->>'fuente_estado' like 'Alta desde Overture Maps el {fecha}%');\n")
 
 
 def sql_deshacer_completar(version, fecha):
@@ -701,6 +724,10 @@ def escribir_salida(carpeta, version, fecha, total, en_chiclana, r, anterior="",
 def self_test():
     assert es_movil("+34 612 34 56 78") and es_movil("711223344") and not es_movil("+34 956 40 29 89")
     assert es_fijo_espanol("+34 956 40 29 89") and not es_fijo_espanol("+595991938318") and not es_fijo_espanol("612345678")
+    assert web_aceptable("http://www.corleo.es") and web_aceptable("https://pizzajoy.es/")
+    assert not web_aceptable("https://www.goldcar.es/oficinas/oficina-goldcar-sevilla-estacion-de-ave/")
+    assert not web_aceptable("https://twitter.com/NohaSanctiPetri") and not web_aceptable("https://www.exialoe.es/?promoc=1")
+    assert not web_aceptable("https://www.airbnb.fr/rooms/12508718") and not web_aceptable("http://www.telepizza.es")
     assert categoria("private_lodging") is None and categoria("beach") is None
     assert categoria("christian_place_of_worship") is None
     assert categoria("restaurant") == ("ocio", "Restaurante")
