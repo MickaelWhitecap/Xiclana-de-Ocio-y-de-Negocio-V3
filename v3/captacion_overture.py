@@ -60,6 +60,7 @@ EXCLUIR = (
     "ev_charging", "campus_building", "research_institute", "elementary_school", "preschool",
     "high_school", "senior_living", "hospital", "emergency", "social_or_community_service",
     "youth_organization", "family_service", "sport_league", "sport_team", "adult_entertainment",
+    "cemetery", "funeral",
 )
 
 # (palabra clave del tipo de Overture, tipo de ficha, categoría de ficha). Gana la primera.
@@ -111,11 +112,24 @@ CATEGORIAS = (
 TIPOS_PERSONALES = ("personal_or_beauty", "home_service", "professional", "attorney", "legal_service",
                     "design_service", "wellness", "behavioral", "physical_medicine", "tutoring",
                     "complementary", "building_or_construction", "technical_service", "media_service")
+# Nombres de pila frecuentes: un nombre de tres o más palabras que contiene uno
+# y ninguna palabra de negocio suele ser una persona (RGPD), no un local.
+NOMBRES_DE_PILA = set(
+    "maria jose juan antonio manuel francisco rafael bartolome sebastian ramon encarnacion vicente "
+    "cristobal bernardo mateo aniceta angel ana carmen dolores pedro luis miguel javier jesus david "
+    "daniel carlos alberto alejandro andres fernando pablo sergio jorge diego isabel pilar rosa "
+    "lucia laura cristina marta elena teresa eugenia fernanda luisa josefa mercedes concepcion "
+    "joaquin ignacio enrique alfonso ricardo raul ruben victor oscar adrian alvaro ivan".split())
+# Cadenas y grandes empresas: su web y teléfono son de la central; a revisar.
+MARCAS_CADENA = ("avis", "sixt", "europcar", "banca march", "endesa", "allianz", "catalana occidente",
+                 "mapfre", "prevision espanola", "plenergy", "repsol", "cepsa", "galp", "decathlon",
+                 "mercadona", "carrefour", "lidl", "aldi", "supersol", "kis")
 PALABRAS_NEGOCIO = set(
     "bar restaurante cafe cafeteria taller tienda centro clinica estudio salon peluqueria academia "
     "asesoria despacho abogados gestoria inmobiliaria hotel hostal apartamentos club escuela "
     "servicios reformas construcciones instalaciones fisioterapia estetica belleza spa gimnasio "
-    "sl s.l sa sll grupo asociados hermanos hnos y cia studio beauty hair nails barber shop".split())
+    "sl s.l sa sll grupo asociados hermanos hnos y cia studio beauty hair nails barber shop casa "
+    "bodega venta meson taberna carniceria panaderia muebles cocinas".split())
 
 
 # ---------------------------------------------------------------- Overture
@@ -276,13 +290,20 @@ def redes(x):
     return " ".join(str(s) for s in (x.get("socials") or [])[:2] if s)
 
 
+def _contiene(tipo, clave):
+    """La clave empieza en un límite de palabra del tipo: «sport» no casa con
+    «transportation» (lección 12-dic: «Transportes Chiclana» salía como
+    instalación deportiva)."""
+    return ("_" + tipo).find("_" + clave) >= 0
+
+
 def categoria(tipo):
     """(t, c) de la ficha o None si el tipo no se da de alta."""
     tipo = tipo or ""
-    if any(k in tipo for k in EXCLUIR):
+    if any(_contiene(tipo, k) for k in EXCLUIR):
         return None
     for clave, t, c in CATEGORIAS:
-        if clave in tipo:
+        if _contiene(tipo, clave):
             return t, c
     return "negocio", "Servicios y negocios"
 
@@ -295,7 +316,19 @@ def zona(lat, lon):
     return "Resto del término"
 
 
+def parece_persona(nombre):
+    palabras = D.norm(nombre).split()
+    return len(palabras) >= 3 and not set(palabras) & PALABRAS_NEGOCIO and bool(set(palabras) & NOMBRES_DE_PILA)
+
+
+def es_cadena(nombre, web):
+    texto = " " + D.norm(nombre + " " + re.sub(r"[./:-]", " ", web or "")) + " "
+    return any(" " + m + " " in texto for m in MARCAS_CADENA)
+
+
 def posible_particular(nombre, tipo, web):
+    if not web and parece_persona(nombre):
+        return True
     if web or not any(k in tipo for k in TIPOS_PERSONALES):
         return False
     palabras = D.norm(nombre).split()
@@ -373,11 +406,20 @@ class Cercanas:
 
 
 def mismo_nombre_en_otro_sitio(lg, fichas):
+    exacto = D.norm(lg["nombre"])
     for f in fichas:
+        # Nombre idéntico: da igual la familia («Meta Sport» tienda / deporte, lección 23-nov).
+        if exacto and exacto in {D.norm(n) for n in f["nombres"]}:
+            return f
         if D.familias_compatibles(lg["tipo"], f.get("c")) and \
                 max((D.parecido(lg["nombre"], n) for n in f["nombres"]), default=0.0) >= 1.0:
             return f
     return None
+
+
+def solo_digitos(tel):
+    d = re.sub(r"\D", "", str(tel or ""))
+    return d[2:] if d.startswith("34") and len(d) == 11 else d
 
 
 def vacio(v):
@@ -397,6 +439,11 @@ def comparar(lugares, items, version, fecha, ya_estaban=None):
         fichas_borradas = _catalogo_en_fichero(borradas, tmp) if borradas else []
         fichas = _catalogo_en_fichero(activas, tmp)  # el último carga los pesos de palabras
     cerca_activas, cerca_borradas = Cercanas(fichas), Cercanas(fichas_borradas)
+    por_telefono = {}
+    for x in activas:
+        t = solo_digitos(x.get("p"))
+        if len(t) == 9:
+            por_telefono.setdefault(t, str(x.get("id")))
 
     r = {"altas": [], "completar": [], "dudosos": [], "revisar": []}
     cuenta = Counter()
@@ -444,6 +491,13 @@ def comparar(lugares, items, version, fecha, ya_estaban=None):
             if lejos:
                 estado, ficha = "dudoso", lejos
                 cuenta["mismo_nombre_en_otro_sitio"] += 1
+        tel = solo_digitos(lg["telefono"])
+        if estado == "falta" and tel in por_telefono:
+            # Mismo fijo que una ficha activa: es ese negocio con otro nombre
+            # (lección 17-dic: 16 de 162 altas de diciembre ya existían).
+            otra = por_id.get(por_telefono[tel]) or {}
+            estado, ficha = "dudoso", {"id": por_telefono[tel], "nombres": [otra.get("n") or ""]}
+            cuenta["mismo_telefono"] += 1
         if estado == "dudoso":
             cuenta["dudoso"] += 1
             r["dudosos"].append({**lg, "parecido_a": ficha["nombres"][0], "parecido_id": ficha["id"]})
@@ -465,9 +519,15 @@ def comparar(lugares, items, version, fecha, ya_estaban=None):
             cuenta["sin_direccion"] += 1
             r["revisar"].append({**lg, "motivo": "sin dirección"})
             continue
-        if lg.get("marca"):
+        if lg.get("marca") or es_cadena(lg["nombre"], lg["web"]):
             cuenta["cadena"] += 1
-            r["revisar"].append({**lg, "motivo": "cadena (" + lg["marca"] + ")"})
+            r["revisar"].append({**lg, "motivo": "cadena (" + (lg.get("marca") or lg["nombre"]) + ")"})
+            continue
+        if lg["origen"] == "Foursquare" and not (lg["web"] or lg["redes"]) and lg["confianza"] < 0.8:
+            # Foursquare trae listados antiguos de guía (lección 17-dic): con solo un
+            # teléfono no se sabe si sigue abierto. Se comprueba antes de darlo de alta.
+            cuenta["solo_foursquare"] += 1
+            r["revisar"].append({**lg, "motivo": "solo Foursquare con teléfono: comprobar que sigue abierto"})
             continue
         if posible_particular(lg["nombre"], lg["tipo"], lg["web"]):
             cuenta["posible_particular"] += 1
@@ -647,6 +707,10 @@ def self_test():
     assert categoria("fast_food_restaurant") == ("ocio", "Comida rápida")
     assert categoria("bar") == ("ocio", "Bar") and categoria("hotel") == ("negocio", "Hotel")
     assert categoria("hardware_home_and_garden_store") == ("negocio", "Ferretería")
+    assert categoria("b2b_transportation_and_storage_service") == ("negocio", "Servicios y negocios")
+    assert categoria("cemetery") is None and categoria("barber_shop") != ("ocio", "Instalación deportiva")
+    assert parece_persona("Rafael Delgado Gonzalez") and not parece_persona("Casa Paco Cortés")
+    assert es_cadena("Avis Car Rental", "") and es_cadena("Agencia Lugo 5", "http://www.allianz.es") and not es_cadena("Bar Avisado", "")
     assert categoria("algo_raro") == ("negocio", "Servicios y negocios")
     assert posible_particular("María López García", "personal_or_beauty_service", "")
     assert not posible_particular("Peluquería María López", "personal_or_beauty_service", "")
@@ -686,6 +750,14 @@ def self_test():
     r4 = comparar([{**lg, "oid": "h", "nombre": "Terraza Nueva", "direccion": ""},
                    {**lg, "oid": "i", "nombre": "Dia Market", "marca": "Dia", "lat": 36.45, "lon": -6.15}], items, "v", "f")
     assert not r4["altas"] and r4["cuenta"]["sin_direccion"] == 1 and r4["cuenta"]["cadena"] == 1, r4["cuenta"]
+    items_t = items + [{"id": "osm:9", "n": "Carpintería Pepe", "c": "Oficios", "p": "+34 956 11 22 33", "lat": 36.2, "lon": -6.0}]
+    r5 = comparar([{**lg, "oid": "j", "nombre": "Maderas P. S.L.", "telefono": "956112233", "lat": 36.46, "lon": -6.16},
+                   {**lg, "oid": "k", "nombre": "Bar Viejo", "origen": "Foursquare", "web": "", "redes": "",
+                    "confianza": 0.7, "lat": 36.47, "lon": -6.17},
+                   {**lg, "oid": "l", "nombre": "Venta Zacarías", "tipo": "hardware_home_and_garden_store", "lat": 36.30, "lon": -6.25}],
+                  items_t, "v", "f")
+    assert not r5["altas"] and r5["cuenta"]["mismo_telefono"] == 1 and r5["cuenta"]["solo_foursquare"] == 1, r5["cuenta"]
+    assert r5["cuenta"]["mismo_nombre_en_otro_sitio"] == 1, r5["cuenta"]
     r2 = comparar(lugares, items, "2026-12-16.0", "2026-12-17", ya_estaban={"abc"})
     assert not r2["altas"] and r2["cuenta"]["ya_estaba_en_la_version_anterior"] == 1 and r2["completar"], r2["cuenta"]
     s = sql_alta(r["altas"], "2026-12-16.0", "2026-12-17")
