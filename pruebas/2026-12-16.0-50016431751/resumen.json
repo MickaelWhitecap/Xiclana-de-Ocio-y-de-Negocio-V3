@@ -1,0 +1,52 @@
+{
+  "version": "2026-12-16.0",
+  "version_anterior": "2026-11-18.0",
+  "aviso": "",
+  "fecha": "2026-12-17",
+  "lugares_en_la_caja": 9759,
+  "lugares_en_chiclana": 5389,
+  "altas": 32,
+  "altas_por_categoria": {
+    "Oficios y artesanía": 5,
+    "Servicios y negocios": 4,
+    "Restaurante": 4,
+    "Ferretería": 3,
+    "Salud": 3,
+    "Servicios profesionales": 2,
+    "Peluquería": 2,
+    "Bar": 1,
+    "Comercio": 1,
+    "Ropa": 1,
+    "Taller mecánico": 1,
+    "Alimentación": 1,
+    "Hotel": 1,
+    "Estética": 1,
+    "Instalación deportiva": 1,
+    "Inmobiliaria": 1
+  },
+  "fichas_a_completar": 126,
+  "datos_a_completar": {
+    "web": 33,
+    "redes": 81,
+    "telefono": 36
+  },
+  "dudosos_a_revisar": 157,
+  "otros_a_revisar": 230,
+  "motivos": {
+    "tipo_excluido": 44,
+    "ya_estaba_en_la_version_anterior": 2224,
+    "ya_en_catalogo": 2249,
+    "captado_antes": 153,
+    "mismo_nombre_en_otro_sitio": 108,
+    "dudoso": 157,
+    "sin_direccion": 4,
+    "solo_foursquare": 116,
+    "sin_contacto": 64,
+    "poca_fiabilidad": 99,
+    "mismo_telefono": 21,
+    "cadena": 8,
+    "cerrado": 235,
+    "posible_particular": 3,
+    "repetido_en_overture": 1
+  }
+}
