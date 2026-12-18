@@ -1486,21 +1486,49 @@ async function init(){
  const supabaseFrom=client.from.bind(client);
  // Compatibilidad interna temporal: las operaciones históricas sobre listing_overrides
  // se redirigen a la tabla canónica listings. No se consulta ni escribe la tabla antigua.
+ const catalogoAdmin={filas:null,hora:0,marca:0};
  client.from=(table)=>{
   if(table!=="listing_overrides")return supabaseFrom(table);
   return {
    // Supabase limita por defecto cada respuesta REST a 1.000 filas.
    // Leer por páginas ordenadas evita que Administración pierda fichas del catálogo maestro.
+   // Ahorro de tráfico en Supabase: el catálogo entero (~3 MB) se descarga solo la primera vez
+   // y cada 15 minutos. Entre medias se piden solo las fichas cuyo updated_at ha cambiado
+   // (con 10 minutos de margen) y se comprueba el total para detectar fichas borradas.
    select:async()=>{
-    const rows=[];const pageSize=500;let offset=0;
-    while(true){
-     const result=await supabaseFrom("listings").select("id,data,is_deleted,verified_at,updated_at")
-      .order("id",{ascending:true}).range(offset,offset+pageSize-1);
-     if(result.error)return {...result,data:null};
-     const page=result.data||[];rows.push(...page);
-     if(page.length<pageSize)break;
-     offset+=page.length;
+    const leer=async(desde)=>{
+     const rows=[];const pageSize=500;let offset=0;
+     while(true){
+      let q=supabaseFrom("listings").select("id,data,is_deleted,verified_at,updated_at");
+      if(desde)q=q.gte("updated_at",desde);
+      const result=await q.order("id",{ascending:true}).range(offset,offset+pageSize-1);
+      if(result.error)return {error:result.error};
+      const page=result.data||[];rows.push(...page);
+      if(page.length<pageSize)break;
+      offset+=page.length;
+     }
+     return {rows};
+    };
+    const ahora=Date.now();
+    let completa=!catalogoAdmin.filas||ahora-catalogoAdmin.hora>15*60*1000||!catalogoAdmin.marca;
+    if(!completa){
+     const desde=new Date(catalogoAdmin.marca-10*60*1000).toISOString();
+     const parcial=await leer(desde);
+     const total=parcial.error?null:await supabaseFrom("listings").select("id",{count:"exact",head:true});
+     if(parcial.error||!total||total.error)completa=true;
+     else{
+      parcial.rows.forEach(row=>catalogoAdmin.filas.set(row.id,row));
+      if(total.count!==catalogoAdmin.filas.size)completa=true;
+     }
     }
+    if(completa){
+     const todo=await leer(null);
+     if(todo.error)return {error:todo.error,data:null};
+     catalogoAdmin.filas=new Map(todo.rows.map(row=>[row.id,row]));
+     catalogoAdmin.hora=ahora;
+    }
+    const rows=[...catalogoAdmin.filas.values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    catalogoAdmin.marca=rows.reduce((m,row)=>{const t=Date.parse(row.updated_at||"");return Number.isFinite(t)&&t>m?t:m},0);
     return {data:rows.map(row=>({listing_id:row.id,fields:{...(row.data||{}),...(row.is_deleted?{_xiclana_deleted:true}:{})},is_new:Boolean(row.data?.is_new),verified_at:row.verified_at,updated_at:row.updated_at,is_deleted:row.is_deleted})),error:null};
    },
    upsert:async(input)=>{
