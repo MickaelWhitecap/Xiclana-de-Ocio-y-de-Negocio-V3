@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-21T09:43:33.440467+00:00",
+  "fecha": "2026-12-21T09:45:24.072609+00:00",
   "overture": "2026-12-16.0",
   "fichas": 3012,
   "por_nivel_y_estado": {
     "Conocido / Datos dudosos": 7,
-    "Conocido / Pendiente": 140,
-    "Conocido / Verificada": 188,
+    "Conocido / Pendiente": 152,
+    "Conocido / Verificada": 195,
     "Imprescindible / Datos dudosos": 2,
     "Imprescindible / Pendiente": 25,
     "Imprescindible / Verificada": 26,
     "Local / Datos dudosos": 51,
-    "Local / Pendiente": 2096,
-    "Local / Verificada": 477
+    "Local / Pendiente": 2084,
+    "Local / Verificada": 470
   },
-  "notorias_sin_verificar": 174,
+  "notorias_sin_verificar": 186,
   "notorios_que_faltan": 5,
   "faltan_por_situacion": {
     "falta": 1,

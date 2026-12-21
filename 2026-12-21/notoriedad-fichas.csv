@@ -146,6 +146,7 @@ Conocido;5.5;Verificada;Jero’s Burguer;Restauración;ocio;2;"fuentes: Guía lo
 Conocido;5.5;Verificada;Juan Carlos Vidal Material Electrico;Comercio;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.jcvidal.es;+34 956 75 40 24;Avenida del Trabajo 54;osm:node:13463952001
 Conocido;5.5;Verificada;Librería Navarro;Librería;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; web propia activa; redes";http://www.navarrolibreria.com;+34 956 40 06 53;;osm:node:1568351660
 Conocido;5.5;Pendiente;Lidl;Supermercado;negocio;2;"fuentes: OSM, Overture; Overture lo trae de Uberall+meta; antigüedad en datos abiertos; redes";https://www.lidl.es/s/es-ES/tiendas/chiclana-de-la-frontera/ctra-de-la-barrosa-98;+34 900 95 83 11;Carretera de la Barrosa, 98, 11139 Chiclana de la Frontera, Cádiz;osm:way:188942786
+Conocido;5.5;Pendiente;Marisquería Manguita, S.L;Alimentación;negocio;3;"fuentes: Guía local, OSM, Overture; Overture lo trae de BrightQuery+meta";;956401440;Calle Doctor Pedro Vélez, s/n, 11130 Chiclana de la Frontera, Cádiz;rad:83b65602bbdf9845
 Conocido;5.5;Verificada;Matchpoint;Instalación deportiva;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos; web propia activa; redes";https://www.matchpoint-world.com;639 237 649 / 613205996;Centro Deportivo Iberostar Royal Andalus .  Urb. Novo Sancti Petri;oficial:c1bc4f9177af16b7651f
 Conocido;5.5;Verificada;Mobiliario de hostelería Frinox;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";https://frinoxhosteleria.es;698907960;Calle Severo Ochoa 47, Chiclana de la Frontera;rad:2f76690b136bd505
 Conocido;5.5;Verificada;Multison;Comercio;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";https://multisononline.com/;+34 956 53 13 46;C. Fernando de Magallanes, 9, Chiclana de la Frontera;overture:f5fb1c7e-a4e6-460d-8257-6b10ddff6271
@@ -159,9 +160,11 @@ Conocido;5.5;Pendiente;"Padel Center ""Europa 2015""";Instalación deportiva;oci
 Conocido;5.5;Pendiente;Parque Natural de Bahía de Cádiz;Naturaleza;ocio;1;"fuentes: OSM; reconocimiento: patrimonio en OSM (); antigüedad en datos abiertos";;;;osm:way:326987355
 Conocido;5.5;Verificada;Pizzería Tabita's;Comida rápida;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; web propia activa; redes";http://www.tabitas.es;+34 956 18 07 10;;osm:node:698086755
 Conocido;5.5;Verificada;Pizzería Vanus;Comida rápida;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";https://pizzeriavanus.com/;956532432;Calle Pintor Valdés Leal, 3, 11130 Chiclana de la Frontera, Cádiz;osm:node:4715573180
+Conocido;5.5;Pendiente;Pizzería da Vinci;Comida rápida;ocio;3;"fuentes: Google, OSM, Overture; Overture lo trae de BrightQuery+meta";;;CC Barrosamar, P. Marítimo de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJqaBpEWAxDA0Rdelc5p3mM9c
 Conocido;5.5;Pendiente;Protección Civil;Servicio público;negocio;3;"fuentes: Ayuntamiento, OSM, Overture; antigüedad en datos abiertos";;956 532 936;Urbisur. Avda. Los Descubrimientos;oficial:10dcadf76b26f403ac3e
 Conocido;5.5;Pendiente;Royal Center Hípica;Instalación deportiva;ocio;3;"fuentes: Ayuntamiento, OSM, Overture; antigüedad en datos abiertos";https://www.royalhipica.com;672 237 777;Urb. Novo Sancti Petri;oficial:fbb0dd4a4bc6cf586816
 Conocido;5.5;Verificada;"Salón Bella Montero Peluquería y Estética natural “Secretos del Agua""";Peluquería;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.salonbellamontero.com;+34 956 49 63 24;;osm:node:13495468101
+Conocido;5.5;Verificada;San Agustín;Educación;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.chiclanasanagustin.com/;+34 956 40 04 23;Callejón de los Frailes, 8, Chiclana de la Frontera;overture:e3bd83af-ee82-4868-a692-2be7b0261e32
 Conocido;5.5;Verificada;Sancti Petri Hill Golf;Golf;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos; web propia activa; redes";https://www.sanctipetrihillsgolf.com;856 924 668 / 691047440;C/ Marco Aurelio, s/n. Urb. Loma de Sancti Petri;oficial:6bf2713f5b0860398dd8
 Conocido;5.5;Pendiente;Sol Sancti Petri;Hotel;negocio;3;"fuentes: Ayuntamiento, OSM, Overture; antigüedad en datos abiertos";https://www.melia.com;956 496 040;Urb. Novo Sancti Petri, Playa de la Barrosa;oficial:a8082c348335857ddaa4
 Conocido;5.5;Pendiente;Surf Kite House;Náutica;ocio;3;"fuentes: Ayuntamiento, OSM, Overture; antigüedad en datos abiertos";https://www.surfkitehouse.com / www.surfkitehouse.es;636 752 623;Calle Pato Silvestre, 11130 Chiclana de la Frontera, Cádiz;oficial:2304ecbba8c6dc28a141
@@ -202,6 +205,7 @@ Conocido;5.0;Pendiente;Opticalia;Óptica;negocio;3;"fuentes: Guía local, OSM, O
 Conocido;5.0;Pendiente;Peluquería Gallardo Unisex Salón de belleza Estética;Belleza y deporte;negocio;3;"fuentes: Guía local, OSM, Overture; redes";;956042835;Av. de la Diputación, 52, C/ Dr. Pedro Vélez 3 11130 Chiclana de la Frontera, Cádiz;rad:fdd67bd3766af0f4
 Conocido;5.0;Verificada;Peugeot Talleres Colchón;Concesionario;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; web propia activa";https://redcomercial.peugeot.es/colchon;+34 956 40 00 14;Calle Caraza, 33, Chiclana de la Frontera;osm:node:1673589452
 Conocido;5.0;Verificada;Plenergy Chiclana de la Frontera II;Gasolinera;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; web propia activa";https://plenoil.es/estacion/plenoil-chiclana-de-la-frontera-ii;+34 910 60 07 96;Avenida de los Descubrimientos 35;osm:way:184595633
+Conocido;5.0;Verificada;Pura Vida Chiclana;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; web propia activa";https://www.puravidachiclana.es/;+34 856 92 00 31;Paseo Marítimo 3, Chiclana de la Frontera;overture:4913fefc-6dcf-4ec9-bd15-917241329360
 Conocido;5.0;Pendiente;Restaurante Marisquería Casa Bernardo;Restaurante;ocio;3;"fuentes: Guía local, OSM, Overture; redes";https://bit.ly/EnlacesCasaBernardo;+34 956 49 73 31;Avenida del Atlántico, 11139 Chiclana de la Frontera;osm:node:4176468802
 Conocido;5.0;Verificada;SPASANAR Club Hotel Riu Chiclana;Balneario y spa;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos; web propia activa";https://www.riu.com;956 242 100;Club Hotel Riu Chiclana, Urbanización Loma de Sancti Petri, 11130 Chiclana de la Frontera, Cádiz;oficial:8907793cf5722f7fe608
 Conocido;5.0;Verificada;SPASANAR Hotel Hipotels Playa la Barrosa;Balneario y spa;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos; web propia activa";https://www.hipotels.com;956 494 824;Hotel Hipotels Playa la Barrosa, Avenida Amílcar Barca, 8, 11139 Chiclana de la Frontera, Cádiz;oficial:ae5492fc1e8fb8da071f
@@ -251,6 +255,7 @@ Conocido;4.5;Verificada;Carnicería Frutería Hermanos Marín;Frutería;negocio;
 Conocido;4.5;Verificada;Carrefour Express;Supermercado;negocio;3;fuentes: Guía local, OSM, Overture;https://www.carrefour.es/tiendas-carrefour/supermercados/carrefour-express/solano-2-chiclana-s.aspx;605 956 527;Calle de la Plaza, 23, 11130 Chiclana de la Frontera, Cádiz;osm:node:13136295701
 Conocido;4.5;Verificada;Casa Mayte;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.casamayte.com;+34 956 40 27 21;Carretera de la Barrosa, 11130 Chiclana de la Frontera;osm:way:444789442
 Conocido;4.5;Verificada;Cash Fresh;Supermercado;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://www.cashfresh.es/folletos-online;600 575 575;Carretera del Molino Viejo, 14, 11130 Chiclana de la Frontera, Cádiz;osm:node:13501012501
+Conocido;4.5;Pendiente;Cazadores restaurant;Restaurante;ocio;3;fuentes: Google, OSM, Overture;;;Carr. del Pago del Humo, 38, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ28nTv0U1DA0RtltCrscuadA
 Conocido;4.5;Pendiente;Centro Comercial Novo Center;Comercio;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 49 20 10;11139;osm:way:52495316
 Conocido;4.5;Pendiente;Centro Social Miguel Cortés;Patrimonio;ocio;1;"fuentes: OSM; reconocimiento: categoría Patrimonio";;;;osm:node:6566048175
 Conocido;4.5;Pendiente;Centro Óptico y Auditivo Los Gallos;Óptica;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;;;osm:node:13520448201
@@ -260,10 +265,13 @@ Conocido;4.5;Verificada;Cheltron;Electrónica;negocio;2;"fuentes: OSM, Overture;
 Conocido;4.5;Verificada;Chiclana Activa;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://chiclanaactiva.com/;856600006;AVDA DE LA INDUSTRIA, Nº 30 Polígono Industrial El Torno 11130 CHICLANA DE LA FRONTERA (CADIZ);rad:65475a20e1c96c52
 Conocido;4.5;Verificada;Chiringuito Apretaíto;Bar;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://elapretaito.blogspot.com;;Carretera de Sancti Petri, 11139;osm:node:4708465290
 Conocido;4.5;Verificada;Chiringuito Bongo;Bar;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.chiringuitobongo.com;670782301;Carretera de Sancti Petri, 11139;osm:node:4708434290
+Conocido;4.5;Pendiente;Chiringuito Ohana La Barrosa;Restaurante;ocio;3;fuentes: Google, OSM, Overture;;;playa de la barrosa, P. Marítimo de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJQ-b9LgAzDA0RJKWO0YP6VQI
+Conocido;4.5;Pendiente;Chiringuito Vincci Costa Golf;Restaurante;ocio;3;fuentes: Google, OSM, Overture;;;Playa de la Barrosa, 11130 Urb. Novo Santi Petri;detector:ChIJB0cYnF0xDA0RqVtbMQnu60M
 Conocido;4.5;Verificada;Churumbel;Guardería;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.ceichurumbel.es/;+34 956 53 64 01;Gran Vía de Los Gallos 50, 11130;osm:node:11874508269
 Conocido;4.5;Pendiente;Club Nautico;Restaurante;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 49 54 28;;osm:node:2343120420
 Conocido;4.5;Verificada;Clínica Dental Los Gallos;Dentista;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://clinicadentallosgallos.es;722124174 / 856535747;Carretera de la Barrosa;osm:node:13432056901
 Conocido;4.5;Verificada;Clínica Dental San Rafael Estomatólogo Cirujano bucal Odontólogo;Salud;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";https://dentalsanrafael.es;681354773 / 956404310;Calle La Plaza 24 1A, 11130, Chiclana de la Frontera;rad:a34bf1c5f9cdd25d
+Conocido;4.5;Verificada;Clínica Dorsia Chiclana;Salud;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://www.dorsia.es/clinicas-dorsia/chiclana/;+34 856 55 99 30;Avenida de la Diputación s/n Esquina C/Cristo Humildad y Paciencia, Chiclana de la Frontera;overture:b4eb5e49-8153-4367-84c3-e0a33197f144
 Conocido;4.5;Pendiente;Clínica Podológica Saldaña Podólogo Podología;Salud;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+meta; redes";http://bit.ly/3p4wEkd;956537305 / 696348440;Calle Jesús Nazareno, 25, 11130 Chiclana de la Frontera, Cádiz;rad:16ee449ab1e2704b
 Conocido;4.5;Verificada;Clínica Podonova Chiclana;Salud;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://podonova.com/;600982868 / 601160948;Camino Aldea del Coto, Loc. 36, Chiclana de la Frontera;overture:c9eac5ac-029b-424d-afa5-be97222d17f3
 Conocido;4.5;Verificada;Co-Fi;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";https://co-fi.es;956031234 / 601575880;Av. de la Industria, 63, 11130 Chiclana de la Frontera, Cádiz;rad:dbdfb2944c6ccb65
@@ -302,6 +310,7 @@ Conocido;4.5;Verificada;Ferretería Alba;Ferretería;negocio;2;"fuentes: OSM, Ov
 Conocido;4.5;Verificada;Finmohogar Soluciones Inmobiliarias;Inmobiliaria;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://www.finmohogar.com/;+34 956 40 80 46 / 670499225;Alameda de Solano, 1, Chiclana de la Frontera;overture:1c3b07c6-57e5-4dfd-99bf-c27f982c5307
 Conocido;4.5;Verificada;FisioPrián;Salud;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 28 11;Avenida de la Libertad;osm-extra:node:13530217801
 Conocido;4.5;Verificada;Fit Box Chiclana;Gimnasio;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.fitboxchiclana.es;633520579;;osm:node:13482942401
+Conocido;4.5;Verificada;Floristería Los Carmenes;Comercio;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.beltanebodaseventos.com/;690659431 / 650487310;Floristería Los Cármenes, Calle Carmen Picazo, 22, Chiclana de la Frontera;overture:650dfdc0-176c-4081-a4ff-e3690b58bbbe
 Conocido;4.5;Verificada;Garola;Veterinario;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.agricentrogarola.com/;+34 956494247;Carretera de las Lagunas;osm:node:4159832393
 Conocido;4.5;Pendiente;General Optica;Óptica;negocio;2;"fuentes: OSM, Overture; Overture lo trae de Uberall+meta; redes";https://www.generaloptica.es/es/tiendas/general-optica-chiclana-de-la-frontera-de-la-fuente.html?utm_source=fbplaces&utm_medium=organic&utm_campaign=ChiclanadelaFrontera&utm_term=1250;956063128;Calle de la Fuente, 27, 11130 Chiclana de la Frontera, Cádiz;osm:node:13457570801
 Conocido;4.5;Verificada;Greda;Restaurante;ocio;2;"fuentes: Google, Overture; web propia activa; redes";https://gredarestaurante.com/;622150795;Ctra. de la Barrosa, 109, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJudjbJ1wzDA0R8T5ULCtjOvU
@@ -318,11 +327,14 @@ Conocido;4.5;Verificada;KOYSA Desatascos Fontanería;Servicios y negocios;negoci
 Conocido;4.5;Verificada;Kuantto Cocinas;Comercio;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://kuantto.com/;;Avenida de los Descubrimientos;osm:node:13448572701
 Conocido;4.5;Pendiente;La Abeja Maya;Comercio;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";http://lacremitadesanctipetri.placeweb.site;+34 956 53 22 18;Carretera de la Barrosa;osm:node:4159830932
 Conocido;4.5;Pendiente;La Almadraba;Bar;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 49 73 05;;osm:node:3409309761
+Conocido;4.5;Verificada;La Casa Del Farero;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.lacasadelfarero.es;;Barrio Sancti Petri, 1, Chiclana de la Frontera;overture:d7747032-d271-472d-8be2-03231c71f2d0
 Conocido;4.5;Verificada;La Casa del Farero;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://lacasadelfarero.es;+34661254920;Calle de la Rivera, 11139;osm:node:4708463091
+Conocido;4.5;Verificada;La Española;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.hornoslaespanola.es;+34 956 53 23 52;C/Alameda Solano, 7, Chiclana de la Frontera;overture:fcdba23a-41ad-4b54-99cb-06d3feb1a3af
 Conocido;4.5;Pendiente;La Herradura;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";https://restauranteasadorlaherradura.com;+34 856 00 48 28;;osm:node:4260935731
 Conocido;4.5;Verificada;La Pizzería La Barrosa;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.restaurantelapizzeria.com;+34 956 49 41 35;;osm:node:13430304301
 Conocido;4.5;Verificada;La embajada;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;+34 689 13 06 33;Calle Arroyuelo, 14, 11130;osm-extra:node:14344641801
 Conocido;4.5;Verificada;La estación del te;Cafetería;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.laestaciondelte.com;647733816 / 697253555;;osm:node:5319649299
+Conocido;4.5;Pendiente;La fuente 13;Ropa;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;;C/La Fuente N°13, Chiclana de la Frontera;overture:5eec8d0e-da03-411b-836c-1c9022d39373
 Conocido;4.5;Pendiente;Las Cuatro Esquinas;Cafetería;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 53 70 37;Calle Fierro, 11130;osm:node:1568342555
 Conocido;4.5;Pendiente;Las Dunas Estudio de cocinas;Comercio;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";http://www.cocinas.com;;Calle Juan Sebastián Elcano;osm:node:13480294801
 Conocido;4.5;Pendiente;Lidl;Supermercado;negocio;2;"fuentes: OSM, Overture; Overture lo trae de Uberall+meta; redes";https://www.lidl.es/s/es-ES/tiendas/chiclana-de-la-frontera/avda-del-mueble-s-n;+34 900 95 83 11;Avenida del Mueble, s/n, 11130 Chiclana de la Frontera, Cádiz;osm:node:4119521789
@@ -330,6 +342,7 @@ Conocido;4.5;Pendiente;Lo de Sergio y Mariana Gastronomía Gaditana S.L.;Bar;oci
 Conocido;4.5;Verificada;Lola Burgos;Estética;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.lolaburgos.com;956402177 / 696153722;Avenida de la Diputación;osm:node:13462188501
 Conocido;4.5;Pendiente;Los tres sombreros;Restaurante;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;;Carretera de la Barrosa, 11139 Chiclana de la Frontera;osm:node:2406660997
 Conocido;4.5;Verificada;MOMENTO ANDALUZ CATERING;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://www.momentoandaluz.com/;956230159 / 956494343;Carretera de la Barrosa s/n - Apdo, 11130, Chiclana de la Frontera;rad:183a401ee5c9a883
+Conocido;4.5;Verificada;Maderas Gonzalez;Ferretería;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://www.maderasgonzalez.com;+34 956 53 31 05 / 625030449;Pol.Ind. Pelagatos, Calle de los Proyectos, Av. Bahía de Algeciras, Esquina, Chiclana de la Frontera;overture:3ab8bee5-31df-492a-85c0-4dd3f422cfe8
 Conocido;4.5;Verificada;Malavida;Restaurante;ocio;2;"fuentes: Google, Overture; web propia activa; redes";https://malavidarestaurante.com/;667250303;Pl. de las Bodegas, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJfbNL6l41DA0RkNKGLhAfPS0
 Conocido;4.5;Pendiente;McDonald's;Comida rápida;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";http://www.mcdonalds.es;+34 956 53 27 53;;osm:node:698086750
 Conocido;4.5;Verificada;Melk Art;Mercado;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://feriamelkart.es;;Carretera de la Barrosa, 11139;osm:way:1126959577
@@ -348,17 +361,20 @@ Conocido;4.5;Verificada;Occident seguros;Servicios profesionales;negocio;2;"fuen
 Conocido;4.5;Pendiente;Oficina de Turismo Centro Ciudad;Oficina de turismo;ocio;1;"fuentes: OSM; reconocimiento: web de Turismo de Chiclana";https://turismo.chiclana.es/;956 535 969;Centro de Interpretación del Vino y la Sal, Plaza de las Bodegas s/n;turismo:1e01f247b4b020d2f2af
 Conocido;4.5;Pendiente;Parque Público el Campito;Parque;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;;;osm:way:53815352
 Conocido;4.5;Verificada;Parrilla La Pampa;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://parrillalapampa.com;+34 956496373;Carretera de Sancti Petri, 11139;osm:node:4589957991
+Conocido;4.5;Pendiente;Pastelería La Dulce Vida;Cafetería;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";http://pasteleria-la-dulce-vida.negocio.site/;;Carretera de la Barrosa, 117, Chiclana de la Frontera;overture:88a9d402-c78a-4851-b3e2-a406a2929354
 Conocido;4.5;Verificada;Pino & Jacaranda;Comercio;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://www.pinoyjacaranda.com;610106298 / 679465033;;osm:node:13504856401
 Conocido;4.5;Pendiente;Pizzería Charly;Comida rápida;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";https://www.pizzeriacharly.com;;Calle Doctor Pedro Vélez;osm:node:13463585501
 Conocido;4.5;Verificada;Pizzería Di Piero I;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://pizzeriadipiero.es;673988701 / 698956604;;osm:node:13504858001
 Conocido;4.5;Pendiente;Popeyes;Comida rápida;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;;;osm:node:1569478533
 Conocido;4.5;Verificada;Puertas Las Albinas, S.L;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://www.lasalbinas.com/;956402018 / 956535389;Avenida de los Descubrimientos, 0, Chiclana de la Frontera;rad:d357043ec615e105
 Conocido;4.5;Pendiente;Punto de Información Turística Novo Sancti Petri;Oficina de turismo;ocio;1;"fuentes: OSM; reconocimiento: web de Turismo de Chiclana";;956 497 234;Urbanización Novo Sancti Petri (frente al Pinar Público), Playa de la Barrosa;turismo:4a9542c66f64772612ff
+Conocido;4.5;Pendiente;RESTAURANTE MESON ASADOR EL CARBON;Restaurante;ocio;3;fuentes: Google, OSM, Overture;;;Calle la Boca, 4, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ8cna99szDA0RfpmeN7OKSB4
 Conocido;4.5;Verificada;Reaco Informática, S.L;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://www.reaco.es;956407990;C/VIRGEN DEL ROCÍO, Nº1- LOCALES 1 Y 2. 11130 Chiclana de la Frontera (CÁDIZ);rad:317810f77e9280ba
 Conocido;4.5;Verificada;Recambios Shil Chiclana, S.L.;Servicios profesionales;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";https://www.shilchiclana.com;956400425 / 687942495 / 687249425;Plaza de la Contratación N.º 10 Polígono Industrial Pelagatos, Chiclana de la Frontera;rad:d26828822af00091
 Conocido;4.5;Verificada;Reciclajes del Sur Bahía chatarra Baja de vehículos;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";https://reciclajesdelsurbahia.es;956406200 / 600440649;Calle del Progreso 8, Chiclana de la Frontera;rad:8be06c61136e9345
 Conocido;4.5;Pendiente;Rekoveko;Bar;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";https://www.aeroflot.ru/es-es;;;osm:node:1837835293
 Conocido;4.5;Verificada;Restaurante Cataria;Restaurante;ocio;2;"fuentes: Google, Overture; web propia activa; redes";https://restaurantecataria.com/;664150752;C. Amílcar Barca, 14, 11139 Urb. Novo Santi Petri, Cádiz;detector:ChIJ66qqqk8xDA0RFWwtkwbnaNs
+Conocido;4.5;Pendiente;Restaurante Pinocchio;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 49 42 30;Carretera de la Barrosa, 9, Chiclana de la Frontera;overture:15689752-3eba-4087-ade5-30fa84858b4f
 Conocido;4.5;Verificada;Restaurante Popeye;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://restaurantepopeye.es/;+34 956494424;Cam. Carrajolilla, s/n, 11139 Chiclana de la Frontera, Cádiz;osm:node:4590000689
 Conocido;4.5;Pendiente;Ruta cultural: Casas Monumentales;Ruta cultural;ocio;1;"fuentes: OSM; reconocimiento: web de Turismo de Chiclana";;;;turismo:1bcc1232f85408378a15
 Conocido;4.5;Pendiente;Ruta cultural: Centro histórico;Ruta cultural;ocio;1;"fuentes: OSM; reconocimiento: web de Turismo de Chiclana";;;;turismo:b78e3e749fb643f1e02b
@@ -371,6 +387,7 @@ Conocido;4.5;Pendiente;Salina de Carboneros;Naturaleza;ocio;1;"fuentes: OSM; rec
 Conocido;4.5;Pendiente;Shell;Gasolinera;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";http://www.shell.es;;Avenida del Mueble;osm:node:287011548
 Conocido;4.5;Verificada;Spasanar;Bienestar;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;;;osm-extra:way:277013333
 Conocido;4.5;Datos dudosos;Subterráneo Plaza Mayor;Parking;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 53 59 44;;osm-extra:node:679147702
+Conocido;4.5;Pendiente;Sushi Panda Beach;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 49 59 80;Carretera de la Barrosa, 1, Chiclana de la Frontera;overture:55a29353-64a3-4a79-afe2-0e374fdc1a89
 Conocido;4.5;Verificada;Talleres Juan González e Hijos;Taller mecánico;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";http://www.opelchiclana.com;+34 956 40 44 74;Carretera del Marquesado KM 0, Chiclana de la Frontera;osm:node:13514820501
 Conocido;4.5;Verificada;Tapería La Flamenca;Restaurante;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;667213332;Calle La Vega 28;osm:node:2093847079
 Conocido;4.5;Pendiente;Tasca El 22;Bar;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Padre Caro;osm:node:4261142419
@@ -384,12 +401,15 @@ Conocido;4.5;Verificada;Venta El Florín;Restaurante;ocio;2;"fuentes: OSM, Overt
 Conocido;4.5;Pendiente;Venta El Pino;Cafetería;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;;;osm:node:3405804304
 Conocido;4.5;Pendiente;Venta López;Restaurante;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";http://www.cosasdecome.es/guia-de-establecimientos/venta-lopez/#.WCDuDePhD5U;+34 856093939;Carretera de Carabineros;osm:node:663856589
 Conocido;4.5;Pendiente;Venta Tocino;Bar;ocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos; redes";;+34 956 49 02 50;;osm:node:644153048
+Conocido;4.5;Pendiente;Venta Zacarías bar cervecería;Restauración;ocio;3;fuentes: Guía local, OSM, Overture;;613295962;Carretera de las Lagunas, 11130 Chiclana de la Frontera, Cádiz;rad:e3289f4edd85bd1c
+Conocido;4.5;Pendiente;Venta la Capilla;Restaurante;ocio;3;fuentes: Google, OSM, Overture;;;C. la Vid, 6, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ12OJAmUzDA0RT2eDc_65cQI
 Conocido;4.5;Verificada;Veterinario VeterCosta Peluquería canina;Salud;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";https://vetercosta.es;956534636 / 669801547;Ctra. Pinar de los Franceses, 6, 11130 Chiclana de la Frontera, Cádiz;rad:eea755576ab7b4cb
 Conocido;4.5;Verificada;Vexel Estudio Publicitario;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa; redes";http://www.byvexel.com/;956537513;PLAZA ESPAÑA Nº 3, OFICINA 4-5 11130 Chiclana de la Frontera (Cádiz);rad:84e8adf1be649f12
 Conocido;4.5;Verificada;Vidal suministros eléctricos;Comercio;negocio;2;"fuentes: OSM, Overture; web propia activa; redes";https://suministrosvidal.com;;;osm:node:12992888407
 Local;4.0;Pendiente;Abogado Jose Esteban Forja;Servicios profesionales;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+Microsoft";;687 10 56 77;Pl. del Retortillo, 1, 1ºA Edif BQ, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:6ea36cf477a0a52b
 Local;4.0;Verificada;Abogado Rubén Tocino;Servicios profesionales;negocio;2;"fuentes: Guía local, Overture; web propia activa";https://abogadorubentocino.com/;622 52 56 57;;rad:d859eb1d39833119
 Local;4.0;Verificada;Academia ESI Escuela Superior de Idiomas Chiclana;Educación;negocio;2;"fuentes: Guía local, Overture; web propia activa";https://www.esichiclana.com;956947200 / 601269020;Calle Sor Angela de la Cruz, 14, 11130 Chiclana de la Frontera, Cádiz;rad:6857b537b2386e88
+Local;4.0;Verificada;Agencia Generali Seguros;Seguros;negocio;2;"fuentes: OSM, Overture; web propia activa";https://generali.es/agente/segurbahiasl;+34 856 14 30 15;Av. De La Diputación, 2-Bajo, Chiclana de la Frontera;overture:4ece89c7-0be9-420f-8863-739d74240fdd
 Local;4.0;Verificada;Agencia Novo SEO;Comercio;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa; redes";https://agencianovoseo.com/;687215619;Conjunto Residencial El mayorazgo, 33, Chiclana de la Frontera;overture:62c0048a-9c5a-491e-8969-16dcd465f9c4
 Local;4.0;Pendiente;Alameda Solano;Farmacia;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos";;;;osm:node:2791751958
 Local;4.0;Verificada;Alameda del Río;Parque;ocio;1;"fuentes: OSM; antigüedad en datos abiertos; agenda (1 evento)";https://turismo.chiclana.es/detalle-de-recurso/alameda-del-rio/;;C. Alameda del Río, 16, 11130 Chiclana de la Frontera, Cádiz.;osm:way:184500436
@@ -493,6 +513,7 @@ Local;4.0;Verificada;Hogar Domótico;Servicios y negocios;negocio;2;"fuentes: Gu
 Local;4.0;Pendiente;Hostal Ntra. Sra. del Rosario;Hostal;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";;956 531 750;Alameda Solano, 28.;oficial:1f3803c603d029e0ff5a
 Local;4.0;Pendiente;Hotel Escuela Fuentemar;Hotel;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";;956 400 111;Ctra. Fuente Amarga, s/n;oficial:c662c7fd00b566500259
 Local;4.0;Pendiente;Hotel Gran Meliá Sancti Petri;Hotel;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://www.melia.com;956 491 200 / 956497053;Urb. Novo Sancti Petri. Playa de la Barrosa;oficial:b001c0694124ee02269f
+Local;4.0;Verificada;ISLATRANS CHICLANA .;Transporte;negocio;2;"fuentes: OSM, Overture; web propia activa";http://www.islatrans.es/mudanzas-en-cadiz;+34 900 11 21 10;Avenida del marquesado km 0,4, Chiclana de la Frontera;overture:c862a965-e8d1-40ac-83e8-653606086a80
 Local;4.0;Verificada;Ibericos Chiclana;Alimentación;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";https://ibericos-chiclana23.webnode.es/;;Venta Sorpresa Buzón 106, Chiclana de la Frontera;overture:347f60bb-a508-4b3c-bc8a-78c0f343b332
 Local;4.0;Pendiente;Indoor Torno Padel;Instalación deportiva;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://padeltornochiclana.com;605 108 259;Avda. De la Industria,27;oficial:ff45bbb9eedfe0830a70
 Local;4.0;Verificada;Ingeniería, Arquitectura y Acústica;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa; redes";https://www.novoestudio.es/;617553332 / 956407988;Arrumbadores, 8, Chiclana de la Frontera;overture:d65f8f28-d783-4698-86a4-a3175c7a0eb9
@@ -511,8 +532,9 @@ Local;4.0;Verificada;Los Juguetes de Ra;Comercio;negocio;1;"fuentes: Overture; O
 Local;4.0;Pendiente;Los Pescadores;Restaurante;ocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta";;;Paseo Marítimo, 11139 Chiclana de la Frontera;osm:node:4214045423
 Local;4.0;Pendiente;Los Pescadores Bellamar 3ª Pista;Restaurante;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;C. el Choco, 7, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJYYFG2_gxDA0RPvAvSdjiRsk
 Local;4.0;Pendiente;MAPFRE;Seguros;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+meta";;+34 956 53 31 80;;osm:node:13471510301
+Local;4.0;Pendiente;MAPFRE;Seguros;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+Microsoft";;+34 956 40 86 09;Ancha 39, Chiclana de la Frontera;overture:b9a2c76b-1519-41bb-b76c-e4acb8c514c3
+Local;4.0;Pendiente;MAPFRE;Seguros;negocio;2;"fuentes: OSM, Overture; Overture lo trae de BrightQuery+Microsoft";;+34 956 49 04 33;AV LA Diputacion 2, Chiclana de la Frontera;overture:e64e54c0-cb04-4e6b-83b2-ad5f1def02b4
 Local;4.0;Verificada;Mariposa Rosa Inmobiliaria;Inmobiliaria;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";https://www.mariposarosa-bahiadecadiz.com/;625694894;Tr.ª Alameda de Solano, 27, Chiclana de la Frontera;overture:b15ea774-6a8e-4ecb-b340-52d33293f953
-Local;4.0;Pendiente;Marisquería Manguita, S.L;Alimentación;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+meta";;956401440;Calle Doctor Pedro Vélez, s/n, 11130 Chiclana de la Frontera, Cádiz;rad:83b65602bbdf9845
 Local;4.0;Verificada;Marmolistas El Pilar;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa; redes";http://marmolistaselpilar.com/;+34 956 53 32 80 / 658953303;Calle de las Utopías 29, Chiclana de la Frontera;overture:47103044-23f0-4940-960e-f2ba3200851f
 Local;4.0;Verificada;MediaEstudio;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; web propia activa";http://www.mediaestudio.com/;956535450;PLAZA DE LA CONTRATACION, Nº 2 Polígono Industrial Pelagatos 11130 Chiclana de la Frontera (CÁDIZ);rad:d8a466f2f6605f78
 Local;4.0;Pendiente;Moeve;Gasolinera;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos";;;;osm:node:287011532
@@ -540,7 +562,7 @@ Local;4.0;Pendiente;Pista Polideportiva La Soledad;Instalación deportiva;ocio;2
 Local;4.0;Pendiente;Pista Polideportiva Recreo San Pedro;Instalación deportiva;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://deportes.chiclana.es/instalaciones/gestion-directa/instalaciones-al-aire-libre/;;Residencia Recreo San Pedro, Chiclana de la Frontera;manual:93884ac5d3ee0a36bc0f
 Local;4.0;Pendiente;PizzaJoy;Comida rápida;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;Av. de la Diputación, 25, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ0_NBPZkzDA0RNxq-P6FonCY
 Local;4.0;Pendiente;Pizzeria Pizzaiolo's Coffee - Horno de Leña;Restaurante;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;C. Marinero, 4, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJrx1lAIMzDA0RicLN6JVtFFA
-Local;4.0;Pendiente;Pizzería da Vinci;Comida rápida;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;CC Barrosamar, P. Marítimo de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJqaBpEWAxDA0Rdelc5p3mM9c
+Local;4.0;Verificada;Plenergy Chiclana de la Frontera I;Gasolinera;negocio;2;"fuentes: OSM, Overture; web propia activa";https://plenoil.es/estacion/chiclana-de-la-frontera-i;+34 910 60 07 96;Av. del Mueble, 8, Chiclana de la Frontera;overture:e0c594ee-01a3-4eab-997e-3f3d2f8c6bcf
 Local;4.0;Pendiente;Policía Municipal;Servicio público;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://Web: Opens internal link in current window www.chiclana.es;092 / 956 400 154;Urbisur. Avda. Los Descubrimientos;oficial:faae16ae201b034365d2
 Local;4.0;Pendiente;Policía Nacional;Servicio público;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://www.citapreviadnie.es;956 408 540;C/ La Fuente, 7;oficial:7a4faf4294ceee45370f
 Local;4.0;Pendiente;Poligono Industrial Pelagatos;Servicio público;negocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";;085 / 956 297 701 / 956 297 702;Avda. Bahía de Algeciras s/n;oficial:84fe99cb9b31a0301992
@@ -559,9 +581,9 @@ Local;4.0;Verificada;Rodamientos Chiclana;Oficios y artesanía;negocio;1;"fuente
 Local;4.0;Verificada;RÓTULOS EL PINCEL;Muebles y decoración;negocio;2;"fuentes: Guía local, Overture; web propia activa";http://www.rotuloselpincel.com;956494796 / 625881227;Polígono Industrial Pelagatos, Calle Ronda de Pte, 23, 11130, Chiclana de la Frontera;rad:67252adc01a5a7e0
 Local;4.0;Verificada;SEAT Chiclana;Concesionario;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.autoscolchon.com/;956401156 / 615568593;Avenida de los Descubrimientos, 110, Chiclana de la Frontera;overture:16214eb4-41e7-491c-bde8-6da824ebbd7c
 Local;4.0;Pendiente;SPA by Clarins Hotel Gran Meliá Sancti Petri;Balneario y spa;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";;956 491 200 ext. 708;Hotel Gran Meliá Sancti Petri, Urbanización Novo Sancti Petri, s/n, 11130 Chiclana de la Frontera, Cádiz;oficial:0ac09fc904b624f470ee
-Local;4.0;Verificada;San Agustín;Educación;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.chiclanasanagustin.com/;+34 956 40 04 23;Callejón de los Frailes, 8, Chiclana de la Frontera;overture:e3bd83af-ee82-4868-a692-2be7b0261e32
 Local;4.0;Pendiente;Sancti Petri Kayak;Náutica;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";;676 363 718 (piraguas)/ 633 283 546 (veleros);Puerto Deportivo de Sancti Petri, s/n, 11130 Chiclana de la Frontera, Cádiz;oficial:fca22ec0ae5aef3e4e69
 Local;4.0;Verificada;Saviasalud Psicólogos Chiclana;Salud;negocio;2;"fuentes: OSM, Overture; web propia activa";https://saviasaludpsicologos.es/psicologos-chiclana/;+34 611 62 02 05;C. Francisco Liñán Barbera, 4, Portal nº8, 8, 11130, Chiclana de la Frontera;osm-extra:node:10079761166
+Local;4.0;Verificada;Serena Beach Club;Restaurante;ocio;2;"fuentes: OSM, Overture; web propia activa";https://www.hipotels.com/hoteles/barrosapalace/servicios/?utm_source=bing&utm_medium=organic&utm_campaign=bing_places&utm_content=serenaclub;;Avenida Octavio Augusto nº4, Chiclana de la Frontera;overture:c2a7ed84-cba8-42c7-98d8-dc424dc4e6ed
 Local;4.0;Pendiente;Servicio Técnico;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+Microsoft";;956531992 / 607357310;Avenida del Comercio, 14 11130 Chiclana, Cádiz, España;rad:84f81f6545f0fc20
 Local;4.0;Pendiente;Sixto García Abogados;Abogado;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos";;;;osm:node:2791753741
 Local;4.0;Verificada;Sky-Internet;Electrónica;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.sky-internet.es/;+34 956 03 12 34;Avenida de la Industria, 63, Chiclana de la Frontera;overture:e1dfe87d-0720-40c2-b361-97400f81c225
@@ -573,6 +595,7 @@ Local;4.0;Pendiente;Sushipanda Beach;Restaurante;ocio;2;"fuentes: Google, Overtu
 Local;4.0;Verificada;Talleres Collantes;Taller mecánico;negocio;2;"fuentes: Guía local, OSM; web propia activa";https://tallerescollantes.com/;664495054;Avenida del Trabajo;osm:node:13516609902
 Local;4.0;Pendiente;Talleres Miguel Catalán;Automoción;negocio;2;"fuentes: Guía local, Overture; Overture lo trae de BrightQuery+meta";;600620937;Avenida de los Artesanos 15, Chiclana de la Frontera;rad:2302482cd3b13493
 Local;4.0;Verificada;Talleres Periver;Taller mecánico;negocio;2;"fuentes: OSM, Overture; web propia activa";https://talleresperiver.es/;+34 956 53 53 45 / 615772173;;osm:node:13504816801
+Local;4.0;Verificada;Tienda Orange;Servicios y negocios;negocio;2;"fuentes: OSM, Overture; web propia activa";https://www.orange.es/tiendas/orange/chiclana-de-la-frontera/centro-comercial-eroski-chiclana-carretera-nac-iv-km-340;+34 956 53 16 68;CC Eroski Chiclana Carretera Nac IV Km. 340, Chiclana de la Frontera;overture:76479acb-05b1-49ef-8bed-078613338233
 Local;4.0;Pendiente;Titin Anticuario;Bar;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;Avenida del faro, Centro Comercial, 11130 Poblado de Sancti Petri;detector:ChIJm3_tpsozDA0RVZsOjYMKgk4
 Local;4.0;Verificada;Todolamp Trofeos;Comercio;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa; redes";http://www.todolamptrofeos.com/;+34 956 40 05 64;C. García Gutiérrez, 5, Chiclana de la Frontera;overture:147cee52-6094-4bd6-80c8-97308b9caf8f
 Local;4.0;Verificada;Trasteros Chiclana;Ocio familiar;ocio;2;"fuentes: OSM, Overture; web propia activa";https://trasteroschiclana.com/;621271275;Avenida del Mayorazgo, 1, 11130, Chiclana de la Frontera;osm-extra:node:14362830257
@@ -588,10 +611,13 @@ Local;4.0;Verificada;ViaSite s.l.;Servicios profesionales;negocio;1;"fuentes: Ov
 Local;4.0;Pendiente;Viavai Gastrobar;Restaurante;ocio;2;"fuentes: Google, Overture; Overture lo trae de BrightQuery+meta";;;C. Jesús Nazareno, 18, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ1XSe2cs2DA0Rxu2OBRDgalY
 Local;4.0;Pendiente;Vipren;Comercio;negocio;2;"fuentes: OSM, Overture; antigüedad en datos abiertos";;;;osm:way:199376788
 Local;4.0;Verificada;Zaida Actividades Naúticas;Náutica;ocio;2;"fuentes: Ayuntamiento, OSM; antigüedad en datos abiertos";https://www.escueladevelazaida.es;610 086 535;Puerto Deportivo de Sancti Petri, 11130 Chiclana de la Frontera, Cádiz;oficial:53416e1a05d8daa84548
+Local;4.0;Verificada;Zaida Fisiopelvic;Salud;negocio;2;"fuentes: OSM, Overture; web propia activa";http://www.zaidafisiopelvic.com/;676938314;C. de la Fuente, 4, Chiclana de la Frontera;overture:ca14ecbb-bc91-4155-a6cc-b2cc37a28cef
 Local;4.0;Verificada;Ávila Bobillo Clínica Dental;Salud;negocio;2;"fuentes: Guía local, Overture; web propia activa";https://avilabobilloclinicadental.es;956403851;Calle Callejoncillo, nº2, 11130 Chiclana de la Frontera, Cádiz;rad:74bf3bd0e6f9175b
 Local;3.5;Pendiente;Autoescuela Miguel;Autoescuela;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 77 32;;osm:node:10316703956
 Local;3.5;Pendiente;Bar Las Torres;Bar;ocio;2;"fuentes: OSM, Overture; redes";;+34 600 229 441;;osm:node:12065860576
 Local;3.5;Pendiente;Barracuda Beer&Rock;Bar;ocio;2;"fuentes: OSM, Overture; redes";;+34 856 24 02 76;Altamar 1, 11139;osm:node:13504829401
+Local;3.5;Pendiente;Bodeguita La Cooperativa Playa;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 73 49 95;Bogavante, Chiclana de la Frontera;overture:b9f3b387-2c19-4cee-b9df-2a5ecd28f4ae
+Local;3.5;Pendiente;Bounce.jump;Instalación deportiva;ocio;2;"fuentes: OSM, Overture; redes";;;Carretera Málaga-Cádiz, 30, Chiclana de la Frontera;overture:6e64c64e-ece6-4c7e-803a-425d654ee04f
 Local;3.5;Verificada;Buddha Fight Wear;Deporte;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa";https://www.buddhafightwear.com/;;Avenida de la Industria, 47, Chiclana de la Frontera;overture:a00a8add-5392-430b-9d35-6ce620c2c487
 Local;3.5;Pendiente;Cafeteria Las Bodegas;Cafetería;ocio;2;"fuentes: OSM, Overture; redes";;+34 856 24 37 21;Plaza de las Bodegas, 11130 Chiclana de la Frontera;osm:node:12887022989
 Local;3.5;Pendiente;Cafetería Asador Pepín;Cafetería;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 59 83;;osm:node:13505427501
@@ -608,6 +634,7 @@ Local;3.5;Verificada;Centro Comercial Puerta de Chiclana;Comercio;negocio;1;"fue
 Local;3.5;Verificada;Centro Residencial para Personas Mayores Novo Sancti Petri;Servicios sociales;negocio;2;"fuentes: OSM, Overture; redes";http://www.clinicanovo.es;+34 956 49 50 00;Avenida Octavio Augusto;osm-extra:node:13507320101
 Local;3.5;Pendiente;Centro de educación infantil Dragonfly;Guardería;negocio;2;"fuentes: OSM, Overture; redes";https://forms.gle/XmWLX7ZtzszGJZGW6;+34637249490;Avenida de la Industria 35, 11130 Chiclana de la Frontera;osm:node:13519383003
 Local;3.5;Pendiente;Cerrajería Carpe, S.L;Servicios y negocios;negocio;2;"fuentes: Guía local, Overture; redes";;956533069;Cam. del Mirto, 9, 11130 Chiclana de la Frontera, Cádiz;rad:d0bdea7a56e12a86
+Local;3.5;Pendiente;Chiringuito Nova Sunset Club;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Primera línea de playa, C. Tiberio, Chiclana de la Frontera;overture:1b5b9037-0d72-4671-a1f4-4b8b46f55687
 Local;3.5;Verificada;Clínica Dr. Antonio Reyes;Salud;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa";https://www.clinicadrantonioreyes.es/;;Alameda De Solano 31, Chiclana de la Frontera;overture:5fad3a1d-eaea-4e5d-b471-e525c99912ac
 Local;3.5;Pendiente;Coco Novo Beach;Bar;ocio;2;"fuentes: OSM, Overture; redes";http://www.coconovobeach.com;+34 856 83 00 78;;osm:node:13543691607
 Local;3.5;Verificada;Complejo de Campano;Hotel;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 08 44;Carretera N-340, km 12,5, 11130 Chiclana de la Frontera, Cádiz;osm-extra:node:13144083817
@@ -628,17 +655,20 @@ Local;3.5;Pendiente;Farmacia FuenteAmarga;Farmacia;negocio;2;"fuentes: OSM, Over
 Local;3.5;Pendiente;Farmacia La Barrosa;Farmacia;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 494 171;Carretera de la Barrosa;osm:node:4252456030
 Local;3.5;Pendiente;Farmacia Tartessus;Farmacia;negocio;2;"fuentes: OSM, Overture; redes";;+34 956498097;;osm:node:13072277369
 Local;3.5;Pendiente;Food Court Indian Restaurant & Pizza;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 676 78 81 82;Carretera de la Barrosa, 11139;osm:node:13406560101
+Local;3.5;Pendiente;GRAB Peluquería;Estética;negocio;2;"fuentes: OSM, Overture; redes";https://www.uala.es/venues/29353/widget;+34 956 40 71 63;Chiclana De La Frontera, Chiclana de la Frontera;overture:779e453e-66f5-4708-9c1f-b41d2e75f50d
 Local;3.5;Pendiente;GYM&WELLNESS El Campito;Gimnasio;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:11390053208
 Local;3.5;Pendiente;Galp;Gasolinera;negocio;2;"fuentes: OSM, Overture; redes";https://galp.com/es/mapa/E1248;+34 956 39 27 10;Calle Cruz de la Calzada Pelaga, s/n, Chiclana de la Frontera, Cádiz;osm:node:13524222888
 Local;3.5;Pendiente;Ganassa;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 856 66 29 74;Carretera de la Barrosa, 11139 Chiclana de la Frontera;osm:node:5783858253
 Local;3.5;Pendiente;Gasolinera CLC;Gasolinera;negocio;2;"fuentes: OSM, Overture; redes";;;Calle Severo Ochoa, 23, 11130 Chiclana de la Frontera, Cádiz;osm:way:1266038250
 Local;3.5;Pendiente;Gavioli Coffee & More;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Carretera del Molino Viejo;osm:node:4159476904
+Local;3.5;Pendiente;Heit Academy;Deporte;ocio;2;"fuentes: OSM, Overture; redes";http://www.heitacademy.com/;;Sancti Petri, Avenida Octavio Augusto, 38 Centro Deportivo Hipotels, Chiclana de la Frontera;overture:b2684477-96d9-4e5b-b667-8c749870bd68
 Local;3.5;Pendiente;Hornos La Española;Comercio;negocio;2;"fuentes: OSM, Overture; redes";http://thespanishhornos1.placeweb.site/;+34 956 53 23 52;Avenida del Trabajo;osm:node:13463682901
 Local;3.5;Pendiente;Iroco;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:12992884527
 Local;3.5;Verificada;Jayber Carpintería Metálica;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa";http://www.jayber.es/;+34956405048 / 956405038;Avenida de los Descubrimientos, 8, Chiclana de la Frontera;overture:c03d1c10-4dea-48ec-9e35-677cbe84d5dd
 Local;3.5;Pendiente;Kebab Chawarma Amsterdam;Comida rápida;ocio;2;"fuentes: OSM, Overture; redes";;+34 856 15 78 40;Avenida de la Diputación, 6, Chiclana de la Frontera;osm:node:4715573181
 Local;3.5;Pendiente;Kiosk 1 / quiosco de Playa de Barrosa Bigaro 2;Quiosco;negocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:13507814902
 Local;3.5;Pendiente;Kiosko Habana;Heladería;ocio;2;"fuentes: OSM, Overture; redes";;+34 605573836;calle Tiberio, 11139;osm:node:9121107817
+Local;3.5;Pendiente;La Abuela Pepa;Bar;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 06 27 90;Centro Comercial Novo Sancti Petri , Chiclana de la Frontera;overture:3cd50b15-bc31-41ac-ae54-e54aafff7eb3
 Local;3.5;Pendiente;La Casa de las Carcasas;Comercio;negocio;2;"fuentes: OSM, Overture; redes";;+34 856 56 59 71;;osm:node:4261199389
 Local;3.5;Pendiente;La Juntada | Tapas Argentinas;Bar;ocio;2;"fuentes: OSM, Overture; redes";;;Plaza de las Bodegas, 11130 Chiclana de la Frontera;osm:node:12887022992
 Local;3.5;Pendiente;La Niña del Jamón;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Carretera de la Barrosa;osm:node:13462038701
@@ -653,9 +683,11 @@ Local;3.5;Pendiente;Maquinaria Vela, S.L;Servicios y negocios;negocio;2;"fuentes
 Local;3.5;Pendiente;Mariscos Castilla Playa;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";https://www.mariscoscastilla.com/castilla-playa;+34 956 92 28 27;Carretera de la Barrosa 88, 11139;osm:node:4708442792
 Local;3.5;Pendiente;Marisquería Antonio;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 856 58 05 54;Carretera de la Barrosa;osm:node:4252456019
 Local;3.5;Pendiente;Marisquería Manguita Novo Sancti Petri;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";http://www.manguita.es;+34 956 49 64 19;Altamar, 11139;osm:node:4257163691
+Local;3.5;Pendiente;Mascotas La Barrosa;Veterinario;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 71 46;Calle Santa Rosa de Lima, 37, Chiclana de la Frontera;overture:78eaf601-70c7-4bfe-a5ba-0c55b1e91620
 Local;3.5;Pendiente;McDonald's;Comida rápida;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 55 45 16;Carretera de las Lagunas, 11139 Chiclana de la Frontera;osm:node:4100533805
 Local;3.5;Pendiente;Mediwa Bar;Bar;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:13507832002
 Local;3.5;Pendiente;Mercado Municipal (Plaza de Abastos);Mercado;negocio;2;"fuentes: OSM, Overture; redes";https://www.parkopedia.es/aparcamiento/garaje/plaza_de_abastos/11130/chiclana_de_la_frontera/?vendor=here;;Plaza de las Bodegas, 11130 Chiclana de la Frontera;osm:way:425374881
+Local;3.5;Pendiente;Mercadona;Alimentación;negocio;2;"fuentes: OSM, Overture; redes";http://www.mercadona.es/;+34 956 40 33 80;Carr. de Fuente Amarga, 11, Chiclana de la Frontera;overture:d8641e59-af18-44ef-930b-3f61a57bdca0
 Local;3.5;Pendiente;Mesón José María;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 53 10 12;Carretera de la Barrosa;osm:node:4159949189
 Local;3.5;Pendiente;Neumaticos La Barrosa;Neumáticos;negocio;2;"fuentes: OSM, Overture; redes";;+34 856 50 09 01;;osm:node:13482925101
 Local;3.5;Verificada;Nuevas Generaciones Chiclana;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa";https://ppchiclana.com/nuevas-generaciones/;+34 956 40 47 60;Calle García Gutiérrez 1, Chiclana de la Frontera;overture:c8c40d27-2e37-46e3-87ca-0fbdf1e769b8
@@ -665,14 +697,17 @@ Local;3.5;Pendiente;Oficina Integral de la Seguridad Social;Oficina;negocio;2;"f
 Local;3.5;Verificada;Oficinas Hipotels Cádiz;Empresa;negocio;1;"fuentes: OSM; antigüedad en datos abiertos; web propia activa";https://www.hipotels.com/contacto/;;Hotel Barrosa Park, 11130 Novo Sancti Petri;osm:way:320773593
 Local;3.5;Pendiente;PASTELERIA LA DULCE VIDA;Cafetería;ocio;2;"fuentes: OSM, Overture; redes";http://pasteleria-la-dulce-vida.negocio.site;;;osm:node:13520512103
 Local;3.5;Pendiente;Panadería El Campito;Panadería;negocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:11390053209
+Local;3.5;Pendiente;Panadería José Butrón;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 11 01;Camino Carboneros, Chiclana de la Frontera;overture:6db46af7-b2de-4b34-8d10-2fd3942bec37
 Local;3.5;Pendiente;Pastelería Santa Ana;Comercio;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 49 35;Avenida del Mayorazgo;osm:node:13463816901
 Local;3.5;Pendiente;Pazo de Iria;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:5166204021
+Local;3.5;Pendiente;Peluquería Gallardo;Peluquería;negocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 47 80;Avenida de la Diputación, 52, Chiclana de la Frontera;overture:38566b3c-893d-43ec-ba9f-05daf25278ba
 Local;3.5;Verificada;Peña taurina Emilio Oliva;Bar;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 93 94;Calle La Vega, 16;osm:node:4261142309
 Local;3.5;Pendiente;Pizzeria Trattoria Nuovo Sassari;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 52 59;Altamar, 11139 Chiclana de la Frontera;osm:node:5924075929
 Local;3.5;Pendiente;Pizzeria Trattoria PortoNovo Pizzeria;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 72 65;11139;osm:node:13504837001
 Local;3.5;Pendiente;Punta Europa;Bar;ocio;2;"fuentes: OSM, Overture; redes";http://barpuntaeuropaiii1.placeweb.site;+34 956 53 50 64;;osm:node:13500906301
-Local;3.5;Verificada;Pura Vida Chiclana;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; web propia activa";https://www.puravidachiclana.es/;+34 856 92 00 31;Paseo Marítimo 3, Chiclana de la Frontera;overture:4913fefc-6dcf-4ec9-bd15-917241329360
 Local;3.5;Pendiente;Repsol;Gasolinera;negocio;2;"fuentes: OSM, Overture; redes";https://www.repsol.es/es/productos-y-servicios/estaciones-de-servicio/index.cshtml;+34 956 53 08 40;Avenida del Mueble, 1, 11130 Chiclana de la Frontera, Cádiz;osm:way:1266038245
+Local;3.5;Pendiente;Restaurante El Papelon;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 49 89;Calle Nueva Barrosa, 4, Chiclana de la Frontera;overture:bcc1b6e5-5092-4ca5-a50f-e8938af330a3
+Local;3.5;Pendiente;Restaurante Molino Playa;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Avenida de los Pescadores, 27, Chiclana de la Frontera;overture:03b7ec3c-0879-4f57-af10-9ffcf2627abe
 Local;3.5;Pendiente;Restaurante Zurga;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 49 61 28;;osm:way:1523527064
 Local;3.5;Verificada;Rotulos Luminosos Chiclana;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa";http://wakeupcreations.com/;+34 956 40 57 06 / 620145952;Avenida de la Industria, 23, Chiclana de la Frontera;overture:d71b0ce8-c181-46cd-a224-87e95cc11717
 Local;3.5;Pendiente;Salinas de Chiclana;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 667664844;Salinas de Chiclana, 11130;osm:node:9062141517
@@ -683,11 +718,13 @@ Local;3.5;Pendiente;Súper Carmela;Supermercado;negocio;2;"fuentes: OSM, Overtur
 Local;3.5;Pendiente;TALLER DE PIEDRA LOS GALLOS;Decoración;negocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:13505088701
 Local;3.5;Pendiente;Taj Mahal;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 53 27 72;Avenida de los Descubrimientos;osm:node:4105729992
 Local;3.5;Pendiente;Tocororo;Baile;ocio;2;"fuentes: OSM, Overture; redes";;;Avenida Bahía de Cádiz;osm:node:13516788101
+Local;3.5;Pendiente;Toy Planet;Comercio;negocio;2;"fuentes: OSM, Overture; redes";http://www.toyplanet.es/;+34 856 58 87 79;C. Jesús Nazareno, 3, Chiclana de la Frontera;overture:2e1ad6ee-790b-426e-a513-7aa1f99623cd
 Local;3.5;Verificada;Transportes Y Grúas Galván;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa";http://www.transportesygruasgalvan.es/es/;639762208;Calle Los Pueblos, 3, Chiclana de la Frontera;overture:aefdf97b-7110-47a6-b00b-0007d927e67f
 Local;3.5;Verificada;Vanessa Calzados;Ropa;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; web propia activa";https://vanessacalzados.es/;+34 856 62 10 21;Av. del Mueble, 12, Chiclana de la Frontera;overture:01cce243-1b79-46ca-bde5-1500e8c146cd
 Local;3.5;Pendiente;Varadero Beach Bar;Bar;ocio;2;"fuentes: OSM, Overture; redes";https://varaderobeachbar.myrestoo.net/es/reservar;+34 956 40 04 94;;osm:node:11392495726
 Local;3.5;Pendiente;Venta Zacarías;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Chiclana de la Frontera;osm:way:475583130
 Local;3.5;Pendiente;Venta del Burro;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 40 27 19;;osm:node:13431342801
+Local;3.5;Pendiente;Venta el Pino la barrosa;Bar;ocio;2;"fuentes: OSM, Overture; redes";;+34 956 73 94 60;11130, Chiclana de la Frontera;overture:224930de-6ea0-49b9-95d3-04f75b60003f
 Local;3.5;Pendiente;Venta la Raya;Restaurante;ocio;2;"fuentes: OSM, Overture; redes";;;Camino de Napoles 2, 11130 Chiclana de la Frontera;osm:node:9032337317
 Local;3.5;Pendiente;Vibra’s lounge bar;Bar;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:13505440401
 Local;3.5;Pendiente;asador de pollo la lonja;Comida rápida;ocio;2;"fuentes: OSM, Overture; redes";;;;osm:node:4363998601
@@ -728,6 +765,7 @@ Local;3.0;Verificada;Andalucia Sin Carnet;Taller mecánico;negocio;1;"fuentes: O
 Local;3.0;Pendiente;Aqua Lounge Bar;Bar;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Arroyuelo, 14, Chiclana de la Frontera;overture:a9d3b979-92fa-4a4b-850d-43ad5bca340d
 Local;3.0;Pendiente;Aragón Torres Material de Construcción Ferrallas;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;;610706345 / 667457336 / 956490271;Calle de las Tradiciones, 3, 11130 Chiclana de la Frontera, Cádiz;rad:c36110f454ed6e80
 Local;3.0;Verificada;Arena Bay Club de mar;Restaurante;ocio;1;"fuentes: OSM; web propia activa; redes";https://arenabayclubdemar.com/;644 09 63 89;11130 Urb. Novo Santi Petri, Cádiz;osm:node:13888202351
+Local;3.0;Verificada;Arena Café;Cafetería;ocio;2;fuentes: Guía local, OSM;;671 462 583;Ctra. de la Barrosa, 6-8, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:3d123e67ce552394
 Local;3.0;Pendiente;Armería y Deportes Estudillo;Deportes;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 02 75;deportestudillo@hotmail.com, C. de la Fuente, 5, Chiclana de la Frontera;overture:f26dd4ad-57cb-46ed-9282-f5eaff0ae165
 Local;3.0;Pendiente;Aromas;Comercio;negocio;2;fuentes: OSM, Overture;https://www.aromas.es/;+34 956 10 30 09;Calle Jesús Nazareno, 7, Chiclana de la Frontera;osm:node:13500903501
 Local;3.0;Verificada;Arquitecnicos;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.arquitecnicos.com/?utm_source=google&utm_medium=maps&utm_campaign=seolocal&utm_content=ubicacion1;607244548 / 956252940;Calle Francisco Liñán Barbera 4, Chiclana de la Frontera;overture:c6deebd3-4651-4b0c-aa8d-fabd42c06986
@@ -762,19 +800,23 @@ Local;3.0;Verificada;BIOBIENESTAR Escuela de Quiromasaje y Osteopatia Chiclana-C
 Local;3.0;Pendiente;BP El Florín;Gasolinera;negocio;2;fuentes: OSM, Overture;;;Carretera de Fuente Amarga, km 1,51, 11130 Chiclana de la Frontera, Cádiz;osm:node:4119574389
 Local;3.0;Pendiente;Bahía Salud Policlínica;Salud;negocio;2;fuentes: Guía local, Overture;;;C. Virgen del Carmen, 17, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:1c498054271b3cb0
 Local;3.0;Pendiente;Ballenoil;Gasolinera;negocio;2;fuentes: OSM, Overture;http://www.ballenoil.es;+34 900 73 07 60;Camino del Águila Real, 22, 11139 Chiclana de la Frontera, Cádiz;osm:node:4262396011
+Local;3.0;Pendiente;Ballenoil CHICLANA DE LA FRONTERA 2;Gasolinera;negocio;2;fuentes: OSM, Overture;http://www.ballenoil.es/;+34 900 73 07 60;AVENIDA DE LOS DESCUBRIMIENTOS, 64, Chiclana de la Frontera;overture:54fa957d-9c72-4123-a669-104d87f63d1f
 Local;3.0;Pendiente;Banco Sabadell;Banco;negocio;2;fuentes: OSM, Overture;https://www.bancsabadell.com;+34 956 53 77 08;C. la Vega, 26, Loc 5, 11130 Chiclana de la Frontera, Cádiz, Spain;osm:node:4261091895
 Local;3.0;Verificada;Baobab Aprender Jugando;Comercio;negocio;1;"fuentes: Overture; web propia activa; redes";https://www.baobablibros.es/;+34 956 06 80 99 / 954279591;C. Mendaro, 1, Chiclana de la Frontera;overture:e27c396a-bb27-47a4-a989-be543467e7b7
 Local;3.0;Pendiente;Bar Benitez;Bar;ocio;2;fuentes: Google, Overture;;;Pl. de las Bodegas, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ72m7-7M1DA0RWuMZ7KGKyLU
 Local;3.0;Pendiente;Bar Casa Luis;Bar;ocio;2;fuentes: Google, Overture;;;C. Amontillado, 1, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJK2GkkIU0DA0RfPDFfFCYZ8w
 Local;3.0;Pendiente;Bar Catarata;Bar;ocio;2;fuentes: Google, Overture;;;C. los Mecánicos, 12, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJp1cV-og0DA0ROHxzBFJYb1c
+Local;3.0;Pendiente;Bar Cervecería D´Los Oliva;Restauración;ocio;2;fuentes: Guía local, OSM;;647413655;Av. del Atlántico, 14, 11139 Chiclana de la Frontera, Cádiz;rad:276a2a2ac1e7f5d9
 Local;3.0;Pendiente;Bar Cervecería Prian Bares;Restauración;ocio;2;fuentes: Guía local, Overture;;663994219;Callejón de los Frailes 44, Chiclana de la Frontera;rad:a5224423cbd7e726
 Local;3.0;Pendiente;Bar Cubero;Bar;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";http://barcubero.placeweb.site;+34 956 40 26 37;C. Tajo, 4, Chiclana de la Frontera;overture:2bb412b6-9920-4fc0-b211-4986bf96f52d
+Local;3.0;Pendiente;Bar El Chano;Restaurante;ocio;2;fuentes: Google, OSM;;;Av. Bahía de Cádiz, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ2ciJbb81DA0RlPbX0qEx18c
 Local;3.0;Pendiente;Bar La Industria;Restaurante;ocio;2;fuentes: Google, Overture;;;C. Alfareros, 10, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJRylkDJ80DA0RPM9bCE87xeA
 Local;3.0;Pendiente;Bar Poblaó;Bar;ocio;2;fuentes: OSM, Overture;;+34 956 40 08 32;;osm:node:4722400879
 Local;3.0;Pendiente;Bar Prado del Rey;Bar;ocio;2;fuentes: Google, Overture;;;C. de la Barrosa, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ17D-hOExDA0RIXR_iOGVD4Q
 Local;3.0;Pendiente;Bar Tapería Marisquería Cervecería Alimentación Punto Mágico Marisquerías;Alimentación;negocio;2;fuentes: Guía local, Overture;;653818090;CA-2134, 11139 Poblado de Sancti Petri, Chiclana de la Frontera;rad:5ff5b0c74bcb8c98
 Local;3.0;Pendiente;Bar el Pimpa;Bar;ocio;2;fuentes: Google, Overture;;;Calle Ntra. Sra. de los Dolores, 6, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ5_eqW500DA0RmXRyiCVM9Vo
 Local;3.0;Pendiente;Bar el surtidor;Restauración;ocio;2;fuentes: Guía local, Overture;;;C. Gran vía los Gallos, 51, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:e326972c33206cc7
+Local;3.0;Pendiente;Bar la plaza;Bar;ocio;2;fuentes: Google, OSM;;;C. de la Barrosa, 616, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJrXnuLAAxDA0RCvzhYbWYGKA
 Local;3.0;Pendiente;Barber Shop Esthersanzbarber;Peluquería;negocio;2;fuentes: Google, Overture;;;C. de Palmaretes, 7, Chiclana de la Frontera;detector:ChIJA5783LI1DA0RVMtq9CpMhv8
 Local;3.0;Pendiente;Barberia Antonio;Peluquería;negocio;2;fuentes: Google, Overture;;;Plaza Santo cristo, Carr. de Fuente Amarga, 4, Chiclana de la Frontera;detector:ChIJpYMxzmo1DA0RkQ68MOU8Jsg
 Local;3.0;Verificada;Barea Arquitectos;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://bareaarquitectos.es/;+34 956 40 30 42;Calle La Vega 1, Chiclana de la Frontera;overture:ce38fbd1-5a32-403f-95cf-5a7607239bfd
@@ -789,6 +831,7 @@ Local;3.0;Pendiente;Benibikes;Bicicletas;negocio;2;fuentes: OSM, Overture;https:
 Local;3.0;Pendiente;Bicicletas y Motos El Cerrillo;Deportes;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 44 63;C. Cta. del Matadero, 22, Chiclana de la Frontera;overture:2a79255a-343a-4c5b-a11e-49e0b6948d78
 Local;3.0;Verificada;Bodafiesta;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.bodafiesta.com/;649991070;Avenida Reyes Católicos 6, Chiclana de la Frontera;overture:e3b8dd0a-2072-4468-ae23-307f9627f843
 Local;3.0;Pendiente;Bodas DREAM;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;https://bodasdream.com;699381496;Calle Caraza 6 - Centro Comercial Plaza 1ª Planta Local 32, 11130, Chiclana de la Frontera;rad:1808400a3aa027c8
+Local;3.0;Pendiente;Bodega la Cooperativa La Barrosa;Bar;ocio;2;fuentes: Google, OSM;;;Calle la Boca, 2, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJuWOvvtszDA0RiwswH2n3ato
 Local;3.0;Pendiente;Bodegas Miguel Guerra;Ocio y cultura;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 29 89;Calle Mendaro, 16, Chiclana de la Frontera;overture:aa8ec628-5754-4f29-861b-db2b76d8d331
 Local;3.0;Pendiente;Bola4;Instalación deportiva;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Carmen Picazo, 12, Chiclana de la Frontera;overture:0339bf60-31cd-4dc9-9599-1a11ccd7d6fe
 Local;3.0;Pendiente;Brooklyn Fitboxing Chiclana;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;;;Av. de los Descubrimientos, 34, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:8c61f41e879dd908
@@ -805,14 +848,17 @@ Local;3.0;Verificada;CULMAR;Oficios y artesanía;negocio;1;"fuentes: Overture; w
 Local;3.0;Pendiente;Cafe Bar Capricho;Bar;ocio;2;fuentes: Google, Overture;;;C. Sor Angela de la Cruz, 9, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ60zr95o0DA0RzWos90VFhAo
 Local;3.0;Pendiente;Cafe Bar El Escalon de Jesús oliva;Restaurante;ocio;2;fuentes: Google, Overture;;;Av. de Fuente Amarga, 75, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJr9jGD0g1DA0RVXEmE8sheuY
 Local;3.0;Pendiente;Cafeteria Pasteleria San Antonio;Cafetería;ocio;2;fuentes: Google, Overture;;;Av. de Fuente Amarga, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJlSTGXoc0DA0R8L70paI1CpM
+Local;3.0;Pendiente;Cafetería Las Torres;Restauración;ocio;2;fuentes: Guía local, OSM;;;C. la Vid, 4D, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:f5933b999266359f
 Local;3.0;Pendiente;Café Bar Alberto;Bar;ocio;2;fuentes: Google, Overture;;;Cl. Muleta, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJgfR-WYw0DA0RAeUVk4ObuQI
 Local;3.0;Pendiente;Café Bar La Feria;Bar;ocio;2;fuentes: Google, Overture;;;C. Severo Ochoa, 19, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJs6geN2AzDA0RwE91ewf5tMc
 Local;3.0;Pendiente;Café Bar Luis;Restauración;ocio;2;fuentes: Guía local, Overture;;;C. Blas Infante, 28, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:204f5e01c26c8355
 Local;3.0;Pendiente;Café d Lui;Cafetería;ocio;2;fuentes: Guía local, Overture;;;Av. de la Diputación, 79, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:4b3c21b2e64401a5
 Local;3.0;Pendiente;Café-Bar El Colinero;Bar;ocio;2;fuentes: OSM, Overture;;;;osm:node:13477020201
 Local;3.0;Pendiente;CaixaBank Store;Banco;negocio;2;fuentes: Guía local, Overture;;600 40 40 90;C. De La Plaza, 13, C. la Pl., 9, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:fb144e73e7eefbea
+Local;3.0;Pendiente;Calma;Salud;negocio;2;fuentes: OSM, Overture;;;Camino Del Llobregat 14, Chiclana de la Frontera;overture:8285778b-2dd9-440a-94b7-8f61d24c42bd
 Local;3.0;Pendiente;Calzados Casa Eloy;Ropa;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 02 02;Calle de la Plaza, 14, Chiclana de la Frontera;overture:d950b6cb-491f-4824-bf3c-f26692249ce4
 Local;3.0;Verificada;Carlos Moya Construcciones S.L;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.carlosmoyaconstrucciones.com/;+34 956 40 19 36;Avenida Bahía de Cádiz Polígono Industrial Pelagatos, 40, Chiclana de la Frontera;overture:0b646c9b-8959-4248-b173-e93cd9c041fb
+Local;3.0;Pendiente;Carnicería El Colinero;Alimentación;negocio;2;fuentes: Guía local, OSM;;680360038;Av. de Fuente Amarga, 24, 11130 Chiclana de la Frontera, Cádiz;rad:57bf99c4a0c44116
 Local;3.0;Pendiente;Carpintería Artebahía carpinterías cocinas puertas armarios pérgolas;Muebles y decoración;negocio;2;fuentes: Guía local, Overture;https://www.artebahia.es;616217017 / 956921800;Avenida de la Industria 73 P8, 11130, Chiclana de la Frontera;rad:463f70d3ce3f786b
 Local;3.0;Pendiente;Carpintería Hércules;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Pol.Ind.”La Hoya, C. los Tapizadores, 1, Chiclana de la Frontera;overture:513b6b63-5424-4978-b9ec-dcd1b105188c
 Local;3.0;Pendiente;Carpintería de Aluminio;Servicios y negocios;negocio;2;fuentes: Google, Overture;;;Av. de los Descubrimientos, 25, Chiclana de la Frontera;detector:ChIJJZP9w580DA0RY2clIut9vhI
@@ -824,7 +870,6 @@ Local;3.0;Pendiente;Casa Rural El Paréntesis;Hotel;negocio;1;"fuentes: Overture
 Local;3.0;Verificada;Casa Rural Los Alambiques;Hotel;negocio;1;"fuentes: Overture; web propia activa; redes";https://casa-rural-los-alambiques.webnode.es/;;Camino de los Alambiques, Chiclana de la Frontera;overture:c1f843d9-44fe-4204-8fbe-34bca11bf346
 Local;3.0;Pendiente;Casa de la Vega Suites;Hotel;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";http://www.casadelavegasuites.com/;;C. la Vega, 2, Chiclana de la Frontera;overture:f0142f70-fda8-41a2-9046-3a0f0239375a
 Local;3.0;Pendiente;Castrol Service Taller J. Antonio Virués;Taller mecánico;negocio;2;fuentes: Guía local, Overture;;;C. Severo Ochoa, 40, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:32ceab0dc046bd90
-Local;3.0;Pendiente;Cazadores restaurant;Restaurante;ocio;2;fuentes: Google, Overture;;;Carr. del Pago del Humo, 38, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ28nTv0U1DA0RtltCrscuadA
 Local;3.0;Pendiente;Cebos Vivos la Corvina;Comercio;negocio;2;fuentes: Guía local, Overture;;687065199;Avenida Diputación Edificio Neptuno 3, Chiclana de la Frontera;rad:4bcb64eb1c5489f0
 Local;3.0;Pendiente;Cediat Chiclana;Salud;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Plaza del Retortillo, 3, Chiclana de la Frontera;overture:b6b74791-5912-4d9d-a84a-ba85766c5f0e
 Local;3.0;Datos dudosos;Centollo Dive;Buceo;ocio;1;"fuentes: Overture; web propia activa; redes";https://centollodive.es/;633 41 18 04;C. San Alejandro, 24, 11130 Chiclana de la Frontera, Cádiz;manual:3da1e819-76c4-4558-aeae-683988b300b0
@@ -846,9 +891,7 @@ Local;3.0;Verificada;Chimeneas Reyes Aragón - Mantenimientos y Construcciones C
 Local;3.0;Pendiente;Chiringuito Aldiana Andalusien;Bar;ocio;2;fuentes: OSM, Overture;;;;osm:node:13482844901
 Local;3.0;Pendiente;Chiringuito La Loma;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle de la Plaza, 4, Chiclana de la Frontera;overture:7ac5af2c-66d3-47c7-9f55-6f3f24de57cb
 Local;3.0;Pendiente;Chiringuito Marakas summer club;Bar;ocio;2;fuentes: Google, Overture;;;Crtra. Las lagunas s/n, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJZ6BNBvszDA0R3xvqiUjPcxY
-Local;3.0;Pendiente;Chiringuito Ohana La Barrosa;Restaurante;ocio;2;fuentes: Google, Overture;;;playa de la barrosa, P. Marítimo de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJQ-b9LgAzDA0RJKWO0YP6VQI
 Local;3.0;Pendiente;Chiringuito Sea Soul;Restaurante;ocio;2;fuentes: Google, Overture;;;8RXJ+9H Iberostar Selection Andalucia Playa, 11139 Urb. Novo Santi Petri, Cádiz;detector:ChIJj21vSlgxDA0Rhld3uKEscLw
-Local;3.0;Pendiente;Chiringuito Vincci Costa Golf;Restaurante;ocio;2;fuentes: Google, Overture;;;Playa de la Barrosa, 11130 Urb. Novo Santi Petri;detector:ChIJB0cYnF0xDA0RqVtbMQnu60M
 Local;3.0;Pendiente;Chupete Moda Infantil;Ropa;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;C. Ancha, 21, Chiclana de la Frontera;overture:e156e627-7195-4606-b611-91393a7cbdf7
 Local;3.0;Pendiente;Climaon;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Los Electricistas, 10, Chiclana de la Frontera;overture:cbc57b6f-8d89-4ee9-b453-b7d786d99fc4
 Local;3.0;Verificada;Club Arquero Chiclana;Deporte;ocio;1;"fuentes: Overture; web propia activa; redes";http://www.clubarquerochiclana.com/;611800398;Calle Asdrúbal 10, Chiclana de la Frontera;overture:08a2f8a4-9c11-4fa1-aa45-7149b73adbc1
@@ -856,7 +899,6 @@ Local;3.0;Verificada;Clínica Antolex;Salud;negocio;1;"fuentes: Overture; web pr
 Local;3.0;Verificada;Clínica Dental A Sonreir;Dentista;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.asonreir.es/;+34 956 10 10 51 / 606219362;Ctra. Loma. Tartessus Center Novo Sancti Petri, Chiclana de la Frontera;overture:8a0e7aef-9df0-4cdf-884e-4ada12d8f139
 Local;3.0;Pendiente;Clínica Dental JL;Salud;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft; redes";http://www.clinicadentalcoproaro.com/;+34 856 58 58 25;Avenida Diputación, C. Carboneros, 40, Chiclana de la Frontera;overture:8b67e24b-bcff-4210-b572-67a2f1226ae3
 Local;3.0;Pendiente;Clínica Dental José Antonio Hernández;Salud;negocio;2;fuentes: Guía local, Overture;;956532661;Calle de la Fuente, 6, 11130 Chiclana de la Frontera, Cádiz;rad:4dd2efb886e15678
-Local;3.0;Verificada;Clínica Dorsia Chiclana;Salud;negocio;1;"fuentes: Overture; web propia activa; redes";https://www.dorsia.es/clinicas-dorsia/chiclana/;+34 856 55 99 30;Avenida de la Diputación s/n Esquina C/Cristo Humildad y Paciencia, Chiclana de la Frontera;overture:b4eb5e49-8153-4367-84c3-e0a33197f144
 Local;3.0;Verificada;Clínica Fisio-Salud;Salud;negocio;2;fuentes: OSM, Overture;;+34 956 53 38 53;;osm-extra:node:13463592001
 Local;3.0;Pendiente;Clínica Veterinaria Canfel;Veterinario;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 53 71 21;Calle Colibrí, 51, Chiclana de la Frontera;overture:44e200b2-da38-4e4b-9002-95904d0f768d
 Local;3.0;Pendiente;Clínica Veterinaria la Barrosa;Veterinario;negocio;2;fuentes: Google, Overture;;;Cam. de la Cerradura 1, 2, Chiclana de la Frontera;detector:ChIJI8JWWHY0DA0R3chq8eIBZOA
@@ -925,6 +967,7 @@ Local;3.0;Pendiente;El Salón de Patricia;Peluquería;negocio;1;"fuentes: Overtu
 Local;3.0;Pendiente;El Sur;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Gorrión, 2, Chiclana de la Frontera;overture:803f6e1a-ac15-4308-9704-f49d3acdd0e6
 Local;3.0;Pendiente;El Taller Morales y Lapi;Oficios y artesanía;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 856 24 07 08;C. Constitución, 5, Chiclana de la Frontera;overture:30be651a-ee9b-4538-ac7a-eb869762450f
 Local;3.0;Pendiente;El Ventorrillo;Restaurante;ocio;2;fuentes: Google, Overture;;;Ctra. Pinar de los Franceses, 6, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJqwFQayzLDQ0RSHvRTiJtyUM
+Local;3.0;Pendiente;El bongo Santi Petri;Bar;ocio;2;fuentes: Google, OSM;;;Ctra. de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJ2dfyJwAzDA0RImSOl1AFy8w
 Local;3.0;Pendiente;El saloncito de Gelen;Peluquería;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 53 60 78;Avenida Juan Carlos I, 1, Chiclana de la Frontera;overture:c27b4648-fd20-436c-b878-4dc2bc4b0251
 Local;3.0;Pendiente;Electrónica Alba;Electrónica;negocio;2;fuentes: OSM, Overture;;+34 956 53 37 91;Carretera de Fuente Amarga, 11130 Chiclana de la Frontera;osm:node:4268241526
 Local;3.0;Verificada;ElsalondLaura icon chiclana;Peluquería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.elsalondelaura.com/;+34 856 91 11 42;Centro comercial el camino n4 , Chiclana de la Frontera;overture:f1d87770-c802-4aa2-8082-24a290ff1203
@@ -940,9 +983,11 @@ Local;3.0;Verificada;Estudio Sierra Interiorismo;Servicios y negocios;negocio;1;
 Local;3.0;Pendiente;Eternal Pilates;Gimnasio;ocio;2;fuentes: OSM, Overture;;;;osm:node:13504832201
 Local;3.0;Pendiente;Etnica Centro;Deporte;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 53 57 85;Calle Constitución, 3, Chiclana de la Frontera;overture:9650b7e5-6d3b-4a82-ab39-7736f6f876a2
 Local;3.0;Verificada;Evel Eventos;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa; redes";https://eveleventos.es/;664547585;Calle Cosmos 9, Chiclana de la Frontera;overture:c546110f-4897-48cb-bfb1-018c5a9d71bc
+Local;3.0;Pendiente;F.j. Barbería;Estética;negocio;2;fuentes: OSM, Overture;;;Urbanización C.R. Las Arenas 4, Chiclana de la Frontera;overture:eab6eb3b-4494-421d-ae85-d1d786457f0b
 Local;3.0;Verificada;FERRETERIA DEALPE;Ferretería;negocio;1;"fuentes: Overture; web propia activa; redes";http://ferreteriadealpe.com/;+34 856 04 02 41 / 670001310;Avenida de los Planetas, 4, LOC, Chiclana de la Frontera;overture:9a8ab13e-43a1-4958-8b5c-cf1df04f7e85
 Local;3.0;Pendiente;FRICOSUR;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;;956532670;PUERTOMAR, S.L. Bahía de Algeciras G-1, Pol. Ind. Pelagatos, 11130, Chiclana De La Frontera, Cádiz;rad:6031c4844e8be2ce
 Local;3.0;Verificada;FUN English;Educación;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.funenglish.es/;;Agustín Blázquez, 5, LOCALES 1-2, Chiclana de la Frontera;overture:776e3218-ec81-4071-af2e-d1bf5ec94349
+Local;3.0;Pendiente;Farmacia La Fuente;Farmacia;negocio;2;fuentes: OSM, Overture;;+34 956 53 23 58;Avenida De La Diputación 3, Chiclana de la Frontera;overture:2591b7e1-8f24-44e2-8947-9cf9e7b1d94e
 Local;3.0;Pendiente;Farmacia Medina 76;Farmacia;negocio;2;fuentes: OSM, Overture;;+34956688036;Carretera de Medina 73;osm:node:13541492397
 Local;3.0;Verificada;Farmacia Sanfélix;Farmacia;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.farmaciasanfelixp.com/;+34 956 40 16 18;Calle De Méjico 1, Chiclana de la Frontera;overture:2253ebea-d4bb-4d6e-a997-53af277213ea
 Local;3.0;Verificada;Feelcamper;Concesionario;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.feelcamper.es/;611563032;Calle Amores 1, Chiclana de la Frontera;overture:92c3cc50-ef29-457a-8eb1-c4f5e7d2d16d
@@ -955,7 +1000,6 @@ Local;3.0;Pendiente;Fisioterapia Marnia;Salud;negocio;1;"fuentes: Overture; Over
 Local;3.0;Verificada;Fisioterapia Sara Pavón;Salud;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.spfisioterapia.com/;677608076;Avd. Descubrimientos, C.C. Las Redes, Portal 1, Local 31, Chiclana de la Frontera;overture:cce91650-d8d1-4e0b-bb40-af543e1ccf70
 Local;3.0;Verificada;Fitness Park;Gimnasio;ocio;1;"fuentes: Overture; web propia activa; redes";https://www.fitnesspark.es/club/chiclana-puerta-de-chiclana/;;CC Puerta de Chiclana - Av. del Mueble, 44, Chiclana de la Frontera;overture:370b740a-8e9f-47ba-a2d7-f770eeb623d1
 Local;3.0;Verificada;Floristería Juan Antonio;Floristería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.floristeriajuanantonio.com/;+34956536912;Calle Palomar 7, Chiclana de la Frontera;overture:ff559a18-b5f3-486c-bca1-200a722dfd7e
-Local;3.0;Verificada;Floristería Los Carmenes;Comercio;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.beltanebodaseventos.com/;690659431 / 650487310;Floristería Los Cármenes, Calle Carmen Picazo, 22, Chiclana de la Frontera;overture:650dfdc0-176c-4081-a4ff-e3690b58bbbe
 Local;3.0;Pendiente;Foster's Hollywood;Restaurante;ocio;2;fuentes: OSM, Overture;https://fostershollywood.es;+34 956 98 01 50;Carretera de la Barrosa, 114, 11139 Chiclana de la Frontera, Cádiz;osm:node:13430912301
 Local;3.0;Pendiente;Foto Belizón;Oficios y artesanía;negocio;2;fuentes: OSM, Overture;;;Avenida de la Diputación;osm:node:13448536903
 Local;3.0;Pendiente;Fotostudio 3;Comercio;negocio;2;fuentes: OSM, Overture;;;;osm:node:13484001901
@@ -973,6 +1017,7 @@ Local;3.0;Verificada;Gales Muebles E Iluminación;Ferretería;negocio;1;"fuentes
 Local;3.0;Pendiente;Garcia Barbershop;Estética;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Barriada María Auxiliadora, 1, Chiclana de la Frontera;overture:54388e9e-5735-4dee-ba83-6746570129a6
 Local;3.0;Verificada;Garrote Sailing Enterprises;Oficios y artesanía;negocio;1;"fuentes: Overture; web propia activa; redes";https://www.gsailing.es/;600592412;., Chiclana de la Frontera;overture:b92f1ef6-6fd7-434e-a774-0a09976ed8c8
 Local;3.0;Verificada;Gecosan Suministros S.l.u;Ferretería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.gecosan.com/;696323992;Calle Iro 1, Chiclana de la Frontera;overture:42485ed8-1509-444d-bd42-016848e72bf7
+Local;3.0;Pendiente;Gelateria Il Capriccio;Restaurante;ocio;2;fuentes: OSM, Overture;;;Calle La Ballena 8, Chiclana de la Frontera;overture:3e0bff84-0ac3-4dc9-9dd4-06f1c2451fa8
 Local;3.0;Verificada;Generación Solar;Oficina;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.generacion-solar.es/;+34 856 91 39 20 / 617553332;Calle Virgen De La Soledad 1, Chiclana de la Frontera;overture:ecd98c9c-16db-4c6d-98b8-5520cf4134b2
 Local;3.0;Verificada;Genius Cocinas;Ferretería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.geniuscocinas.com/;+34 856 15 20 85;Avenida De Los Descubrimientos 49, Chiclana de la Frontera;overture:92f73f94-4ab1-4733-8423-38342e7d89af
 Local;3.0;Verificada;Glassdrive;Transporte;negocio;2;fuentes: OSM, Overture;;;;osm-extra:node:14342225504
@@ -1030,13 +1075,11 @@ Local;3.0;Pendiente;La Alegría Cervecería;Bar;ocio;2;fuentes: Google, Overture
 Local;3.0;Pendiente;La Barbería de Evaristo Chiclana;Peluquería;negocio;2;fuentes: Google, Overture;;;CC Plaza •, C. Ayala, S/N, Loc 28, Chiclana de la Frontera;detector:ChIJVe8DneA1DA0RDI4yqrMk06w
 Local;3.0;Pendiente;La Barrosa;Hotel;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Camino de la Niebla, 9, Chiclana de la Frontera;overture:4e55efb2-45c5-489f-ae55-7e450fcf9b21
 Local;3.0;Pendiente;La Carpa;Restaurante;ocio;2;fuentes: OSM, Overture;;;Calle de la Rivera, 11139;osm:node:4708465790
-Local;3.0;Verificada;La Casa Del Farero;Restaurante;ocio;1;"fuentes: Overture; web propia activa; redes";http://www.lacasadelfarero.es;;Barrio Sancti Petri, 1, Chiclana de la Frontera;overture:d7747032-d271-472d-8be2-03231c71f2d0
 Local;3.0;Verificada;La Casa de las Chimeneas Chiclana;Comercio;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.lacasadelaschimeneas.com/;+34 956 40 17 77 / 956140604;Avenida del Mueble, Chiclana de la Frontera;overture:3e80ae02-e3ca-4f18-9e68-605110acfd1b
 Local;3.0;Verificada;La Casa del Búho;Educación;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.lacasadelbuho.es/;+34 856 10 17 75 / 652507796;C. Sta. Ana, 3, Chiclana de la Frontera;overture:0d241b48-c933-486a-a973-d93a729e5137
 Local;3.0;Pendiente;La Cocina de Melkart;Restaurante;ocio;2;fuentes: Google, Overture;;;Ctra. de la Barrosa, 98, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJrZ-Fl9wzDA0Rrd8MbJ9QWIY
 Local;3.0;Verificada;La Cremita Obrador;Alimentación;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.lacremita.es/;+34956401905;Polígono Industrial Pelagatos Ronda de, C. del Levante, número 8, Chiclana de la Frontera;overture:865478e0-9fc1-4584-9b5d-025bd9be8072
 Local;3.0;Pendiente;La Española;Bar;ocio;2;fuentes: OSM, Overture;;;;osm:node:4261124202
-Local;3.0;Verificada;La Española;Restaurante;ocio;1;"fuentes: Overture; web propia activa; redes";http://www.hornoslaespanola.es;+34 956 53 23 52;C/Alameda Solano, 7, Chiclana de la Frontera;overture:fcdba23a-41ad-4b54-99cb-06d3feb1a3af
 Local;3.0;Pendiente;La Estación de Arancha y Ramòn;Restaurante;ocio;2;fuentes: Google, Overture;;;C. Ayala, s/n, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJb0kIfMo1DA0ReZ0lVNtngD0
 Local;3.0;Pendiente;La Excusa Beach;Bar;ocio;2;fuentes: Google, Overture;;;P. Marítimo de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJ-RsF35gzDA0RLJGnn3MKAgo
 Local;3.0;Pendiente;La Foca Loca;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;C. Severo Ochoa, 9, Chiclana de la Frontera;overture:79df4a59-06e4-4ae5-8045-34dc1baac4af
@@ -1053,7 +1096,6 @@ Local;3.0;Pendiente;La Terraza del Golf Campano;Restaurante;ocio;2;fuentes: Goog
 Local;3.0;Verificada;La Tosta;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.latosta.es/;619978986;Urbanización La Soledad 4, Chiclana de la Frontera;overture:07b86963-fb4d-46ab-84b1-c1cc27c88066
 Local;3.0;Pendiente;La canalla Burger & Mercadillo;Comida rápida;ocio;2;fuentes: Google, Overture;;;Av. de los Pescadores, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJL5tlSxQzDA0Rk8DrLqT0iBw
 Local;3.0;Pendiente;La casa del peluquero;Peluquería;negocio;2;fuentes: OSM, Overture;;;;osm:node:4261090499
-Local;3.0;Pendiente;La fuente 13;Ropa;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;C/La Fuente N°13, Chiclana de la Frontera;overture:5eec8d0e-da03-411b-836c-1c9022d39373
 Local;3.0;Pendiente;Lalalá Moda y complementos;Ropa;negocio;2;fuentes: Google, Overture;;;Av. de los Descubrimientos, 10, Chiclana de la Frontera;detector:ChIJaZX436E0DA0R8zMw7VYRB3o
 Local;3.0;Pendiente;Lantana;Restaurante;ocio;2;fuentes: Google, Overture;;;C. el Choco, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJRfM5CKUxDA0RcMua8eQA2DU
 Local;3.0;Pendiente;Las Aventuras De La Ratona Las Aventuras de la Ratona;Ocio y cultura;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle La Gomera, 1, Chiclana de la Frontera;overture:4a67d3a8-87d1-4e5a-bb86-0aa15c84b8ad
@@ -1080,10 +1122,10 @@ Local;3.0;Pendiente;Lupi Padel;Deporte;ocio;2;fuentes: OSM, Overture;;;;osm:way:
 Local;3.0;Verificada;Lusol Tiendas Gourmet;Alimentación;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.lusoltiendasgourmet.com/;+34 956 40 55 84;Av. del Comercio, 30, Chiclana de la Frontera;overture:c47f3993-94c9-4ab2-9a0f-32ecd6fd2561
 Local;3.0;Pendiente;M&C deco-hogar;Ferretería;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Plaza del Retortillo, 3, Chiclana de la Frontera;overture:4ab6225e-dacf-4603-9a8c-c7387ba8eeee
 Local;3.0;Pendiente;MAPFRE;Seguros;negocio;2;fuentes: OSM, Overture;;+34 956 53 14 00;Carretera de Fuente Amarga;osm:node:13477000401
+Local;3.0;Pendiente;MAPFRE;Seguros;negocio;2;fuentes: OSM, Overture;;+34 956 40 85 74;Centro Comercial Las Redes 21, Av. de los Descubrimientos, Chiclana de la Frontera;overture:a59150cb-34f1-434c-94bb-b3d3adb0f069
 Local;3.0;Pendiente;MATERIALES JESUS REYES REVESTIMIENTO AZULEJOS PAVIMENTOS;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;;956534837;Carretera de las Lagunas S/N, 11130, Chiclana de la Frontera;rad:8fa77afb115143d3
 Local;3.0;Verificada;MD10 Alta Cosmética para tu Mascota;Comercio;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.md10.es/;609548314;Calle Ronda de Pte, 5B, Chiclana de la Frontera;overture:e64ed1ed-c580-42c6-9feb-bc91a23dc673
 Local;3.0;Pendiente;MIJITAS la Plaza;Ropa;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;C. la Pl., 15, Chiclana de la Frontera;overture:f50d37b4-bc00-47d5-b89a-365218002ddf
-Local;3.0;Verificada;Maderas Gonzalez;Ferretería;negocio;1;"fuentes: Overture; web propia activa; redes";https://www.maderasgonzalez.com;+34 956 53 31 05 / 625030449;Pol.Ind. Pelagatos, Calle de los Proyectos, Av. Bahía de Algeciras, Esquina, Chiclana de la Frontera;overture:3ab8bee5-31df-492a-85c0-4dd3f422cfe8
 Local;3.0;Pendiente;Maderas González;Regalos;negocio;2;fuentes: OSM, Overture;;;;osm:node:4261091792
 Local;3.0;Verificada;Maderas Y Herrajes Mana;Ferretería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.maderasmana.com/;+34 956 40 03 59;Calle De Los Libertadores 20, Chiclana de la Frontera;overture:12fa7221-46e0-4498-8371-d5db9217351d
 Local;3.0;Pendiente;Magda, cuida tu piel;Estética;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";https://magdacuidatupielchiclana.negocio.site/;;Calle Ayala, 7, Chiclana de la Frontera;overture:590299e8-ca8b-4ced-bbd8-1cda7874a74a
@@ -1096,6 +1138,7 @@ Local;3.0;Pendiente;Mariana Alba / Salon de Belleza /;Peluquería;negocio;1;"fue
 Local;3.0;Pendiente;Mariscos Castilla Cocedero Bar;Restaurante;ocio;2;fuentes: Google, Overture;;;Cam. del Mirto, nº3, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ6Vamx6I0DA0Ri7mlSlTKMTU
 Local;3.0;Pendiente;Maui Terraza;Bar;ocio;2;fuentes: Google, Overture;;;C. el Langostino, 2, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJzWem0S4zDA0R-X2qLYv0pO0
 Local;3.0;Verificada;Medios Externos;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.mediosexternos.es;+34 956 40 03 75 / 956321160;Calle Mendizábal 8, Chiclana de la Frontera;overture:e5b049b6-df01-4592-a445-941ae89b21a6
+Local;3.0;Pendiente;Mediwa Bar II;Restaurante;ocio;2;fuentes: Google, OSM;;;C. los Artesanos, 75, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJI26AOWw1DA0R6lLNeglqOkA
 Local;3.0;Pendiente;Melkart - Living Yoga;Gimnasio;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Av. Juan Carlos I, 1T, Chiclana de la Frontera;overture:8ab31100-db7f-41f0-ae47-26ef14c6d371
 Local;3.0;Datos dudosos;Melkart 2. La Pesca del Atún;Arte público;ocio;2;fuentes: OSM, Overture;;;;osm-extra:node:12887072195
 Local;3.0;Pendiente;Melkart 7: La agricultura: El aceite;Arte público;ocio;2;fuentes: OSM, Overture;;;;osm-extra:node:12844410402
@@ -1163,7 +1206,6 @@ Local;3.0;Pendiente;Papakevinbarber;Peluquería;negocio;1;"fuentes: Overture; Ov
 Local;3.0;Pendiente;Parque Huerta Rosario;Parque;ocio;2;fuentes: OSM, Overture;;;;osm:way:625037293
 Local;3.0;Verificada;Parra & Cía Abogados;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.parraciaabogados.es/;+34 856 66 30 34;Avenida De La Diputación 2, Chiclana de la Frontera;overture:8bc761ad-7e56-420b-9411-a21d3d65d3d4
 Local;3.0;Pendiente;Pasarela Moda Y Complementos;Ropa;negocio;2;fuentes: Google, Overture;;;Chiclana de la Frontera;detector:ChIJZQAtIp00DA0RCoHoZ3nsyWE
-Local;3.0;Pendiente;Pastelería La Dulce Vida;Cafetería;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";http://pasteleria-la-dulce-vida.negocio.site/;;Carretera de la Barrosa, 117, Chiclana de la Frontera;overture:88a9d402-c78a-4851-b3e2-a406a2929354
 Local;3.0;Pendiente;Pastelería el Rincón de Helen Panadería;Alimentación;negocio;2;fuentes: Guía local, Overture;;697422781;Calle la Vid N.º 3, 11130, Chiclana de la Frontera;rad:9ef5d35f66cd202d
 Local;3.0;Pendiente;Patatas asdas La Barrosa;Comida rápida;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Hércules, 5, Chiclana de la Frontera;overture:15aa1262-14e1-484a-ac59-c79d263a2a2f
 Local;3.0;Pendiente;Peluqueria - Academia Destellos;Peluquería;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 95 31;Calle Corredera Alta, 13, Chiclana de la Frontera;overture:96afda1a-16cb-4c8a-bdd5-a8fcb8561a9c
@@ -1199,8 +1241,8 @@ Local;3.0;Pendiente;Pub Irlandes-Bolera The Dublin Bay;Bar;ocio;2;fuentes: Googl
 Local;3.0;Verificada;Publymagen;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa; redes";http://publymagen.es/;+34 956 11 45 33 / 692620531;Calle Fernando De Magallanes 3, Chiclana de la Frontera;overture:805fc495-873e-4e14-9d9b-e4d7b66fa696
 Local;3.0;Pendiente;Puertas Camacho;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";http://www.euronics.es;+34 956 53 47 70;C. los Tapizadores, 3, Chiclana de la Frontera;overture:8e38fc43-df0f-4d77-9f2a-f5939a13ce1a
 Local;3.0;Verificada;Pure Fitness Concept;Deportes;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.purefitness.es;+34 956 49 01 25 / 623999198;Avenida de la Industria, 47, Chiclana de la Frontera;overture:06979903-1876-445e-a000-0b39fe93325f
+Local;3.0;Pendiente;Q2 Cocinas;Muebles y decoración;negocio;2;fuentes: Guía local, OSM;;956536071;Avenida Las Libertades, 8, 11130 Chiclana de la Frontera, Cádiz;rad:e4735af4b0fbd415
 Local;3.0;Pendiente;Quintana, Imagen y Comunicación, S.L;Servicios y negocios;negocio;2;fuentes: Guía local, Overture;;956408486;EDIF. PLAZA DEL RETORTILLO, BLOQUE 2 PORTAL 2-1G 11130 Chiclana de la Frontera (CÁDIZ);rad:319f933ddfd2d71c
-Local;3.0;Pendiente;RESTAURANTE MESON ASADOR EL CARBON;Restaurante;ocio;2;fuentes: Google, Overture;;;Calle la Boca, 4, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ8cna99szDA0RfpmeN7OKSB4
 Local;3.0;Pendiente;RESTAURANTE SAFARI BEACH;Restaurante;ocio;2;fuentes: Google, Overture;;;C. la Anguila, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJBRnrcgAzDA0RF9SnOzSp-LQ
 Local;3.0;Pendiente;ROSEL ROPA LABORAL;Oficios y artesanía;negocio;2;fuentes: OSM, Overture;;;Carretera del Pinar de los Franceses 8, 11130;osm:node:6227438887
 Local;3.0;Verificada;Raqlyn;Peluquería;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.raqlyn.com/;633112694;C. la Vid, 5, Chiclana de la Frontera;overture:26387869-e2a8-4280-9d76-f11bb894f6eb
@@ -1215,10 +1257,12 @@ Local;3.0;Pendiente;Restaurante Beach Club La Bahía;Restaurante;ocio;2;fuentes:
 Local;3.0;Pendiente;Restaurante Boca Chica;Restaurante;ocio;2;fuentes: Google, Overture;;;Poligono Loma del Puerco, 1G, 11139, Cádiz;detector:ChIJ7XL0Iro3DA0RjGEdZQATlFY
 Local;3.0;Pendiente;Restaurante Chino Pekin;Restaurante;ocio;2;fuentes: Google, Overture;;;Calle Dr. Pedro Vélez, 11, bajo, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJse3wTH0zDA0RqGMX3ouDpUw
 Local;3.0;Pendiente;Restaurante KFC;Comida rápida;ocio;2;fuentes: Google, Overture;;;Av. del Mueble, 1A, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ05Z_Z_s1DA0R5tfwuVI976k
+Local;3.0;Pendiente;Restaurante La Barrosa (Royal Hideaway Sancti Petri);Restaurante;ocio;2;fuentes: Google, OSM;;;Royal Hideaway Sancti Petri, C. de la Barrosa, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ25qfr2gxDA0RL6RlQzTaYFA
 Local;3.0;Pendiente;Restaurante Marisquería La Galería de Paco;Restaurante;ocio;2;fuentes: OSM, Overture;;+34 856 27 01 00;Calle Asdrúbal 24, 11139;osm:node:13495217001
-Local;3.0;Pendiente;Restaurante Pinocchio;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 49 42 30;Carretera de la Barrosa, 9, Chiclana de la Frontera;overture:15689752-3eba-4087-ade5-30fa84858b4f
+Local;3.0;Pendiente;Restaurante Mi Alma;Restaurante;ocio;2;fuentes: Google, OSM;;;Centro comercial Altamar, planta baja Nº 10 planta baja patio interior, 11130 Urb. Novo Santi Petri, Cádiz;detector:ChIJGWHf3VczDA0RMxv78KD6tH8
 Local;3.0;Pendiente;Restaurante Pizzería Dolce Vita La Barrosa;Comida rápida;ocio;2;fuentes: Google, Overture;;;CC AL AMANECER, Ctra. de la Barrosa, 102, Loc, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJo5xdOz0zDA0RSPlw7xjKBSE
 Local;3.0;Pendiente;Restaurante Rafael Todo Tapas;Restaurante;ocio;2;fuentes: Google, Overture;;;centro comercial las redes, Loc 1, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJP7FVE_Q1DA0RlxYfhycWrGE
+Local;3.0;Pendiente;Restaurante hormaza chiclana;Restaurante;ocio;2;fuentes: Google, OSM;;;Cmo del Sotillo, 19, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJA2hbQwAzDA0RzH9ltGXa9q0
 Local;3.0;Pendiente;Restaurante venta castilla;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 53 44 63;C. Lérida, 4, Chiclana de la Frontera;overture:5cf58e62-19b2-4b36-9d48-34a587e2e691
 Local;3.0;Verificada;Restaurante y Pizzería Artesanal Il Bacio;Restaurante;ocio;1;"fuentes: OSM; web propia activa; redes";https://restauranteilbacio.com/;+34 625 49 90 03;Altamar, 11139;osm:node:5795834537
 Local;3.0;Pendiente;Reyes Magos Chiclana;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Avenida de la Música, 27, Chiclana de la Frontera;overture:df2cc7bc-1169-45f1-af2d-5e06ac33cd66
@@ -1250,6 +1294,7 @@ Local;3.0;Pendiente;Sibuya Urban Sushi Bar;Restaurante;ocio;2;fuentes: OSM, Over
 Local;3.0;Verificada;Skyline Costa Luz;Inmobiliaria;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.skyline-costa-luz.com/;606256572;Centro Comercial Miramar, No.315, La Barrosa, Chiclana de la Frontera;overture:b9891b7a-06ab-4c1c-9977-6cdf9643b2bb
 Local;3.0;Pendiente;Soave;Restaurante;ocio;2;fuentes: OSM, Overture;;;Carretera de la Barrosa;osm:node:4159830933
 Local;3.0;Pendiente;Socaire;Bar;ocio;2;fuentes: Google, Overture;;;Av. del Atlántico, 5, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJafxUQoUzDA0RLigp7xBQ_1o
+Local;3.0;Pendiente;Soho Beach;Bar;ocio;2;fuentes: OSM, Overture;;;Avenida De Sancti Petri 9, Chiclana de la Frontera;overture:f1e9eada-0a6f-450a-a630-0487262fd5c1
 Local;3.0;Verificada;Soleluna Heladería Artesanal Italiana;Restaurante;ocio;1;"fuentes: Overture; web propia activa; redes";https://www.heladeriasoleluna.com/?ref=GMB;+34 856 10 43 50 / 856086722;Carretera De La Barrosa 855, Chiclana de la Frontera;overture:ae7589d5-e349-46ad-bd1a-8aa62aee2b84
 Local;3.0;Pendiente;Soninails & Stetic;Servicios profesionales;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Calle Lobelia, 3, Chiclana de la Frontera;overture:0cbe2f08-55f4-4389-8ca4-c272a7bdc4ba
 Local;3.0;Pendiente;Soul Moda y Complementos;Ropa;negocio;2;fuentes: Google, Overture;;;Carr. de Fuente Amarga, 8, Chiclana de la Frontera;detector:ChIJt4V-y_Q1DA0RgJAXj8hiy7E
@@ -1261,8 +1306,9 @@ Local;3.0;Pendiente;Suministros Conde, S.L;Comercio;negocio;2;fuentes: Guía loc
 Local;3.0;Pendiente;Suministros de Cocinas;Muebles y decoración;negocio;2;fuentes: Google, Overture;;;Av. de los Descubrimientos, 45, Chiclana de la Frontera;detector:ChIJbxiOgWo1DA0RIhM6pJ11ERY
 Local;3.0;Pendiente;Supermercado Atlantida;Supermercado;negocio;2;fuentes: OSM, Overture;;+34 956 49 41 64;;osm:node:13507842602
 Local;3.0;Pendiente;Supermercados DIA;Supermercado;negocio;2;fuentes: OSM, Overture;https://www.dia.es/compra-online;+34 912 17 04 53;Plaza Rafael Alberti;osm:node:13514747101
+Local;3.0;Pendiente;Supermercados Dia;Alimentación;negocio;2;fuentes: OSM, Overture;https://www.dia.es/compra-online/;+34 912 17 04 53;Pol Ind El Torno II, Chiclana de la Frontera;overture:8e4d6a10-149f-4548-974a-b52bc421c36c
+Local;3.0;Pendiente;Supermercados Dia;Supermercado;negocio;2;fuentes: OSM, Overture;https://www.dia.es/compra-online/;+34 912 17 04 53;Cl Ctra.De Medina,Nº 22, C.C.Huerta Del Rosario, Chiclana de la Frontera;overture:99b1b6e4-0339-47b9-a7fc-840e79aed5c0
 Local;3.0;Pendiente;Supermercados El Paso;Alimentación;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 53 05 62;Avenida del Trabajo, 2, Chiclana de la Frontera;overture:c3fdb375-1dc0-4773-8b1e-4167f1116333
-Local;3.0;Pendiente;Sushi Panda Beach;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 49 59 80;Carretera de la Barrosa, 1, Chiclana de la Frontera;overture:55a29353-64a3-4a79-afe2-0e374fdc1a89
 Local;3.0;Pendiente;TABERNA LA BOMBILLA;Bar;ocio;2;fuentes: Google, Overture;;;11130 Chiclana de la Frontera, Cádiz;detector:ChIJH3bi3pc0DA0Rk8Kf0gDcXiI
 Local;3.0;Pendiente;Taberna El Mercenario;Restaurante;ocio;2;fuentes: Google, Overture;;;Av. de los Descubrimientos, 124-138, local 23, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJd0Hznqs1DA0R5m4hxX8JBGM
 Local;3.0;Pendiente;Taberna Pizzería La Cobijá;Restaurante;ocio;2;fuentes: OSM, Overture;;+34 956 49 80 89;;osm:node:13430896302
@@ -1290,6 +1336,7 @@ Local;3.0;Pendiente;Transportes y Grúas M. Fernández, S.L.;Servicios y negocio
 Local;3.0;Pendiente;Tunante Sancti Petri;Ropa;negocio;2;fuentes: Google, Overture;;;C. García Gutiérrez, 4, 2º C, Chiclana de la Frontera;detector:ChIJW36k2lQ1DA0RuhdG5jR4FRM
 Local;3.0;Verificada;Táctika Paintball Chiclana;Instalación deportiva;ocio;1;"fuentes: Overture; web propia activa; redes";http://www.tactikapaintball.es/;674863290;Carretera de El Marquesado número 123, Chiclana de la Frontera;overture:97eedc5d-7efb-4cf1-b1c7-fcc222a67f19
 Local;3.0;Pendiente;Umami La Barrosa;Bar;ocio;2;fuentes: Google, Overture;;;Centro Comercial Bellamar, Local 15, Playa de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJ398RzAYxDA0Rc150uKC6WQQ
+Local;3.0;Pendiente;Unicaja Banco;Banco;negocio;2;fuentes: OSM, Overture;https://www.unicajabanco.es/es/mapa-de-oficinas-y-cajeros?utm_source=Bing&utm_medium=organic&utm_campaign=LPM_Bing;+34 956 53 23 13;Cl. Dr. Pedro Vélez, 1, Chiclana de la Frontera;overture:8c7cfef1-9526-4830-a655-a0b229ba6b8a
 Local;3.0;Pendiente;Unit Gym;Gimnasio;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;C. los Artesanos, 24, Chiclana de la Frontera;overture:92bcabb3-2b9f-4af3-990b-80e51d1f344d
 Local;3.0;Verificada;Unión de Viticultores Chiclaneros;Alimentación;negocio;1;"fuentes: Guía local; web propia activa; redes";http://www.bodegacooperativa.com/;956535913;CALLE LA MADERA, Nº5 11130 CHICLANA DE LA FRONTERA (CADIZ);rad:3bf706b129cfd20d
 Local;3.0;Verificada;Uno Orientación Y Crecimiento Personal;Salud;negocio;1;"fuentes: Overture; web propia activa; redes";http://www.unopersonal.com/;856244946 / 670207142;Calle Fierro 23, Chiclana de la Frontera;overture:2ffd2575-93f4-46b4-b158-aaf9e67be064
@@ -1303,11 +1350,10 @@ Local;3.0;Pendiente;Velvet Coffee-bar;Cafetería;ocio;1;"fuentes: Overture; Over
 Local;3.0;Verificada;Venta Bonilla;Restaurante;ocio;1;"fuentes: Overture; web propia activa; redes";http://www.ventabonilla.com/;630348717 / 956407537;Carretera del Pago del Humo, 3, km., Chiclana de la Frontera;overture:fc5b2839-78ec-4739-a658-d71d8f2936d1
 Local;3.0;Pendiente;Venta Curro Chiclana;Restaurante;ocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;;Carretera del Marquesado, Chiclana de la Frontera;overture:6f832461-2007-40c9-88ab-4b8bfc66ab5a
 Local;3.0;Pendiente;Venta El Cotín;Restaurante;ocio;2;fuentes: OSM, Overture;;+34 956 47 49 12;Camino del Sotillo;osm:node:4159889604
-Local;3.0;Pendiente;Venta Zacarías bar cervecería;Restauración;ocio;2;fuentes: Guía local, Overture;;613295962;Carretera de las Lagunas, 11130 Chiclana de la Frontera, Cádiz;rad:e3289f4edd85bd1c
-Local;3.0;Pendiente;Venta la Capilla;Restaurante;ocio;2;fuentes: Google, Overture;;;C. la Vid, 6, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ12OJAmUzDA0RT2eDc_65cQI
 Local;3.0;Pendiente;Viajes Carrefour Chiclana de la Frontera 2;Servicios y negocios;negocio;2;fuentes: OSM, Overture;https://www.carrefour.es/tiendas-carrefour/buscador-de-tiendas/locations.aspx;;Avda. Reyes Catolicos 8, Chiclana de la Frontera;overture:eed18ffc-bd9f-40e7-be5a-7be6fae34173
 Local;3.0;Pendiente;Viajes El Corte Inglés Chiclana;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta; redes";;+34 956 40 85 52;Av. de los Descubrimientos, 124, Chiclana de la Frontera;overture:bf93e527-3b6f-44a9-bbba-4ffbb0066a09
 Local;3.0;Verificada;Viandas Cádiz;Oficios y artesanía;negocio;1;"fuentes: Overture; web propia activa; redes";https://www.viandascadiz.es/;956406621 / 639339718;Avenida De La Industria 31, Chiclana de la Frontera;overture:645bd62a-5270-4c7a-aa4c-cf3647c5d0ae
+Local;3.0;Pendiente;Vibra’s Lounge Bar;Bar;ocio;2;fuentes: OSM, Overture;;;Calle La Raya 16, Chiclana de la Frontera;overture:cd9f01cd-c721-4bfe-b6eb-38f13551d960
 Local;3.0;Verificada;Vidamia;Bar;ocio;2;fuentes: OSM, Overture;;;Calle La Boca, 1, 11139 Chiclana de la Frontera, Cádiz;osm:node:11390566231
 Local;3.0;Verificada;Villa Fleur de Florentine 2.0;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa; redes";https://lavidaenlasmaravillas.com/;;Camino del Arado, 8, Chiclana de la Frontera;overture:62811703-e940-49f2-b531-973324076514
 Local;3.0;Pendiente;Villas La Barrosa;Alojamiento;ocio;2;fuentes: Google, Overture;;;C. la Quisquilla, Chiclana de la Frontera;detector:ChIJs1424d0zDA0RQDft492_EeE
@@ -1329,7 +1375,6 @@ Local;2.5;Verificada;8TV Provincia de Cádiz, S.L;Servicios y negocios;negocio;1
 Local;2.5;Verificada;Abogados Tráfico. Accidentes y Reclamación de Daños.;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa";http://www.abogadostrafico.eu/;+34 956 40 62 59;Ed Parque Retortillo Bl 1 2ªPl P1B, Chiclana de la Frontera;overture:c28190d4-8fe7-446c-943e-330cb8ff39d5
 Local;2.5;Verificada;Academia de Golf Novo Sancti Petri;Deportes;negocio;1;"fuentes: Overture; web propia activa";https://www.golfacademynovosanctipetri.com/;650081907;C. Adriano, 100, Chiclana de la Frontera;overture:84d4122a-45fc-4b23-b2ff-cffba10a8ce5
 Local;2.5;Verificada;Afoga Ingenieros;Oficina;negocio;1;"fuentes: OSM; web propia activa";https://afogaingenieros.es/;956 40 90 61;Avenida Descubrimientos, Centro Empresarial La Redes P.2 Of. 49A, 11130 Chiclana de la Frontera, Cádiz;osm:node:13463934201
-Local;2.5;Verificada;Agencia Generali Seguros;Seguros;negocio;1;"fuentes: Overture; web propia activa";https://generali.es/agente/segurbahiasl;+34 856 14 30 15;Av. De La Diputación, 2-Bajo, Chiclana de la Frontera;overture:4ece89c7-0be9-420f-8863-739d74240fdd
 Local;2.5;Verificada;Alquileres de Maquinaria Mochila;Servicios y negocios;negocio;1;"fuentes: Guía local; web propia activa";http://www.alquilermochila.com/;956400616;;rad:bed0b05885e7a565
 Local;2.5;Verificada;Alternativas Técnicas Sostenibles,;Ferretería;negocio;1;"fuentes: Overture; web propia activa";https://alternativaschiclana.es/;722453845;Plaza de las Bodegas, 3 - 1º K, Chiclana de la Frontera;overture:9c3c8bb5-0301-4608-825c-3f83a09dad4e
 Local;2.5;Pendiente;Aluplus;Comercio;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";;;Calle Severo Ochoa, 14, H -14, Chiclana de la Frontera;overture:ceff9050-5d10-4662-958e-0cf36dce47d3
@@ -1467,7 +1512,6 @@ Local;2.5;Verificada;Homologacion-facil;Servicios y negocios;negocio;1;"fuentes:
 Local;2.5;Pendiente;Hostal El Jardín;Hotel;negocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:node:3409527240
 Local;2.5;Verificada;Hostecool;Ferretería;negocio;1;"fuentes: Overture; web propia activa";http://Www.hostecool.es/;692452146;Avenida Bahía De Algeciras 6, Chiclana de la Frontera;overture:e7579351-e59f-4b1e-acda-a51dfc3dcbfc
 Local;2.5;Pendiente;Huerzeler Bicycle Holidays;Comercio;negocio;1;"fuentes: OSM; antigüedad en datos abiertos";https://www.huerzeler.com/de/inspiration/stationen-und-hotels/stationen/chiclana;;;osm:way:333470235
-Local;2.5;Verificada;ISLATRANS CHICLANA .;Transporte;negocio;1;"fuentes: Overture; web propia activa";http://www.islatrans.es/mudanzas-en-cadiz;+34 900 11 21 10;Avenida del marquesado km 0,4, Chiclana de la Frontera;overture:c862a965-e8d1-40ac-83e8-653606086a80
 Local;2.5;Verificada;Imprenta Hércules S.l;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa";http://www.imprentahercules.com/;+34 956 53 37 33 / 667561763;Avenida De La Industria 43, Chiclana de la Frontera;overture:89edee23-9e28-408f-a81d-5a7446514ff4
 Local;2.5;Verificada;Indopa S.l;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa";http://www.indopa.es/;+34 956 40 63 71 / 956252953;Calle Gerión 2, Chiclana de la Frontera;overture:697fe366-a5e5-4239-9535-56f19469b2e7
 Local;2.5;Datos dudosos;Información Turística;Información turística;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm-extra:node:679152604
@@ -1494,8 +1538,6 @@ Local;2.5;Verificada;Lematatus Tattoo Studio;Servicios y negocios;negocio;1;"fue
 Local;2.5;Verificada;Lohever;Comercio;negocio;1;"fuentes: Overture; web propia activa";http://lohever.com/;+34 956 54 11 51 / 630863110;Calle Galileo 7, Chiclana de la Frontera;overture:1c37c29e-9079-4442-83cc-4cd4fcc70bac
 Local;2.5;Verificada;Ludik Educación y Ocio;Ocio y cultura;ocio;1;"fuentes: Guía local; web propia activa";http://www.ludikeducacionyocio.es/;620152102;;rad:24ad54039091303b
 Local;2.5;Verificada;Láserum Chiclana;Peluquería;negocio;1;"fuentes: Overture; web propia activa";https://laserum.com/centros-depilacion-laser/cadiz/chiclana-de-la-frontera/;;Calle Mendaro, 2, Chiclana de la Frontera;overture:d6d1d06b-c55d-456e-816c-5206edaa956f
-Local;2.5;Pendiente;MAPFRE;Seguros;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";;+34 956 40 86 09;Ancha 39, Chiclana de la Frontera;overture:b9a2c76b-1519-41bb-b76c-e4acb8c514c3
-Local;2.5;Pendiente;MAPFRE;Seguros;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";;+34 956 49 04 33;AV LA Diputacion 2, Chiclana de la Frontera;overture:e64e54c0-cb04-4e6b-83b2-ad5f1def02b4
 Local;2.5;Pendiente;Manguita;Restaurante;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:node:1964402167
 Local;2.5;Verificada;Manguita Pueblo;Restaurante;ocio;1;"fuentes: Overture; web propia activa";http://www.manguita.es;+34 956 40 14 40;Plaza Del Retortillo 3, Chiclana de la Frontera;overture:ea72544d-7bb0-4a48-9dce-6c8a9492b30b
 Local;2.5;Verificada;Marcar Diseño Arquitectos;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa";http://marcararquitectos.es/;;Plaza Santo Domingo 8, Chiclana de la Frontera;overture:aa93173b-ba26-4f9b-a91f-57ff2541a4c6
@@ -1548,7 +1590,6 @@ Local;2.5;Pendiente;Plaza de la Libertad;Parque;ocio;1;"fuentes: OSM; antigüeda
 Local;2.5;Pendiente;Plaza de la Pedrera;Parque;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:way:155833494
 Local;2.5;Pendiente;Plaza de la Torre Moreno;Parque;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:way:143415249
 Local;2.5;Pendiente;Plaza de las Palmeras;Parque;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:way:198212776
-Local;2.5;Verificada;Plenergy Chiclana de la Frontera I;Gasolinera;negocio;1;"fuentes: Overture; web propia activa";https://plenoil.es/estacion/chiclana-de-la-frontera-i;+34 910 60 07 96;Av. del Mueble, 8, Chiclana de la Frontera;overture:e0c594ee-01a3-4eab-997e-3f3d2f8c6bcf
 Local;2.5;Datos dudosos;Policía Local;Emergencias;negocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm-extra:node:1582499611
 Local;2.5;Pendiente;Polideportivo Ciudad de Chiclana;Deporte;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:way:50787290
 Local;2.5;Verificada;Poliformas;Muebles y decoración;negocio;1;"fuentes: Guía local; web propia activa";https://www.carpinteriapoliformas.com;658606852;P. Ind. Pelagatos, Calle de los Técnicos, 1, 11130 Chiclana de la Frontera, Cádiz;rad:547e22135314c5cb
@@ -1575,7 +1616,6 @@ Local;2.5;Pendiente;Salón de Belleza Regli;Peluquería;negocio;1;"fuentes: Over
 Local;2.5;Pendiente;Seeda Depilación Láser;Peluquería;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+meta";https://seedadepilacionlaser.my.canva.site/seedalaser;;Calle La Vid 5, Chiclana de la Frontera;overture:c2f5a7b2-4e29-45a5-a405-81bfb4ed8430
 Local;2.5;Pendiente;Semar Distribuciones;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";;;Avenida BAHIA DE CADIZ (POL. IND. PELAGATOS), 39, LOCAL, Chiclana de la Frontera;overture:0e1b00b7-6c39-464a-a4e9-25161f7a74f4
 Local;2.5;Pendiente;Semirrigidas Cobra;Concesionario;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";http://www.semirrigidascobra.es/;;C/ Solidaridad, 8, P.I. Pelagatos, Chiclana de la Frontera;overture:6427c22c-0315-471d-903b-d71e3bcdc90e
-Local;2.5;Verificada;Serena Beach Club;Restaurante;ocio;1;"fuentes: Overture; web propia activa";https://www.hipotels.com/hoteles/barrosapalace/servicios/?utm_source=bing&utm_medium=organic&utm_campaign=bing_places&utm_content=serenaclub;;Avenida Octavio Augusto nº4, Chiclana de la Frontera;overture:c2a7ed84-cba8-42c7-98d8-dc424dc4e6ed
 Local;2.5;Pendiente;Show de Tapas;Restaurante;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:node:2087473509
 Local;2.5;Verificada;Sixt alquiler de coches Chiclana de la Frontera;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa";https://www.sixt.es/alquiler-coches/espana/chiclana-de-la-frontera/chiclana-de-la-frontera;+34 902 49 16 16;Hotel Aldiana, Novo Sancti Petri, Chiclana de la Frontera;overture:b848f21e-c41a-4e3a-848f-510f94f9330c
 Local;2.5;Verificada;Sofas 25;Ferretería;negocio;1;"fuentes: Overture; web propia activa";http://sofas25.com/;;Avenida De Los Descubrimientos 91, Chiclana de la Frontera;overture:5e7b9c20-7d04-44b7-a9f1-02f458834807
@@ -1590,7 +1630,6 @@ Local;2.5;Verificada;Taxi Chiclana 9 Plazas;Servicios y negocios;negocio;1;"fuen
 Local;2.5;Verificada;Testamentos y Herencias;Servicios profesionales;negocio;1;"fuentes: Overture; web propia activa";http://www.todoherencias.com/;+34 956 40 62 59;Ed Parque Retortillo Bl 1 - 2ª Pl P1B, Chiclana de la Frontera;overture:ffd3e754-6681-475e-9506-4a2f728e7f18
 Local;2.5;Pendiente;Tetería La Morería;Cafetería;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:node:1568342535
 Local;2.5;Verificada;Tien21 Zoser;Ferretería;negocio;1;"fuentes: Overture; web propia activa";https://www.tien21.es/tiendas/tien21-zoser.html?utm_source=Bing&utm_medium=&utm_campaign=bing-local;+34 956 53 45 37;Av. Juan Carlos I, Local 5, Chiclana de la Frontera;overture:852b9727-5d79-4c32-9261-d85cc448d297
-Local;2.5;Verificada;Tienda Orange;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa";https://www.orange.es/tiendas/orange/chiclana-de-la-frontera/centro-comercial-eroski-chiclana-carretera-nac-iv-km-340;+34 956 53 16 68;CC Eroski Chiclana Carretera Nac IV Km. 340, Chiclana de la Frontera;overture:76479acb-05b1-49ef-8bed-078613338233
 Local;2.5;Verificada;Toldos Chiclana;Servicios y negocios;negocio;1;"fuentes: Overture; web propia activa";http://www.toldoschiclana.com/;+34 956 53 81 86;Calle Los Tapizadores 4, Chiclana de la Frontera;overture:b88c736c-b29d-46d5-9966-30b122d32d3d
 Local;2.5;Verificada;Tramontana Ornitologia;Alimentación;negocio;1;"fuentes: Overture; web propia activa";http://www.tramontanaornitologia.com/;;Avenida Del Mayorazgo 41, Chiclana de la Frontera;overture:e1a812f6-99e4-4abf-8cd5-8eb7cd3c2749
 Local;2.5;Verificada;Turbo Cadiz Turbocompresores;Servicios y negocios;negocio;1;"fuentes: Guía local; web propia activa";https://turbocadiz.com;956407949;Polígono Industrial Pelagatos. Calle Del Progreso, 17-A, Chiclana de la Frontera;rad:7cfbcfddb98971a0
@@ -1611,7 +1650,6 @@ Local;2.5;Verificada;Yavaris Diseño Y Desarrollo Web;Servicios profesionales;ne
 Local;2.5;Datos dudosos;Yeguada El Chaparral;Instalaciones deportivas;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm-extra:way:53040419
 Local;2.5;Pendiente;Yoigo;Comercio;negocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:node:2093847095
 Local;2.5;Pendiente;ZAFIRO TOURS;Servicios y negocios;negocio;1;"fuentes: Overture; Overture lo trae de BrightQuery+Microsoft";;+34 956 49 61 72;CARRETERA DE LA BARROSA EDIFICIO ATLA, NTIDA, 1ª PISTA PLAYA DE LA BARROSA, Chiclana de la Frontera;overture:f496b39a-d62a-4d00-b170-cfac7bf66769
-Local;2.5;Verificada;Zaida Fisiopelvic;Salud;negocio;1;"fuentes: Overture; web propia activa";http://www.zaidafisiopelvic.com/;676938314;C. de la Fuente, 4, Chiclana de la Frontera;overture:ca14ecbb-bc91-4155-a6cc-b2cc37a28cef
 Local;2.5;Datos dudosos;parking Hotel Riu Chiclana;Parking;negocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm-extra:way:198638607
 Local;2.5;Pendiente;tartessus buffet;Restaurante;ocio;1;"fuentes: OSM; antigüedad en datos abiertos";;;;osm:way:198640855
 Local;2.0;Pendiente;76 Tattoo Oficial;Peluquería;negocio;1;"fuentes: Overture; redes";;;Centro comercial puerta de, Chiclana de la Frontera;overture:ba00c254-7ec6-4362-97a7-324b34302bae
@@ -1672,9 +1710,7 @@ Local;2.0;Pendiente;Beep;Electrónica;negocio;1;"fuentes: Overture; redes";http:
 Local;2.0;Pendiente;Boba la Tienda;Restaurante;ocio;1;"fuentes: Overture; redes";;;N-340a, 5, Chiclana de la Frontera;overture:af686ddc-3d5a-4a9d-9202-e2990cfe31ef
 Local;2.0;Pendiente;Bodega Sanatorio.Campa;Alimentación;negocio;1;"fuentes: Overture; redes";;;N-340, Chiclana de la Frontera;overture:39f2c0b6-c16e-40aa-8bb5-f5fb071b10ad
 Local;2.0;Pendiente;Bodegas Miguel Guerra;Ocio y cultura;ocio;1;"fuentes: Overture; redes";;+34 956 40 05 01;Av. de la Diputación, Chiclana de la Frontera;overture:fa0e6dfd-3614-4049-b071-8cf89de4a955
-Local;2.0;Pendiente;Bodeguita La Cooperativa Playa;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 73 49 95;Bogavante, Chiclana de la Frontera;overture:b9f3b387-2c19-4cee-b9df-2a5ecd28f4ae
 Local;2.0;Pendiente;Bombay copas;Bar;ocio;1;"fuentes: Overture; redes";;;Carretera de la Barrosa, 2, Chiclana de la Frontera;overture:b305ca16-38d8-4f78-ad2b-6c5ca62251ec
-Local;2.0;Pendiente;Bounce.jump;Instalación deportiva;ocio;1;"fuentes: Overture; redes";;;Carretera Málaga-Cádiz, 30, Chiclana de la Frontera;overture:6e64c64e-ece6-4c7e-803a-425d654ee04f
 Local;2.0;Pendiente;Brasería Kanaloa;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 41 53 49;Paseo Marítimo, 3, Chiclana de la Frontera;overture:f7a04ecd-af11-4942-a815-a01feb01b740
 Local;2.0;Pendiente;Bubble Market;Alimentación;negocio;1;"fuentes: Overture; redes";https://www.bubblemarket.es/;;Av. de Luxemburgo, S/N, Chiclana de la Frontera;overture:c4f7f399-ac78-4709-9a46-8ac4567b3d67
 Local;2.0;Pendiente;BudStop;Deporte;ocio;1;"fuentes: Overture; redes";;;Camino Isla de Terranova, Chiclana de la Frontera;overture:24cc8f7c-6a08-4c2c-8519-371532f47f22
@@ -1722,7 +1758,6 @@ Local;2.0;Pendiente;Chaves Gourmet Market;Alimentación;negocio;1;"fuentes: Over
 Local;2.0;Pendiente;Chiclana Camper;Oficina;negocio;1;"fuentes: Overture; redes";;;Callejón Virgen del Pago Humo, 34, Chiclana de la Frontera;overture:91da04dc-f093-40d5-b4f1-a24159ec4b0c
 Local;2.0;Pendiente;Chiclana La Muralla;Restaurante;ocio;1;"fuentes: Overture; redes";http://www.myberka.com;;;overture:4672646f-e1dd-40ec-b792-8a71899ff61c
 Local;2.0;Pendiente;Chiringuito La Torre - Chiclana;Bar;ocio;1;"fuentes: Overture; redes";;+34 856 92 00 36;Loma del Puerco - Playa de La Barrosa, Chiclana de la Frontera;overture:fcecfeb2-92b7-4fbd-8334-9639eea39a1d
-Local;2.0;Pendiente;Chiringuito Nova Sunset Club;Restaurante;ocio;1;"fuentes: Overture; redes";;;Primera línea de playa, C. Tiberio, Chiclana de la Frontera;overture:1b5b9037-0d72-4671-a1f4-4b8b46f55687
 Local;2.0;Pendiente;Clinica Dental;Dentista;negocio;1;"fuentes: Overture; redes";;;Cjón. de los Frailes, local 3, Chiclana de la Frontera;overture:7463b224-7486-436e-9d70-4e96f2c6f587
 Local;2.0;Pendiente;Cloud Estudio;Servicios profesionales;negocio;1;"fuentes: Overture; redes";https://cloudestudio.es/;;Av. del Trabajo, 28, Chiclana de la Frontera;overture:fa29ebdc-be65-41a5-8fd6-1a6d85b4c02c
 Local;2.0;Pendiente;Clínica Dental Ismael Chacón Moscoso;Salud;negocio;1;"fuentes: Overture; redes";;+34 956 40 33 02;Edificio Delfín, Av. de la Diputación, s/n, Chiclana de la Frontera;overture:b6b5d53e-4f58-4ea4-aa0d-31c07245a0a9
@@ -1784,7 +1819,6 @@ Local;2.0;Pendiente;Floristeria Chari;Comercio;negocio;1;"fuentes: Overture; red
 Local;2.0;Pendiente;Fondo marino;Gimnasio;ocio;1;"fuentes: Overture; redes";;;C. los Tapizadores, 5, LOCAL 1, Chiclana de la Frontera;overture:018b497a-da9c-4f64-bb3d-5354f5ddbb49
 Local;2.0;Pendiente;Frajimu;Ropa;negocio;1;"fuentes: Overture; redes";http://www.frajimu.com;+34 956 40 26 01;C. del Tesón, Chiclana de la Frontera;overture:2bbdebd2-f816-4faf-84ae-dfeeba082195
 Local;2.0;Pendiente;Frutas Lopez;Alimentación;negocio;1;"fuentes: Overture; redes";;;MERC. ABAST, Pl. de las Bodegas, S/N, Chiclana de la Frontera;overture:8824bfb9-b017-45c9-8fe5-7a434f664cbb
-Local;2.0;Pendiente;GRAB Peluquería;Estética;negocio;1;"fuentes: Overture; redes";https://www.uala.es/venues/29353/widget;+34 956 40 71 63;Chiclana De La Frontera, Chiclana de la Frontera;overture:779e453e-66f5-4708-9c1f-b41d2e75f50d
 Local;2.0;Pendiente;Gadeva;Taller mecánico;negocio;1;"fuentes: Overture; redes";http://www.gadeva.com/;;Avda del Mueble, Calle Mirto 3   , Chiclana de la Frontera;overture:840ba960-544e-4e7c-aa72-f80f1c25c8f5
 Local;2.0;Pendiente;Gestoría Inmobiliaria Vendutto;Inmobiliaria;negocio;1;"fuentes: Overture; redes";http://www.vendutto.es/;;Avenida de la Diputación, 44, Chiclana de la Frontera;overture:94fd8b07-7d27-4935-96fd-755177b9e497
 Local;2.0;Pendiente;Gimnasio Elcampito GymWellness;Gimnasio;ocio;1;"fuentes: Overture; redes";;;Calle Gerión, 7, Chiclana de la Frontera;overture:59309737-d151-4334-bbe0-5bdfcff6b2ea
@@ -1797,7 +1831,6 @@ Local;2.0;Pendiente;Grimaldi Cetarea Y Mariscos Sl;Restaurante;ocio;1;"fuentes: 
 Local;2.0;Pendiente;Gym Luis Gomez;Gimnasio;ocio;1;"fuentes: Overture; redes";;;Calle Electricistas, Chiclana de la Frontera;overture:13505766-15b8-40c1-a96b-cbd1190aac7c
 Local;2.0;Pendiente;Hacienda El Torilejo;Hotel;negocio;1;"fuentes: Overture; redes";;;N-340a, 17, Chiclana de la Frontera;overture:a2eda3ef-7c42-42e7-96e9-c5bbb45dee0a
 Local;2.0;Pendiente;Hacienda La Gañania Chiclana;Restaurante;ocio;1;"fuentes: Overture; redes";;;;overture:d8d500c0-4574-4815-9c26-f93cad027aa8
-Local;2.0;Pendiente;Heit Academy;Deporte;ocio;1;"fuentes: Overture; redes";http://www.heitacademy.com/;;Sancti Petri, Avenida Octavio Augusto, 38 Centro Deportivo Hipotels, Chiclana de la Frontera;overture:b2684477-96d9-4e5b-b667-8c749870bd68
 Local;2.0;Pendiente;HeladerIa - Yogurteria;Restaurante;ocio;1;"fuentes: Overture; redes";;;11139, Chiclana de la Frontera;overture:d063c211-e57d-4a9e-ad64-50aeeca31d59
 Local;2.0;Pendiente;Heladeria Capriccio;Restaurante;ocio;1;"fuentes: Overture; redes";;;Carretera de la Barrosa, 2, Chiclana de la Frontera;overture:5c711cbb-eaa3-4f0f-a3c5-2a21652cf061
 Local;2.0;Pendiente;Heladería Bumi;Restaurante;ocio;1;"fuentes: Overture; redes";;;Cc Hércules, Chiclana de la Frontera;overture:271483dd-5c43-4bc0-b408-9f613a43f224
@@ -1823,7 +1856,6 @@ Local;2.0;Pendiente;Karting W28;Deporte;ocio;1;"fuentes: Overture; redes";;;Carr
 Local;2.0;Pendiente;Kasbah Andaluz;Hotel;negocio;1;"fuentes: Overture; redes";;;Cam. Laguna de la Janda, 4, Chiclana de la Frontera;overture:41a35047-039e-48d5-9d04-9347ea6fdb37
 Local;2.0;Pendiente;Koloa Beach;Restaurante;ocio;1;"fuentes: Overture; redes";;;Calle Anguila, s/n C.C. La Gaviota local 18, Chiclana de la Frontera;overture:bc23233b-6c01-4c83-a5d0-8434d4e83a85
 Local;2.0;Pendiente;LIPE Lounge Bar;Bar;ocio;1;"fuentes: Overture; redes";;;C.C. Tartessus Center, Chiclana de la Frontera;overture:2a239afa-e733-4376-acf0-21894d17c5b3
-Local;2.0;Pendiente;La Abuela Pepa;Bar;ocio;1;"fuentes: Overture; redes";;+34 956 06 27 90;Centro Comercial Novo Sancti Petri , Chiclana de la Frontera;overture:3cd50b15-bc31-41ac-ae54-e54aafff7eb3
 Local;2.0;Pendiente;La Cajita Grow and CBD Shop Chiclana;Ferretería;negocio;1;"fuentes: Overture; redes";;;C. la Madera, 2, Chiclana de la Frontera;overture:5ffde1d9-312d-418c-b756-003c851285d2
 Local;2.0;Pendiente;La Campera S A;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 40 40 04;Ctra. Pinar de los Franceses, s/n, Chiclana de la Frontera;overture:79c2949e-fdd8-4d55-8c59-0126e2a4b13d
 Local;2.0;Pendiente;La Comba;Educación;negocio;1;"fuentes: Overture; redes";;;CC Aldea Del Coto, Local 22, C. Altramuz, s/n, Chiclana de la Frontera;overture:212b7670-4ce4-4fcc-83e7-7952d38599f8
@@ -1853,10 +1885,8 @@ Local;2.0;Pendiente;MFussion's;Restaurante;ocio;1;"fuentes: Overture; redes";;;C
 Local;2.0;Pendiente;MG Fisioterapia;Salud;negocio;1;"fuentes: Overture; redes";;;C. Corre. Alta, 15, Chiclana de la Frontera;overture:e9a65016-ed6b-4c41-b4ca-2edb33bfb809
 Local;2.0;Pendiente;Mari Tocino Bazar S;Comercio;negocio;1;"fuentes: Overture; redes";;+34 956 94 77 66;Carretera de Medina, 27, Chiclana de la Frontera;overture:d354d9e4-ef7b-44a1-88c6-852eefac84a5
 Local;2.0;Pendiente;Marisquería Los Pescadores;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 55 40 24;C.C Bellamar, 6, Chiclana de la Frontera;overture:d4d3aa6e-851d-4106-98a7-fc4760e235a9
-Local;2.0;Pendiente;Mascotas La Barrosa;Veterinario;negocio;1;"fuentes: Overture; redes";;+34 956 49 71 46;Calle Santa Rosa de Lima, 37, Chiclana de la Frontera;overture:78eaf601-70c7-4bfe-a5ba-0c55b1e91620
 Local;2.0;Pendiente;Maxcolchon;Ferretería;negocio;1;"fuentes: Overture; redes";https://www.maxcolchon.com/;+34 956 49 79 64;Av. de los Descubrimientos, 93, Chiclana de la Frontera;overture:84fd57cc-6f3c-4e93-81e5-a3b14b7c8873
 Local;2.0;Pendiente;Mercadillo La NAVE;Comercio;negocio;1;"fuentes: Overture; redes";;;N-340, Chiclana de la Frontera;overture:30d4487d-3aa4-4ce6-9559-64374d26e7ff
-Local;2.0;Pendiente;Mercadona;Alimentación;negocio;1;"fuentes: Overture; redes";http://www.mercadona.es/;+34 956 40 33 80;Carr. de Fuente Amarga, 11, Chiclana de la Frontera;overture:d8641e59-af18-44ef-930b-3f61a57bdca0
 Local;2.0;Pendiente;Mercería Marí Carmen;Alimentación;negocio;1;"fuentes: Overture; redes";;+34 956 53 30 16;C. García Gutiérrez, 6, Chiclana de la Frontera;overture:c005c39a-1e42-4b45-b846-228c815e64de
 Local;2.0;Pendiente;Mesón La Cabaña Ibérica;Restaurante;ocio;1;"fuentes: Overture; redes";;;Urbanización C.R. Las Arenas, 39, Chiclana de la Frontera;overture:dba67874-edb4-416c-a801-4d3d99d2e3d0
 Local;2.0;Pendiente;Meta Sport;Deportes;negocio;1;"fuentes: Overture; redes";;+34 856 92 25 48;C. Mendaro, 9, Chiclana de la Frontera;overture:7ceb9c5d-67f5-4d3c-8cfb-20c7b96941bf
@@ -1881,7 +1911,6 @@ Local;2.0;Pendiente;Only Kids Store;Ropa;negocio;1;"fuentes: Overture; redes";ht
 Local;2.0;Pendiente;PIZZA INN;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 42 58 81;Avenida de los Descubrimientos, 2, Chiclana de la Frontera;overture:02520cf7-9ce8-46b2-bc9b-16160fed5fad
 Local;2.0;Pendiente;Panaderia El Marquesado;Restaurante;ocio;1;"fuentes: Overture; redes";;;Ctra. del Marquesado, N41, Chiclana de la Frontera;overture:99ee640f-e73b-44bb-8146-6497484634fa
 Local;2.0;Pendiente;Panaderia La Gran Colombia;Restaurante;ocio;1;"fuentes: Overture; redes";;;Calle Padre Aneto, 1, Chiclana de la Frontera;overture:9c4bb2d4-a1a9-4e8c-974b-cc4fc3cc7571
-Local;2.0;Pendiente;Panadería José Butrón;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 40 11 01;Camino Carboneros, Chiclana de la Frontera;overture:6db46af7-b2de-4b34-8d10-2fd3942bec37
 Local;2.0;Pendiente;Paola Fernando Beauty Studio;Peluquería;negocio;1;"fuentes: Overture; redes";;;C. Arroyuelo, 17, Chiclana de la Frontera;overture:a58383b6-209e-47a6-8002-0902d4492926
 Local;2.0;Pendiente;Parlour Chiclana;Bar;ocio;1;"fuentes: Overture; redes";;;Carretera de la Barrosa, 16, Chiclana de la Frontera;overture:00bbc148-0c89-4a52-814d-b5bc5705f8d3
 Local;2.0;Pendiente;Peluqueria El Centro;Peluquería;negocio;1;"fuentes: Overture; redes";;+34 956 53 45 42;C. la Vega, 9, Chiclana de la Frontera;overture:68f60dc0-f405-423e-9e2f-b2dfc79aa9e4
@@ -1889,7 +1918,6 @@ Local;2.0;Pendiente;Peluqueria Tamara Sánchez;Peluquería;negocio;1;"fuentes: O
 Local;2.0;Pendiente;Peluqueria y Estetica Sandra;Peluquería;negocio;1;"fuentes: Overture; redes";https://sandraoteropeluqueriayestetica.es/;+34 856 04 37 25;Av. de la Barrosa, 8-14, Chiclana de la Frontera;overture:8fc93e14-fec8-420a-a68f-03a4774cf6b9
 Local;2.0;Pendiente;Peluqueria y Estética INMA;Peluquería;negocio;1;"fuentes: Overture; redes";;;Carretera de Fuente Amarga, 12, Chiclana de la Frontera;overture:b959939a-8485-4d9a-b320-6a773bbb9bb8
 Local;2.0;Pendiente;Peluquería Cari Gómez;Peluquería;negocio;1;"fuentes: Overture; redes";;;Carretera del Marquesado, 12, Chiclana de la Frontera;overture:7439bbd8-c9c0-483c-8be0-a3ee75207e98
-Local;2.0;Pendiente;Peluquería Gallardo;Peluquería;negocio;1;"fuentes: Overture; redes";;+34 956 40 47 80;Avenida de la Diputación, 52, Chiclana de la Frontera;overture:38566b3c-893d-43ec-ba9f-05daf25278ba
 Local;2.0;Pendiente;Peluquería J.lema Chiclana;Estética;negocio;1;"fuentes: Overture; redes";;;C. Bailén, bloque 6, Chiclana de la Frontera;overture:c4577dd8-054e-4b1c-af27-f0697a6bb8b0
 Local;2.0;Pendiente;Peluquería Y Estética Alicia Piñero;Peluquería;negocio;1;"fuentes: Overture; redes";;+34 956 53 00 07;Calle Santo Cristo, 5, Chiclana de la Frontera;overture:5094f857-88f5-4a4a-9016-76b3c4bbc67c
 Local;2.0;Pendiente;Peluquería evaspejos;Peluquería;negocio;1;"fuentes: Overture; redes";;;Centro cometcial puerta de chiclana, Chiclana de la Frontera;overture:cfbf8cb1-b26b-46ce-9935-7a7ba58f1724
@@ -1918,11 +1946,9 @@ Local;2.0;Pendiente;Puro Vape - Cigarrillos Electronicos;Comercio;negocio;1;"fue
 Local;2.0;Pendiente;RIU Hotels & Resorts;Hotel;negocio;1;"fuentes: Overture; redes";;;;overture:e1edab0e-da40-46fe-b517-2507ae9c15e3
 Local;2.0;Pendiente;Restaurante Cirilio;Restaurante;ocio;1;"fuentes: Overture; redes";https://g.co/kgs/PZ4zXP5;+34 956 49 54 28;Avenida Castillo de Sancti Petri, 1, Chiclana de la Frontera;overture:8531bb5a-a34f-46f1-bfd4-baebba88368f
 Local;2.0;Pendiente;Restaurante El Castillo;Restaurante;ocio;1;"fuentes: Overture; redes";;;Calle Marisma de Sancti Petri, 3, Chiclana de la Frontera;overture:68a977e0-5817-4f07-83cc-32cb035b6ae8
-Local;2.0;Pendiente;Restaurante El Papelon;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 49 49 89;Calle Nueva Barrosa, 4, Chiclana de la Frontera;overture:bcc1b6e5-5092-4ca5-a50f-e8938af330a3
 Local;2.0;Pendiente;Restaurante Granja Santa Ana;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 856 11 47 85;Calle Helios 1, Chiclana de la Frontera;overture:338f386a-d085-4fec-9bef-cbea88258803
 Local;2.0;Pendiente;Restaurante La Mina;Restaurante;ocio;1;"fuentes: Overture; redes";http://www.restaurantelamina.es/;+34 956 49 72 58;Calle Cañadilla, 1, Chiclana de la Frontera;overture:df95fbb8-51eb-4d96-b3d2-383f2e450af9
 Local;2.0;Pendiente;Restaurante La Trastienda de Lusol;Restaurante;ocio;1;"fuentes: Overture; redes";https://restaurante.covermanager.com/la-trastienda-de-lusol/;;Calle Duela, 35, Chiclana de la Frontera;overture:f9c6ba95-a69d-456f-a3fb-b59f268507ec
-Local;2.0;Pendiente;Restaurante Molino Playa;Restaurante;ocio;1;"fuentes: Overture; redes";;;Avenida de los Pescadores, 27, Chiclana de la Frontera;overture:03b7ec3c-0879-4f57-af10-9ffcf2627abe
 Local;2.0;Pendiente;Restaurantepescadoresbellamar;Restaurante;ocio;1;"fuentes: Overture; redes";https://g.co/kgs/3auJsWB;+34 956 55 40 24;Centro Comercial BELLAMAR , Chiclana de la Frontera;overture:ec8e6fd6-a023-4405-b07a-f9eb2d820558
 Local;2.0;Pendiente;Revolera;Restaurante;ocio;1;"fuentes: Overture; redes";;;;overture:6b8c485e-6df9-4455-b98a-4580e29e9d4c
 Local;2.0;Pendiente;Romero Racing;Taller mecánico;negocio;1;"fuentes: Overture; redes";;;Cam. Hijuela del Huevo, Chiclana de la Frontera;overture:1a7257cc-bad7-48b7-9515-10ec3cea2231
@@ -1958,7 +1984,6 @@ Local;2.0;Pendiente;Terranova Servicios Inmobiliarios;Inmobiliaria;negocio;1;"fu
 Local;2.0;Pendiente;The Moment;Restaurante;ocio;1;"fuentes: Overture; redes";;+34 956 55 62 16;Avenida de los Descubrimientos, 1, Chiclana de la Frontera;overture:93982664-8549-48dd-8df9-b00e3b909c7d
 Local;2.0;Pendiente;Tiendas AC;Comercio;negocio;1;"fuentes: Overture; redes";;+34 956 53 03 38;Calle de la Plaza, 7, Chiclana de la Frontera;overture:121f09af-b4ac-4756-bbaa-9e80172ab370
 Local;2.0;Pendiente;Tiendas NEKSUS Chiclana de la Frontera;Electrónica;negocio;1;"fuentes: Overture; redes";https://maslife.es/;+34 856 54 07 57;Calle Carabela Santa María, 4, Chiclana de la Frontera;overture:66f42208-e6d3-4a67-840d-f1c37797e3d0
-Local;2.0;Pendiente;Toy Planet;Comercio;negocio;1;"fuentes: Overture; redes";http://www.toyplanet.es/;+34 856 58 87 79;C. Jesús Nazareno, 3, Chiclana de la Frontera;overture:2e1ad6ee-790b-426e-a513-7aa1f99623cd
 Local;2.0;Pendiente;Tranquilo Village;Alojamiento;negocio;1;"fuentes: Overture; redes";https://tranquilovillage.com/;;Cam. de Nápoles, 25B, Chiclana de la Frontera;overture:8be0b88c-7a15-412a-9d86-bbf3faef33cc
 Local;2.0;Pendiente;Triloca;Ropa;negocio;1;"fuentes: Overture; redes";;;C. la Pl., 33, Chiclana de la Frontera;overture:6d5a3f09-9d0c-49bb-9b1f-1c291ac5984e
 Local;2.0;Pendiente;Tupapeleriachiclana;Comercio;negocio;1;"fuentes: Overture; redes";;;Barriada María Auxiliadora , Chiclana de la Frontera;overture:21b2237c-a200-4279-b42a-7a0ca6c05af4
@@ -1972,7 +1997,6 @@ Local;2.0;Pendiente;Venta Casa Manolo;Restaurante;ocio;1;"fuentes: Overture; red
 Local;2.0;Pendiente;Venta Castilla;Restaurante;ocio;1;"fuentes: Overture; redes";;;Cañada de los carabineros/ camino del lago negro, Chiclana de la Frontera;overture:ae87a441-c947-4508-9a54-463fb7dda85f
 Local;2.0;Pendiente;Venta La Garza;Restaurante;ocio;1;"fuentes: Overture; redes";http://www.guiacadiz.com/item/venta-la-garza;;Cam. de la Garza, s/n, Chiclana de la Frontera;overture:d3aa1244-924f-4415-b471-84c7f2f5d5cd
 Local;2.0;Pendiente;Venta La Nueva Garza;Restaurante;ocio;1;"fuentes: Overture; redes";;;Carretera Pinar de los Franceses s/n, Chiclana de la Frontera;overture:c50c4397-473e-469a-aaed-4dc438ebe0b6
-Local;2.0;Pendiente;Venta el Pino la barrosa;Bar;ocio;1;"fuentes: Overture; redes";;+34 956 73 94 60;11130, Chiclana de la Frontera;overture:224930de-6ea0-49b9-95d3-04f75b60003f
 Local;2.0;Pendiente;Venta la Parada;Restaurante;ocio;1;"fuentes: Overture; redes";;;Ctra. del Marquesado, Chiclana de la Frontera;overture:f6e68588-6f90-405a-a20a-acddf8f9b6cd
 Local;2.0;Pendiente;Viajes Puente Travel 17;Servicios y negocios;negocio;1;"fuentes: Overture; redes";;+34 956 11 67 54;Avenida Reyes Católicos, 8, Chiclana de la Frontera;overture:52092aeb-8111-464c-ae57-b2e00ee68cbe
 Local;2.0;Pendiente;Video Club Ciudad Spring;Comercio;negocio;1;"fuentes: Overture; redes";;+34 956 40 16 45;C. Hermano Eufrasio, Local 3, Chiclana de la Frontera;overture:ae90a81e-74fa-47aa-b390-4edaee7c6f10
@@ -2040,7 +2064,6 @@ Local;1.5;Pendiente;Antonio Paradela e Hijos, SL. (Pelagatos);Neumáticos;negoci
 Local;1.5;Pendiente;Apartamento Azalea;Alojamiento;negocio;1;fuentes: Overture;;;Calle Azalea 2, Chiclana de la Frontera;overture:1f9193f4-2cf8-45d8-a35b-7dc60b9c66b4
 Local;1.5;Pendiente;Apartamentos Rurales Los Pepe;Hotel;negocio;1;fuentes: Overture;http://www.lospepecasarural.com/;;Camino Del Mimbre 4, Chiclana de la Frontera;overture:f53945b3-d2a9-404f-9dc6-45cde88f01d0
 Local;1.5;Pendiente;Apartment Costa Gadir;Hotel;negocio;1;fuentes: Overture;;+34 856 91 00 33;Calle Vespasiano 1, Chiclana de la Frontera;overture:6e850594-cc04-4c8f-91ac-34c79e2cc107
-Local;1.5;Verificada;Arena Café;Cafetería;ocio;1;fuentes: Guía local;;671 462 583;Ctra. de la Barrosa, 6-8, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:3d123e67ce552394
 Local;1.5;Pendiente;Aromas De Navidad;Comercio;negocio;1;fuentes: Overture;;;Calle De La Plaza 16, Chiclana de la Frontera;overture:c9b7b35d-f791-4a93-b103-915ca340e9bd
 Local;1.5;Pendiente;Arrabal de la Barrosa;Alojamiento;ocio;1;fuentes: Google;;;Arrabal de la Barrosa, Cam. Colada de Fuente Amarga, Chiclana de la Frontera;detector:ChIJDSdTSJo3DA0RYYVjVKGFFSs
 Local;1.5;Pendiente;Arte Cuentas Abalorios;Comercio;negocio;1;fuentes: Overture;;;Calle Ayala 2, Chiclana de la Frontera;overture:de30cc2f-c5aa-4b42-bc11-d9d5ea7a5c0f
@@ -2084,7 +2107,6 @@ Local;1.5;Pendiente;BP;Taller mecánico;negocio;1;fuentes: Overture;http://www.b
 Local;1.5;Pendiente;BUSCAR AGUA SUBTERRANEA-LEGALIZACION DE POZOS Y SONDEOS;Servicios y negocios;negocio;1;fuentes: Overture;https://legalizaciondepozos.negocio.site/;;Calle Ganso, 19, C/ Paciano del Barco, Chiclana de la Frontera;overture:fffacc8d-153b-476e-92e1-57dc1fc3778b
 Local;1.5;Pendiente;Bahia Custom Works;Taller mecánico;negocio;1;fuentes: Overture;;;Avenida De La Industria 36, Chiclana de la Frontera;overture:b90acce1-d991-4dd6-ab81-991ecf0514e3
 Local;1.5;Pendiente;Balconera;Hotel;negocio;1;fuentes: Overture;;;Calle Asunción 6, Chiclana de la Frontera;overture:19262d2c-2125-4c37-aff9-b517176fa741
-Local;1.5;Pendiente;Ballenoil CHICLANA DE LA FRONTERA 2;Gasolinera;negocio;1;fuentes: Overture;http://www.ballenoil.es/;+34 900 73 07 60;AVENIDA DE LOS DESCUBRIMIENTOS, 64, Chiclana de la Frontera;overture:54fa957d-9c72-4123-a669-104d87f63d1f
 Local;1.5;Pendiente;Ballenoil Chiclana de la Frontera III;Gasolinera;negocio;1;fuentes: OSM;;;Calle de los Electricistas, 1, 11130 Chiclana de la Frontera, Cádiz;osm:node:13482885001
 Local;1.5;Pendiente;Bamboo;Bar;ocio;1;fuentes: Google;;;11139 Chiclana de la Frontera, Cádiz;detector:ChIJGSvJZgAzDA0RDQZurAbyP5I
 Local;1.5;Pendiente;Bar Aju Aju;Comida rápida;ocio;1;fuentes: Google;;;Cjón. Huerta Rosario, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJWSugeQA1DA0RrDFmug9_VNU
@@ -2092,8 +2114,6 @@ Local;1.5;Pendiente;Bar Cabeza;Restauración;ocio;1;fuentes: Guía local;;;C. Ar
 Local;1.5;Pendiente;Bar Cafetería Y Bar PimPam;Restauración;ocio;1;fuentes: Guía local;;956530818;;rad:cd0bba64a71382b3
 Local;1.5;Pendiente;Bar Casa Nacho;Bar;ocio;1;fuentes: OSM;;;;osm:node:4715573177
 Local;1.5;Pendiente;Bar Cervecería Cafetería Pim Pan;Restauración;ocio;1;fuentes: Guía local;;;;rad:f3a7ce241dfadd07
-Local;1.5;Pendiente;Bar Cervecería D´Los Oliva;Restauración;ocio;1;fuentes: Guía local;;647413655;Av. del Atlántico, 14, 11139 Chiclana de la Frontera, Cádiz;rad:276a2a2ac1e7f5d9
-Local;1.5;Pendiente;Bar El Chano;Restaurante;ocio;1;fuentes: Google;;;Av. Bahía de Cádiz, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ2ciJbb81DA0RlPbX0qEx18c
 Local;1.5;Pendiente;Bar El Marinero;Bar;ocio;1;fuentes: Google;;;C. Forjadores, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJGd-UPZ40DA0RFNpsfQszwbA
 Local;1.5;Pendiente;Bar El tatachin de la frontera;Restauración;ocio;1;fuentes: Guía local;;;C. Cristo Humildad Paciencia, 2D, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:9decddeee7e47abf
 Local;1.5;Pendiente;Bar Flotante;Bar;ocio;1;fuentes: OSM;;;;osm:node:13504980301
@@ -2107,7 +2127,6 @@ Local;1.5;Pendiente;Bar Triana;Bar;ocio;1;fuentes: Google;;;S N, Lugar Barriada 
 Local;1.5;Pendiente;Bar Venta Los Pinos;Bar;ocio;1;fuentes: Google;;;C. Calvario, 108, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJob5GBJM0DA0RWX23tJutLKs
 Local;1.5;Pendiente;Bar calima;Bar;ocio;1;fuentes: Google;;;Poligono Loma del Puerco, 31, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJI4QmXwAxDA0RLRmenleNDBI
 Local;1.5;Pendiente;Bar el hacho;Bar;ocio;1;fuentes: Google;;;C. Arrecife, 15A, 11139 Poblado de Sancti Petri, Cádiz;detector:ChIJI-BdTz0zDA0RGTHDewh0AjI
-Local;1.5;Pendiente;Bar la plaza;Bar;ocio;1;fuentes: Google;;;C. de la Barrosa, 616, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJrXnuLAAxDA0RCvzhYbWYGKA
 Local;1.5;Pendiente;Barbadillo;Restaurante;ocio;1;fuentes: OSM;;;;osm:node:4257163692
 Local;1.5;Pendiente;Barber Shop Sánchez;Peluquería;negocio;1;fuentes: Guía local;;661089713;Calle Dr. Pedro Vélez 11 local 4 Chiclana de la Frontera;rad:ddd4388229e45388
 Local;1.5;Pendiente;Barbería;Peluquería;negocio;1;fuentes: OSM;;;;osm:node:13136295401
@@ -2129,7 +2148,6 @@ Local;1.5;Pendiente;Bichiripa;Restaurante;ocio;1;fuentes: Google;;;C. Caraza, Ce
 Local;1.5;Pendiente;Biomecánica Sur;Servicios y negocios;negocio;1;fuentes: Overture;http://www.biomecanicasur.com/;;Calle D. Pedro Vélez 3, Chiclana de la Frontera;overture:e4fc5827-76bc-48e8-b51e-dd9106155d44
 Local;1.5;Pendiente;Bissú Bags;Comercio;negocio;1;fuentes: Overture;;+34 956 90 33 62;Plaza De Las Bodegas 3, Chiclana de la Frontera;overture:ed7bfa4b-1202-46f4-98f7-c9c09730d671
 Local;1.5;Pendiente;Bocateria slice;Bar;ocio;1;fuentes: Google;;;Av. del Trabajo, 25, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJYSSZ5XY1DA0RBwankdYVTmk
-Local;1.5;Pendiente;Bodega la Cooperativa La Barrosa;Bar;ocio;1;fuentes: Google;;;Calle la Boca, 2, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJuWOvvtszDA0RiwswH2n3ato
 Local;1.5;Pendiente;Bollywood Indian Restaurant;Restaurante;ocio;1;fuentes: OSM;;;Carretera de la Barrosa, 11139 Chiclana de la Frontera;osm:node:5783809287
 Local;1.5;Pendiente;Borabora shoes;Calzado;negocio;1;fuentes: OSM;;;;osm:node:4261091993
 Local;1.5;Pendiente;Bordados Te lo bordo serigrafía;Servicios y negocios;negocio;1;fuentes: Guía local;;687112905;;rad:44bd26e50daaef57
@@ -2165,7 +2183,6 @@ Local;1.5;Pendiente;Cafeteria cervecería Lula;Bar;ocio;1;fuentes: Google;;;C. V
 Local;1.5;Pendiente;Cafetería Cervecería Los Lunares;Restaurante;ocio;1;fuentes: Overture;;;Calle El Bogavante 10, Chiclana de la Frontera;overture:af651ca9-0c7c-4b01-81c0-336669025915
 Local;1.5;Pendiente;Cafetería De La Contratación;Restaurante;ocio;1;fuentes: Overture;;;Plaza De La Contratación 16, Chiclana de la Frontera;overture:1ffee546-6b38-4c11-9e9c-ec0d902d48a3
 Local;1.5;Pendiente;Cafetería La Cremita Chiclana;Restauración;ocio;1;fuentes: Guía local;;956 40 35 51;Urb. C.R.la Soledad, 5, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:6629b7e02006858c
-Local;1.5;Pendiente;Cafetería Las Torres;Restauración;ocio;1;fuentes: Guía local;;;C. la Vid, 4D, 11130 Chiclana de la Frontera, Cádiz, Spain;rad:f5933b999266359f
 Local;1.5;Pendiente;Cafetería Puerta De Chiclana;Cafetería;ocio;1;fuentes: Overture;;;Avenida Del Mueble 26, Chiclana de la Frontera;overture:391fc8ed-c1a2-4b12-a9fc-e2ba61ffbd5b
 Local;1.5;Pendiente;Cafetería bar La Esperanza;Bar;ocio;1;fuentes: Google;;;C. Caraza, Centro plaza, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ7WkYEDg1DA0RtMEHFzhQlvU
 Local;1.5;Pendiente;Café Bar Andrés;Bar;ocio;1;fuentes: Google;;;C. Carabela la Pinta, 7, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJmbbSo4M0DA0RJEIREJcCxxQ
@@ -2175,7 +2192,6 @@ Local;1.5;Pendiente;Café Bar Peña Real Madrid;Bar;ocio;1;fuentes: Google;;;C. 
 Local;1.5;Pendiente;Café Bar Picasso Taperia-Cerveceria;Bar;ocio;1;fuentes: Google;;;C. Montes, 12, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJg8HedJs0DA0R0dU_GryQqXc
 Local;1.5;Pendiente;Café Chill Out;Bar;ocio;1;fuentes: OSM;;;;osm:node:4257146492
 Local;1.5;Pendiente;CaixaBank Holabank;Banco;negocio;1;fuentes: Guía local;;600 40 40 90;Ctra. de la Barrosa, S/n, 11139 Chiclana de la Frontera, Cádiz, Spain, 11130;rad:581cdc9d62614d2b
-Local;1.5;Pendiente;Calma;Salud;negocio;1;fuentes: Overture;;;Camino Del Llobregat 14, Chiclana de la Frontera;overture:8285778b-2dd9-440a-94b7-8f61d24c42bd
 Local;1.5;Pendiente;Campo Municipal de Tiro con Arco Novo Sancti Petri;Deporte;ocio;1;fuentes: OSM;;;;osm:node:13483897601
 Local;1.5;Pendiente;Candy;Comercio;negocio;1;fuentes: OSM;;;;osm:node:4715573178
 Local;1.5;Pendiente;Cantina El Torno;Bar;ocio;1;fuentes: Google;;;Av. de la Industria, 47, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJu6v6EJ80DA0REJBYLggdKFU
@@ -2185,7 +2201,6 @@ Local;1.5;Pendiente;Caramelo Ice Cream Shop;Heladería;ocio;1;fuentes: OSM;;;;os
 Local;1.5;Pendiente;Carglass;Automoción;negocio;1;fuentes: Overture;http://www.carglass.es;+34 902 10 73 43;Calle Empedrador, 1 Bajo, Chiclana de la Frontera;overture:dfff757b-98e5-4be0-bb4d-7bd47eb93ef8
 Local;1.5;Pendiente;Carmen Aragón Abogada;Servicios y negocios;negocio;1;fuentes: Guía local;;637769158;Plaza España, Edificio España, Planta 2-Oficina 1, Chiclana de la Frontera, Spain, 11130;rad:919ba731d3bae5c8
 Local;1.5;Pendiente;Carniceria Charcuteria Morales;Carnicería;negocio;1;fuentes: Overture;;+34 956 40 39 42;Calle Terral 2, Chiclana de la Frontera;overture:c74a34e6-c63f-4f44-ae59-3ec291e45c5d
-Local;1.5;Pendiente;Carnicería El Colinero;Alimentación;negocio;1;fuentes: Guía local;;680360038;Av. de Fuente Amarga, 24, 11130 Chiclana de la Frontera, Cádiz;rad:57bf99c4a0c44116
 Local;1.5;Pendiente;Carnicería Gómez Moreno;Carnicería;negocio;1;fuentes: Overture;;;Avenida Juan Carlos I 2, Chiclana de la Frontera;overture:4dda8a07-e124-40d5-b22e-b90884786955
 Local;1.5;Pendiente;Carnicería Sánchez;Carnicería;negocio;1;fuentes: Overture;;+34 856 11 77 36;Callejón De Los Frailes 1, Chiclana de la Frontera;overture:7d72e60c-f97d-4e01-9e07-aead4e0778cd
 Local;1.5;Pendiente;Carnicería Textil;Servicios profesionales;negocio;1;fuentes: Overture;http://www.carniceriatextil.com/;;Avenida Del Mayorazgo 29, Chiclana de la Frontera;overture:665ebe1f-445d-4376-981b-529a45fd47b7
@@ -2338,7 +2353,6 @@ Local;1.5;Pendiente;El Salón de Laura;Peluquería;negocio;1;fuentes: OSM;;;;osm
 Local;1.5;Pendiente;El Telar;Comercio;negocio;1;fuentes: Overture;;;Calle Alameda Del Río 15, Chiclana de la Frontera;overture:ce84557b-dd07-4273-b592-eb17d32b29d8
 Local;1.5;Datos dudosos;El Templo de Melkart y las Islas Gadeira;Información turística;ocio;1;fuentes: OSM;;;;osm-extra:way:1547851708
 Local;1.5;Pendiente;El Wine Shop Sancti Petri;Alimentación;negocio;1;fuentes: Google;;;CC Tartessus Center Sancti Petri, Junto a la Farmacia Tartessus, Primera planta, Chiclana de la Frontera;detector:ChIJuUT6cE83DA0RdScMCdP1gBs
-Local;1.5;Pendiente;El bongo Santi Petri;Bar;ocio;1;fuentes: Google;;;Ctra. de la Barrosa, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJ2dfyJwAzDA0RImSOl1AFy8w
 Local;1.5;Pendiente;El marino;Cafetería;ocio;1;fuentes: OSM;;;;osm:node:4261309992
 Local;1.5;Pendiente;El pollo;Calzado;negocio;1;fuentes: OSM;;;;osm:node:4261228202
 Local;1.5;Pendiente;El rincón de Paquiro;Bar;ocio;1;fuentes: OSM;;;Calle Carmen Picazo;osm:node:13463689201
@@ -2378,14 +2392,12 @@ Local;1.5;Pendiente;Estética Avanzada Wiam;Peluquería;negocio;1;fuentes: Overt
 Local;1.5;Pendiente;Estética Charo García;Peluquería;negocio;1;fuentes: Overture;;;Plaza Del Retortillo 3, Chiclana de la Frontera;overture:bef22a23-7418-4248-82df-b868de9b936f
 Local;1.5;Pendiente;Eurofins Análisis Clínicos Chiclana;Servicios y negocios;negocio;1;fuentes: Overture;http://www.eurofinsanalisisclinicos.com;+34 956 06 64 64;Plaza de España, 1, Chiclana de la Frontera;overture:66d1b04a-b95e-41d7-a3aa-71d8dc0b7f4f
 Local;1.5;Pendiente;Excavariver;Servicios y negocios;negocio;1;fuentes: Overture;http://excavacionesriverocadiz.com/;;Calle Motril 3, Chiclana de la Frontera;overture:86c7bce6-cfcd-4376-91aa-aa55011a7d04
-Local;1.5;Pendiente;F.j. Barbería;Estética;negocio;1;fuentes: Overture;;;Urbanización C.R. Las Arenas 4, Chiclana de la Frontera;overture:eab6eb3b-4494-421d-ae85-d1d786457f0b
 Local;1.5;Pendiente;FABRYSOFÁ;Comercio;negocio;1;fuentes: Overture;;+34 856 24 23 28;Travesía Alameda Solano, 27, Chiclana de la Frontera;overture:558e3c33-948d-4efc-8a8c-0624d55bcfad
 Local;1.5;Pendiente;FERRETERIA LOS GALLOS;Comercio;negocio;1;fuentes: OSM;;;;osm:node:13520533801
 Local;1.5;Pendiente;Fabricocinas;Ferretería;negocio;1;fuentes: Overture;http://www.fabricocinas.com/;+34 956 53 28 28;Avenida Del Mueble 26, Chiclana de la Frontera;overture:1e4446e7-b920-4275-b919-f2d36e03b55c
 Local;1.5;Pendiente;Factory Electrodomésticos;Ferretería;negocio;1;fuentes: Overture;;+34 956 53 47 70;Calle Los Tapizadores 3, Chiclana de la Frontera;overture:79ef5ce2-e2e0-4ec4-bffd-8a719cedcb37
 Local;1.5;Pendiente;Famaluz SL;Comercio;negocio;1;fuentes: OSM;;;;osm:node:13432050501
 Local;1.5;Pendiente;Farmacia Galán;Farmacia;negocio;1;fuentes: Overture;;+34 956 40 02 03;Calle Larga 3, Chiclana de la Frontera;overture:9a09b9ba-c968-4e3b-a7bf-94711ebad3a2
-Local;1.5;Pendiente;Farmacia La Fuente;Farmacia;negocio;1;fuentes: Overture;;+34 956 53 23 58;Avenida De La Diputación 3, Chiclana de la Frontera;overture:2591b7e1-8f24-44e2-8947-9cf9e7b1d94e
 Local;1.5;Pendiente;Fegadi - Federacion Gaditana De Personas Con Discapacidad Fisica;Servicios profesionales;negocio;1;fuentes: Overture;;+34 956 49 04 37;Calle Montes 4, Chiclana de la Frontera;overture:8dfb722e-8c2c-41c1-86c9-0699c65c70ca
 Local;1.5;Pendiente;Fernandez Saenz Arquitectura Y Urbanismo;Servicios profesionales;negocio;1;fuentes: Overture;;+34 956 53 17 17;Plaza Del Retortillo 3, Chiclana de la Frontera;overture:71645633-7c75-4f8c-917f-2efc6311686b
 Local;1.5;Pendiente;Ferretería El Paso;Ferretería;negocio;1;fuentes: OSM;;;;osm:node:13514827301
@@ -2427,7 +2439,6 @@ Local;1.5;Pendiente;Gasolineras CLC;Gasolinera;negocio;1;fuentes: OSM;;;;osm:nod
 Local;1.5;Pendiente;Gastropub MamaInés;Bar;ocio;1;fuentes: OSM;;;Plaza de Andalucía, 11130;osm:node:4708453991
 Local;1.5;Pendiente;Gatto Tattoo;Peluquería;negocio;1;fuentes: Overture;;;Avenida Del Mayorazgo 33, Chiclana de la Frontera;overture:afac57d2-5e6d-483e-8a39-3eef297f98d2
 Local;1.5;Pendiente;Gelateria Il Capriccio;Heladería;ocio;1;fuentes: OSM;;;;osm:node:13504854001
-Local;1.5;Pendiente;Gelateria Il Capriccio;Restaurante;ocio;1;fuentes: Overture;;;Calle La Ballena 8, Chiclana de la Frontera;overture:3e0bff84-0ac3-4dc9-9dd4-06f1c2451fa8
 Local;1.5;Pendiente;Gembrows Studio Cursos Microblading Y Estetica;Peluquería;negocio;1;fuentes: Overture;;;Calle Colibrí, 2, Chiclana de la Frontera;overture:14fbec2c-934c-430f-ac1c-088912609015
 Local;1.5;Pendiente;General de Servicios de Aire Acondicionado;Servicios y negocios;negocio;1;fuentes: Overture;;+34956405800;Calle Severo Ochoa 22, Chiclana de la Frontera;overture:9d15ab58-adbc-445d-8411-bd7180307080
 Local;1.5;Pendiente;Gerasa;Salud;negocio;1;fuentes: Overture;;+34 956 53 62 08;Camino Del Lobo 20, Chiclana de la Frontera;overture:e510f52a-c0be-4d63-9855-caf87b03fa38
@@ -2586,7 +2597,6 @@ Local;1.5;Pendiente;LoteHotel Selma;Comercio;negocio;1;fuentes: Overture;https:/
 Local;1.5;Pendiente;Loterías y Apuestas del Estado;Comercio;negocio;1;fuentes: OSM;;;;osm:node:11773377306
 Local;1.5;Pendiente;Lyd Composites;Oficina;negocio;1;fuentes: Overture;;;Calle De Los Pueblos 5, Chiclana de la Frontera;overture:f69d0f28-f6db-4f28-9cfe-841adacc7231
 Local;1.5;Pendiente;M. FREIRE & ASOCIADOS, S.L.;Servicios y negocios;negocio;1;fuentes: Guía local;;956537481;CHECK-CONTROL El Retortillo 2, 2º C, 11130, Chiclana De La Frontera, Cádiz;rad:15e7b7c47cbb03a8
-Local;1.5;Pendiente;MAPFRE;Seguros;negocio;1;fuentes: Overture;;+34 956 40 85 74;Centro Comercial Las Redes 21, Av. de los Descubrimientos, Chiclana de la Frontera;overture:a59150cb-34f1-434c-94bb-b3d3adb0f069
 Local;1.5;Pendiente;MAR Real State;Inmobiliaria;negocio;1;fuentes: OSM;;;;osm:node:11390053207
 Local;1.5;Verificada;MAVISEL;Ropa;negocio;1;fuentes: OSM;https://www.mavisel.com/;+34 956494892;Calle Altamar, 11139 Novo Sancti Petri;osm:node:4822538985
 Local;1.5;Pendiente;MERCADO AGRÍCOLA P.R.C., S.A.;Alimentación;negocio;1;fuentes: Guía local;;956899115;FRICOSUR Descubrimientos nave J 7, Urbisur, 11130, Chiclana De La Frontera, Cádiz;rad:857af31963ec6b7c
@@ -2616,7 +2626,6 @@ Local;1.5;Pendiente;Maxi Chiclana;Bazar;negocio;1;fuentes: OSM;;;Avenida de la E
 Local;1.5;Pendiente;Maxi Dia;Supermercado;negocio;1;fuentes: OSM;;;Carretera de las Lagunas, 11139;osm:node:4230713508
 Local;1.5;Pendiente;Medina Mudéjar Sancti Petri;Estética;negocio;1;fuentes: OSM;;;;osm:node:13484831302
 Local;1.5;Pendiente;Medios de Prevencion Externos;Servicios profesionales;negocio;1;fuentes: Overture;http://www.mp-e.net;+34 956 40 84 21;Avenida los Descubrimientos Polígono Industrial el Torno I, s/n, Chiclana de la Frontera;overture:d0ecb9f9-f8cc-4461-91a9-e8a79f658730
-Local;1.5;Pendiente;Mediwa Bar II;Restaurante;ocio;1;fuentes: Google;;;C. los Artesanos, 75, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJI26AOWw1DA0R6lLNeglqOkA
 Local;1.5;Datos dudosos;Melkart 1 La Navegación;Arte público;ocio;1;fuentes: OSM;;;;osm-extra:node:12887072196
 Local;1.5;Datos dudosos;Melkart 3 . El Comercio Mediterraneo;Arte público;ocio;1;fuentes: OSM;;;;osm-extra:node:12887072192
 Local;1.5;Datos dudosos;Melkart 4 . La Religión;Arte público;ocio;1;fuentes: OSM;;;;osm-extra:node:12887072193
@@ -2788,7 +2797,6 @@ Local;1.5;Pendiente;Punto de recarga eléctrica Repsol;Gasolinera;negocio;1;fuen
 Local;1.5;Pendiente;Punto de recarga eléctrica Repsol;Gasolinera;negocio;1;fuentes: Overture;https://www.repsol.es/particulares/vehiculos/movilidad-electrica/;;AVDA. NTRA. SRA. DE LOS DOLORES, 15, Chiclana de la Frontera;overture:7ec3c361-7231-48b7-8cf7-dbdc43d7b8e5
 Local;1.5;Pendiente;Punto de recarga eléctrica Repsol;Gasolinera;negocio;1;fuentes: Overture;https://www.repsol.es/particulares/vehiculos/movilidad-electrica/;;AVDA REYES CATOLICOS, 16 IZ, Chiclana de la Frontera;overture:eab43294-32a8-4cd3-986c-5daee373b517
 Local;1.5;Pendiente;Puro Vape - Cigarrillos Electronicos;Comercio;negocio;1;fuentes: Overture;;;Avenida De Los Descubrimientos 1, Chiclana de la Frontera;overture:f59a332c-c3e7-4343-ac7c-c62193bda6ae
-Local;1.5;Pendiente;Q2 Cocinas;Muebles y decoración;negocio;1;fuentes: Guía local;;956536071;Avenida Las Libertades, 8, 11130 Chiclana de la Frontera, Cádiz;rad:e4735af4b0fbd415
 Local;1.5;Pendiente;Q8 Gasolinera Chiclana;Gasolinera;negocio;1;fuentes: OSM;;;Camino de Fuente Amarga, 114, Chiclana de la Frontera, Cádiz;osm:node:13484041201
 Local;1.5;Pendiente;Quintana Imagen y Comunicacion;Servicios profesionales;negocio;1;fuentes: Overture;http://www.quintanapublicidad.com/;;Calle Gerion, 21, Chiclana de la Frontera;overture:719d9c46-c233-4e4d-aaea-01beea85e50d
 Local;1.5;Pendiente;RESTAURANTE COSA NOSTRA;Restaurante;ocio;1;fuentes: Google;;;Ctra. de la Barrosa, 2A, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ8doRJgAzDA0R846I8F68aqA
@@ -2811,17 +2819,14 @@ Local;1.5;Pendiente;Restaurant LIMA Restaurante;Restauración;ocio;1;fuentes: Gu
 Local;1.5;Pendiente;Restaurante Burguer Heladería 01;Cafetería;ocio;1;fuentes: Google;;;Calle Dr. Pedro Vélez, 5, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJaQFNVH0zDA0R1u2jSRjT-Fg
 Local;1.5;Pendiente;Restaurante Entrevientos;Restaurante;ocio;1;fuentes: Google;;;Gran Meliá, C. Amílcar Barca, 11130 Urb. Novo Santi Petri, Cádiz;detector:ChIJkf1P5SYxDA0R8t52hmnammo
 Local;1.5;Pendiente;Restaurante Gran Chino;Restaurante;ocio;1;fuentes: OSM;;+34 856 66 00 49;Avenida de los Descubrimientos 60, 11130;osm:node:13535975501
-Local;1.5;Pendiente;Restaurante La Barrosa (Royal Hideaway Sancti Petri);Restaurante;ocio;1;fuentes: Google;;;Royal Hideaway Sancti Petri, C. de la Barrosa, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJ25qfr2gxDA0RL6RlQzTaYFA
 Local;1.5;Pendiente;Restaurante La Braseria;Restaurante;ocio;1;fuentes: OSM;;+34 956 242 790;;osm:node:7661850915
 Local;1.5;Pendiente;Restaurante Linjia;Restaurante;ocio;1;fuentes: Google;;;Av. de los Descubrimientos, 80, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJravDYwA1DA0RvVhPWvPyJD0
 Local;1.5;Pendiente;Restaurante Manguita La Barrosa;Restaurante;ocio;1;fuentes: OSM;;+34 956 49 42 62;Calle El Robalo 1, 11139 Chiclana de la Frontera;osm:node:4336693289
 Local;1.5;Pendiente;Restaurante Manolete;Restaurante;ocio;1;fuentes: Google;;;11130 Urb. Novo Santi Petri, Cádiz;detector:ChIJrY4sOiExDA0RqhZqEp0jTeA
-Local;1.5;Pendiente;Restaurante Mi Alma;Restaurante;ocio;1;fuentes: Google;;;Centro comercial Altamar, planta baja Nº 10 planta baja patio interior, 11130 Urb. Novo Santi Petri, Cádiz;detector:ChIJGWHf3VczDA0RMxv78KD6tH8
 Local;1.5;Pendiente;Restaurante Mi Alma;Restaurante;ocio;1;fuentes: OSM;;;;osm:node:11771341704
 Local;1.5;Pendiente;Restaurante Novo;Bar;ocio;1;fuentes: Google;;;C. el Choco, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJu4N4HCQxDA0RLrOAgpRhy8I
 Local;1.5;Pendiente;Restaurante Nueva Alegría;Restaurante;ocio;1;fuentes: Overture;https://www.instagram.com/nuevaalegriachiclana/;;Camino Cerro del Molino, 3, Chiclana de la Frontera;overture:cd344272-0cf8-4df9-a6a0-dcd90f140c4e
 Local;1.5;Pendiente;Restaurante Venta Espadita;Restaurante;ocio;1;fuentes: Overture;;;Avenida Reyes Católicos 2, Chiclana de la Frontera;overture:1f7dc2ae-10b7-47b4-bf89-8b9d68fccc60
-Local;1.5;Pendiente;Restaurante hormaza chiclana;Restaurante;ocio;1;fuentes: Google;;;Cmo del Sotillo, 19, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJA2hbQwAzDA0RzH9ltGXa9q0
 Local;1.5;Pendiente;Restaurante la dolce vita;Restaurante;ocio;1;fuentes: Google;;;C. de la Barrosa, 616, 11130 Chiclana de la Frontera, Cádiz;detector:ChIJyXEdfQAxDA0REYQ36WNiNd4
 Local;1.5;Pendiente;Restaurante la orilla;Restaurante;ocio;1;fuentes: Google;;;C. Asunción, 8, 11139 Chiclana de la Frontera, Cádiz;detector:ChIJ--rkUgAzDA0RAHeyoQcayEQ
 Local;1.5;Pendiente;Rocío Y Maleni Peluquería Estética;Peluquería;negocio;1;fuentes: Overture;;+34 856 58 03 33;Callejón De La Pedrera 30, Chiclana de la Frontera;overture:51023820-a4b5-4117-9c55-74c2bceda3f1
@@ -2869,7 +2874,6 @@ Local;1.5;Pendiente;Sincro Media Music;Servicios y negocios;negocio;1;fuentes: O
 Local;1.5;Pendiente;Siva;Bar;ocio;1;fuentes: OSM;;;;osm:node:4715573183
 Local;1.5;Pendiente;Sleeprice La liquidadora del colchón;Comercio;negocio;1;fuentes: Overture;https://www.sleeprice.es/;+34 956 53 43 66;Av de los Descubrimientos, 55, Chiclana de la Frontera;overture:250c0a05-59ad-4912-8e22-c07b4128ea59
 Local;1.5;Pendiente;Sofass Cádiz;Muebles y decoración;negocio;1;fuentes: Google;;;Av. del Mueble, 44, Chiclana de la Frontera;detector:ChIJ-V8GIKM0DA0R6xzteytJpbM
-Local;1.5;Pendiente;Soho Beach;Bar;ocio;1;fuentes: Overture;;;Avenida De Sancti Petri 9, Chiclana de la Frontera;overture:f1e9eada-0a6f-450a-a630-0487262fd5c1
 Local;1.5;Pendiente;Sol;Ropa;negocio;1;fuentes: OSM;;;;osm:node:4261147989
 Local;1.5;Pendiente;Solano Surf Sc;Deportes;negocio;1;fuentes: Overture;;;Carretera Del Pinar De Los Franceses 4, Chiclana de la Frontera;overture:0b328f8d-4b3a-4d0f-985a-927aaf13a6f2
 Local;1.5;Pendiente;Solo novias;Ropa;negocio;1;fuentes: OSM;;;;osm:node:4261142495
@@ -2892,8 +2896,6 @@ Local;1.5;Pendiente;Sukit;Ferretería;negocio;1;fuentes: Overture;http://www.suk
 Local;1.5;Pendiente;Super Reposo;Ferretería;negocio;1;fuentes: Overture;http://superreposo.es/;;Avenida De Los Descubrimientos 59, Chiclana de la Frontera;overture:5d7f7967-f93c-45d0-bbb8-90c251b371aa
 Local;1.5;Pendiente;Supermercado DIA;Supermercado;negocio;1;fuentes: OSM;;;Carretera de la Barrosa 106, 11139;osm:node:13430285201
 Local;1.5;Pendiente;Supermercado El Jamón;Supermercado;negocio;1;fuentes: OSM;;;Calle Jesús Nazareno;osm:node:13500872301
-Local;1.5;Pendiente;Supermercados Dia;Alimentación;negocio;1;fuentes: Overture;https://www.dia.es/compra-online/;+34 912 17 04 53;Pol Ind El Torno II, Chiclana de la Frontera;overture:8e4d6a10-149f-4548-974a-b52bc421c36c
-Local;1.5;Pendiente;Supermercados Dia;Supermercado;negocio;1;fuentes: Overture;https://www.dia.es/compra-online/;+34 912 17 04 53;Cl Ctra.De Medina,Nº 22, C.C.Huerta Del Rosario, Chiclana de la Frontera;overture:99b1b6e4-0339-47b9-a7fc-840e79aed5c0
 Local;1.5;Pendiente;Supermercados El Jamón;Supermercado;negocio;1;fuentes: OSM;;;Avenida de la Diputación;osm:node:4105782003
 Local;1.5;Pendiente;Surya - Surf & Yoga Retreat House;Alojamiento;ocio;1;fuentes: Overture;http://www.suryaretreathouse.com/;;Calle de la Caballa, 45, Chiclana de la Frontera;overture:7fe4e7fa-bd6e-42a9-8c0d-c30d3d0cdee4
 Local;1.5;Pendiente;Sushi Panda Beach;Restaurante;ocio;1;fuentes: OSM;;+34 856067887;Carretera de la Barrosa, 11139 Chiclana de la Frontera;osm:node:5783697297
@@ -2951,7 +2953,6 @@ Local;1.5;Pendiente;Tu Descanso;Ferretería;negocio;1;fuentes: Overture;;+34 956
 Local;1.5;Pendiente;Tu Talla Modas;Ropa;negocio;1;fuentes: Overture;;;Calle Ayala 2, Chiclana de la Frontera;overture:05ed3e69-bbc0-4738-8c50-a9b498b260b3
 Local;1.5;Pendiente;Tuya Tv;Servicios y negocios;negocio;1;fuentes: Overture;;;Callejón Del Borreguito 6, Chiclana de la Frontera;overture:7af2357c-c1b2-4c06-b87b-c686098fc31b
 Local;1.5;Pendiente;UPS Access Point;Servicios y negocios;negocio;1;fuentes: Overture;https://www.ups.com/es/es/services/e-commerce/access-point-network.page;;Estudiantes De Los 21, Chiclana de la Frontera;overture:f569eccc-5ab0-4291-b336-c87a4f989618
-Local;1.5;Pendiente;Unicaja Banco;Banco;negocio;1;fuentes: Overture;https://www.unicajabanco.es/es/mapa-de-oficinas-y-cajeros?utm_source=Bing&utm_medium=organic&utm_campaign=LPM_Bing;+34 956 53 23 13;Cl. Dr. Pedro Vélez, 1, Chiclana de la Frontera;overture:8c7cfef1-9526-4830-a655-a0b229ba6b8a
 Local;1.5;Pendiente;Upeksayoga;Gimnasio;ocio;1;fuentes: Overture;https://upeksayoga.com/;;Calle Callejoncillo, 6, Chiclana de la Frontera;overture:c922bd91-5cd4-416b-aa29-0c861e7e5d65
 Local;1.5;Pendiente;Urbicocina Sl;Ferretería;negocio;1;fuentes: Overture;;+34 956 40 54 01;Av. de los Descubrimientos, 33, Chiclana de la Frontera;overture:affeb17c-7547-4da6-9a69-5c0a7d63bddb
 Local;1.5;Pendiente;Urgencias Festivos, Diarias;Dentista;negocio;1;fuentes: Overture;https://www.clinicadentalcoproaro.com/;;Avenida De La Diputación 6, Chiclana de la Frontera;overture:8b765756-6ca8-488e-98ab-b9cf63114677
@@ -2973,7 +2974,6 @@ Local;1.5;Pendiente;Venta clara tapas;Bar;ocio;1;fuentes: Google;;;Ctra. del Mar
 Local;1.5;Pendiente;Venta de pinturas;Comercio;negocio;1;fuentes: OSM;;;;osm:node:13136295402
 Local;1.5;Pendiente;Ventorrillo del Carbón;Restaurante;ocio;1;fuentes: Overture;;+34856047323;Carretera De Medina 2, Chiclana de la Frontera;overture:8cde4fbb-bb2d-443c-aad7-c7f15c3431d7
 Local;1.5;Pendiente;Vestidos De Novia Luz Lobatón;Ropa;negocio;1;fuentes: Overture;;;Plaza De España 5, Chiclana de la Frontera;overture:5c009550-4060-4b10-88d3-7e778441970d
-Local;1.5;Pendiente;Vibra’s Lounge Bar;Bar;ocio;1;fuentes: Overture;;;Calle La Raya 16, Chiclana de la Frontera;overture:cd9f01cd-c721-4bfe-b6eb-38f13551d960
 Local;1.5;Pendiente;Viki Barber;Peluquería;negocio;1;fuentes: Overture;;;C. Cervantes, 6, Chiclana de la Frontera;overture:a638b27e-76fc-47fd-b481-164528ec0816
 Local;1.5;Pendiente;Viking 2;Peluquería;negocio;1;fuentes: OSM;;;Carretera de la Barrosa;osm:node:13462041301
 Local;1.5;Datos dudosos;Villa Magnolia Chiclana;Alojamiento;negocio;1;fuentes: Overture;;;Calle Camino Del Carbón 12, Chiclana de la Frontera;overture:3353a7b0-405c-4989-8b29-8051f5d4769b
