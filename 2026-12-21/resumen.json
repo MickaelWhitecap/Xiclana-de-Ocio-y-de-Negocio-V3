@@ -1,13 +1,13 @@
 {
-  "fecha": "2026-12-21T09:47:32.095095+00:00",
+  "fecha": "2026-12-21T09:49:38.148526+00:00",
   "overture": "2026-12-16.0",
   "fichas": 3012,
   "por_nivel_y_estado": {
     "Conocido / Datos dudosos": 4,
-    "Conocido / Pendiente": 151,
-    "Conocido / Verificada": 194,
-    "Imprescindible / Pendiente": 26,
-    "Imprescindible / Verificada": 27,
+    "Conocido / Pendiente": 148,
+    "Conocido / Verificada": 191,
+    "Imprescindible / Pendiente": 29,
+    "Imprescindible / Verificada": 30,
     "Local / Datos dudosos": 56,
     "Local / Pendiente": 2084,
     "Local / Verificada": 470
