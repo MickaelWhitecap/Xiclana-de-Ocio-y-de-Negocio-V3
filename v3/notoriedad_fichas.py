@@ -67,7 +67,30 @@ def integradas(item):
     return " ".join(texto(x) for x in v) if isinstance(v, list) else texto(v)
 
 
-def fuentes_de(item, overture_ids, overture_match):
+def clave_nombre(nombre):
+    pal = D.palabras(nombre)
+    return "".join(sorted(pal)) if pal else D.norm(nombre)
+
+
+def osm_nombres(ruta=OSM_FICHERO):
+    """Nombres de los locales de OSM en el término municipal. La extracción solo
+    guarda etiquetas (sin coordenadas), así que se compara solo por nombre."""
+    out = set()
+    if not pathlib.Path(ruta).exists():
+        return out
+    for e in json.load(gzip.open(ruta)):
+        t = e.get("tags") or {}
+        if t.get("name") and any(k in t for k in ("amenity", "shop", "tourism", "leisure", "craft",
+                                                  "office", "historic", "healthcare", "club", "sport")):
+            for k in ("name", "alt_name", "old_name", "brand"):
+                if t.get(k) and (k == "name" or k == "alt_name"):
+                    c = clave_nombre(t[k])
+                    if len(c) >= 4:
+                        out.add(c)
+    return out
+
+
+def fuentes_de(item, overture_ids, overture_match, nombres_osm=frozenset()):
     """Fuentes independientes en las que aparece la ficha."""
     ids = ids_de(item)
     pref = {i.split(":", 1)[0] for i in ids}
@@ -75,7 +98,8 @@ def fuentes_de(item, overture_ids, overture_match):
     integ = integradas(item).lower()
     tipos_fd = [x for x in item.get("fuentes_datos") or [] if isinstance(x, dict)]
     s = set()
-    if pref & {"osm", "osm-extra"} or "openstreetmap" in f or "openstreetmap" in integ or "v3/data.json" in integ:
+    if pref & {"osm", "osm-extra"} or "openstreetmap" in f or "openstreetmap" in integ or \
+            "v3/data.json" in integ or clave_nombre(item.get("n")) in nombres_osm:
         s.add("OSM")
     if "overture" in pref or overture_ids or overture_match or any(x.get("fuente") == CO.FUENTE for x in tipos_fd):
         s.add("Overture")
@@ -144,7 +168,7 @@ def nivel(p):
 def puntuar(item, ctx):
     ids = ids_de(item)
     om = ctx["overture_por_ficha"].get(item["id"])
-    fuentes = fuentes_de(item, ids & ctx["overture_ids_catalogo"], om)
+    fuentes = fuentes_de(item, ids & ctx["overture_ids_catalogo"], om, ctx.get("osm_nombres", frozenset()))
     motivos, p = [], 0.0
     indep = fuentes - {"Turismo de Chiclana"}
     p += PESO_FUENTE * len(indep)
@@ -246,7 +270,7 @@ def analizar(items, lugares, eventos, notables):
     overture_ids_catalogo = {f"overture:{i}" for i in CO.ids_overture_conocidos(items)}
     por_ficha, sin_ficha = emparejar_overture(lugares, activos, items)
     ctx = {"overture_por_ficha": por_ficha, "overture_ids_catalogo": overture_ids_catalogo,
-           "osm_notables": notables, "eventos_por_ficha": eventos_por_ficha(eventos, activos)}
+           "osm_notables": notables, "osm_nombres": osm_nombres(), "eventos_por_ficha": eventos_por_ficha(eventos, activos)}
     filas = []
     for it in activos:
         p, fuentes, motivos = puntuar(it, ctx)
@@ -345,6 +369,10 @@ def self_test():
     assert not web_activa(caducada)
     assert osm_antiguo({"osm:node:1566460469"}) and not osm_antiguo({"osm:node:13541492395"})
     assert estado_verificacion({"estado_verificacion": "insuficiente"}) == "Datos dudosos"
+    _, f3, _ = puntuar({"id": "overture:y", "n": "Venta Bonilla"},
+                       dict(ctx, osm_notables={}, overture_por_ficha={}, eventos_por_ficha={},
+                            osm_nombres={clave_nombre("Venta Bonilla")}))
+    assert "OSM" in f3, f3
     print("self-test ok")
 
 
