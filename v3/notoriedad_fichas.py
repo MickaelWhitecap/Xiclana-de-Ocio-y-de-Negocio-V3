@@ -161,6 +161,15 @@ def osm_notables(ruta=OSM_FICHERO):
     return out
 
 
+def notables_por_nombre(notables):
+    out = {}
+    for n in notables.values():
+        c = clave_nombre(n["nombre"])
+        if len(c) >= 4:
+            out.setdefault(c, []).append(n)
+    return out
+
+
 def nivel(p):
     return "Imprescindible" if p >= UMBRAL_IMPRESCINDIBLE else ("Conocido" if p >= UMBRAL_CONOCIDO else "Local")
 
@@ -180,12 +189,13 @@ def puntuar(item, ctx):
     oficial = []
     if "Turismo de Chiclana" in fuentes:
         oficial.append("web de Turismo de Chiclana")
-    for i in ids:
-        if i in ctx["osm_notables"]:
-            n = ctx["osm_notables"][i]
-            oficial.append("Wikipedia/Wikidata" if n["wiki"] else f"patrimonio en OSM ({n['clase']})")
+    notables = [ctx["osm_notables"][i] for i in ids if i in ctx["osm_notables"]]
+    notables += ctx.get("notables_por_nombre", {}).get(clave_nombre(item.get("n")), [])
+    for n in notables:
+        oficial.append("Wikipedia/Wikidata" if n["wiki"] else f"patrimonio en OSM ({n['clase'] or 'espacio protegido'})")
     cat = D.norm(item.get("c"))
-    if any(k in cat for k in CATEGORIAS_PATRIMONIO):
+    # «Patrimonio y culto» incluye cualquier templo: solo cuenta con otra prueba.
+    if any(k in cat for k in CATEGORIAS_PATRIMONIO) and "culto" not in cat:
         oficial.append(f"categoría {item.get('c')}")
     if oficial:
         p += 3
@@ -270,7 +280,8 @@ def analizar(items, lugares, eventos, notables):
     overture_ids_catalogo = {f"overture:{i}" for i in CO.ids_overture_conocidos(items)}
     por_ficha, sin_ficha = emparejar_overture(lugares, activos, items)
     ctx = {"overture_por_ficha": por_ficha, "overture_ids_catalogo": overture_ids_catalogo,
-           "osm_notables": notables, "osm_nombres": osm_nombres(), "eventos_por_ficha": eventos_por_ficha(eventos, activos)}
+           "osm_notables": notables, "osm_nombres": osm_nombres(),
+           "notables_por_nombre": notables_por_nombre(notables), "eventos_por_ficha": eventos_por_ficha(eventos, activos)}
     filas = []
     for it in activos:
         p, fuentes, motivos = puntuar(it, ctx)
