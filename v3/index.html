@@ -845,6 +845,9 @@ body .hero h1 .de-conector{color:#fff!important;-webkit-text-fill-color:#fff!imp
 @media(min-width:1180px){
  .banners-sup{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:0;padding-top:.6rem;padding-bottom:.6rem}
  .lado{top:calc(var(--alto-banners,0px) + .6rem);margin-top:.6rem;max-height:calc(100vh - var(--alto-banners,0px) - 1.2rem);overflow-y:auto;scrollbar-width:thin}
+ /* Portada sin elegir todavía (Miguel, 21-dic-2026): «¿Qué buscas hoy?» con los recuadros Ocio y NegOcio se queda fijo
+    debajo de los banners y solo se mueve la agenda. Al elegir una opción (#elige.sel) vuelve el desplazamiento normal. */
+ #elige:not(.sel){position:sticky;top:var(--alto-banners,0px);z-index:20;background:var(--bg);padding-top:.4rem;padding-bottom:.8rem;margin-top:0}
  .lado .sp{flex:0 0 auto}.lado .sp.libre{min-height:0}
  /* Dos anuncios por lateral: versión compacta para que quepan enteros también en portátiles. */
  .lado{gap:.6rem}
