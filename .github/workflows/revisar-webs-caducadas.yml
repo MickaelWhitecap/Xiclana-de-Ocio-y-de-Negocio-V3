@@ -1,0 +1,74 @@
+name: Revisar webs caducadas de las fichas
+
+# Caso Bubble Aventuras (21-dic-2026): la web de una ficha había caducado y
+# redirigía a una página de venta de dominios. Una vez al mes se abre la portada
+# de cada web de ficha y se retiran las que acaban en un sitio de venta o
+# aparcamiento de dominios, dicen estar en venta/caducadas o cuyo dominio ya no
+# existe. Las que solo fallan (red, servidor) no se tocan.
+on:
+  schedule:
+    - cron: "40 5 3 * *"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "Retirar las webs caducadas (si no, solo informa)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [claude/project-thread-vydbtw]
+    paths: [v3/revisar_webs_caducadas.py, .github/workflows/revisar-webs-caducadas.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revisar-webs-caducadas
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    name: Revisar webs de fichas
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas internas
+        run: python v3/revisar_webs_caducadas.py --self-test
+      - name: Revisar webs
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          APLICAR: ${{ (github.event_name == 'schedule' || inputs.aplicar) && '--aplicar' || '' }}
+        run: python v3/revisar_webs_caducadas.py $APLICAR
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f revisar-webs-caducadas-result.json ]; then
+            python - <<'PY'
+          import json, os
+          r = json.load(open("revisar-webs-caducadas-result.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Webs caducadas\n\n")
+              for k in ("aplicado", "fichas_con_web", "webs_revisadas", "clases", "acciones"):
+                  f.write(f"- **{k}:** {r.get(k)}\n")
+              f.write("\n| Ficha | Web | Motivo | Detalle |\n|---|---|---|---|\n")
+              for d in r.get("caducadas", []):
+                  f.write(f"| {d['nombre']} | {d['web']} | {d['clase']} | {str(d.get('detalle',''))[:80]} |\n")
+          PY
+          fi
+      - name: Guardar informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revisar-webs-caducadas-${{ github.run_id }}
+          path: |
+            revisar-webs-caducadas-result.json
+            revisar-webs-caducadas.csv
+          if-no-files-found: ignore
+          retention-days: 30
