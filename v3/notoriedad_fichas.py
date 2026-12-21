@@ -14,7 +14,8 @@ Criterios (por orden de peso):
    locales (rastreo RAD). 1,5 puntos por fuente; +1 si Overture lo trae de 2+
    conjuntos.
 2. Reconocimiento oficial o cultural: web de Turismo de Chiclana, Wikipedia o
-   Wikidata (etiquetas de OSM), patrimonio, museo o espacio protegido. +3.
+   Wikidata (etiquetas de OSM), patrimonio, museo o espacio protegido. +3, y
+   +1,5 más si es Wikipedia/Wikidata o la web de Turismo.
 3. Reseñas de Google: el detector nunca guardó el número de reseñas (pide solo
    id, nombre, sitio, dirección, tipo y estado), así que hoy no puntúa. Para
    tenerlo habría que pedir un campo más a Google: no se hace sin permiso.
@@ -199,6 +200,10 @@ def puntuar(item, ctx):
         oficial.append(f"categoría {item.get('c')}")
     if oficial:
         p += 3
+        # Wikipedia/Wikidata o la web de Turismo pesan más que la sola categoría:
+        # una playa o un monumento no salen en tantas fuentes como un negocio.
+        if any(o in ("Wikipedia/Wikidata", "web de Turismo de Chiclana") for o in oficial):
+            p += 1.5
         motivos.append("reconocimiento: " + ", ".join(sorted(set(oficial))))
     if "Ayuntamiento" in fuentes or osm_antiguo(ids):
         p += 1
@@ -370,7 +375,7 @@ def self_test():
            "eventos_por_ficha": {"osm:node:100": ["Misa"]}}
     p, fuentes, motivos = puntuar(base, ctx)
     assert fuentes == {"OSM", "Overture", "Ayuntamiento", "Turismo de Chiclana"}, fuentes
-    assert p == 4.5 + 1 + 3 + 1 + 1 + 0.5 + 1.5, p
+    assert p == 4.5 + 1 + 3 + 1.5 + 1 + 1 + 0.5 + 1.5, p
     assert nivel(p) == "Imprescindible"
     vacia = {"id": "overture:x", "n": "Bar Pepe", "c": "Bar"}
     p2, _, _ = puntuar(vacia, dict(ctx, osm_notables={}, overture_por_ficha={}, eventos_por_ficha={}))
