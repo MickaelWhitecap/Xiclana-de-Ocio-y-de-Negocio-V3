@@ -838,6 +838,24 @@ body .hero h1 .de-conector{color:#fff!important;-webkit-text-fill-color:#fff!imp
 /* Iconos de Ocio y NegOcio dibujados en SVG (Twemoji, CC-BY 4.0): nítidos en cualquier pantalla, sin depender del emoji del sistema. */
 #elige .dos > .op > span .ico-op{display:block;width:1em;height:1em}
 </style>
+<style id="publicidad-fija">
+/* Publicidad siempre a la vista en ordenador (Miguel, 21-dic-2026): al bajar, los banners 1 y 2 se paran al tocar el borde
+   superior de la pantalla y los laterales se quedan fijos debajo; solo se mueve la parte central (Ocio y NegOcio).
+   En móvil no se fija nada: los banners apilados taparían la pantalla. */
+@media(min-width:1180px){
+ .banners-sup{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:0;padding-top:.6rem;padding-bottom:.6rem}
+ .lado{top:calc(var(--alto-banners,0px) + .6rem);margin-top:.6rem;max-height:calc(100vh - var(--alto-banners,0px) - 1.2rem);overflow-y:auto;scrollbar-width:thin}
+ .lado .sp{flex:0 0 auto}.lado .sp.libre{min-height:0}
+ /* Dos anuncios por lateral: versión compacta para que quepan enteros también en portátiles. */
+ .lado{gap:.6rem}
+ body .lado .sp{padding:.75rem .85rem .85rem;gap:.35rem}
+ .lado .sp-tag{font-size:.6rem;padding:.2rem .4rem}.lado .sp-logo{width:30px}
+ .lado .sp h4{font-size:1.02rem;padding-bottom:.3rem;margin:0}
+ .lado .sp-l,.lado .sp-c{font-size:.86rem;line-height:1.35}
+ .lado .sp-promo{font-size:.82rem;padding:.4rem .5rem;line-height:1.35}
+ .lado .sp a{font-size:.82rem;padding:.35rem .6rem}
+}
+</style>
 <style id="filete-espacios">
 /* Filete fino dorado alrededor de los cuatro espacios publicitarios, para localizarlos de un vistazo (Miguel, 21-dic-2026). */
 .bs,body .sp{border:1.5px solid #f6b93b!important}
@@ -922,8 +940,11 @@ if(d.w&&/^https?:\/\//.test(d.w)){const l=el("a","","Ver oferta →");l.href=d.w
 c.append(a);return c}
 function hueco(){const k=(DEST&&DEST.contacto)||"";const c=el("div","sp libre");const tp=el("div","sp-top");tp.append(el("span","sp-tag","Espacio disponible"),logo("Espacio para promociones especiales"));c.append(tp,el("h4","","Tu negocio aquí"),el("p","sp-l","Anuncia tu negocio en este espacio durante un mes."));if(k){const l=el("a","","Reservar este espacio →");l.href=/^(https?:|mailto:)/.test(k)?k:"mailto:"+k;c.append(l)}return c}
 function pintarDest(){const a=activos().map((d,i)=>({d,l:d.lado?String(d.lado).toLowerCase()[0]:(i%2?"d":"i")}));
-["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k);m.slice(0,1).forEach(x=>box.append(tarjetaSp(x.d)));if(k==="i"){const img=el("img","espacio1-foto");img.src="espacio-1-flamenca.webp?v=20261119";img.width=840;img.height=1126;img.decoding="async";img.alt="Figura flamenca del Centro de Interpretación del Vino y la Sal de Chiclana";img.loading="lazy";box.append(img)}if(!m.length){const q=hueco();if(q)box.append(q)}});
-const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;const ban=a.filter(x=>x.l==="b");pintarBanner(ban.find(x=>Number(x.d.slot)!==4),3);pintarBanner(ban.find(x=>Number(x.d.slot)===4),4);alinearBanners();a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=4&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
+// Cada lateral tiene dos espacios (Miguel, 21-dic-2026): arriba el 3 (slot 1) o el 4 (slot 2) y debajo el 5 (slot 5) o el 6 (slot 6).
+["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k),pos=[null,null];
+ m.filter(x=>x.d.slot!=null).forEach(x=>{const n=Number(x.d.slot),q=n===5||n===6?1:0;if(!pos[q])pos[q]=x});m.filter(x=>x.d.slot==null).forEach(x=>{const q=pos.indexOf(null);if(q>=0)pos[q]=x});
+ pos.forEach(x=>{if(x)box.append(tarjetaSp(x.d));else{const q=hueco();if(q)box.append(q)}})});
+const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;const ban=a.filter(x=>x.l==="b");pintarBanner(ban.find(x=>Number(x.d.slot)!==4),3);pintarBanner(ban.find(x=>Number(x.d.slot)===4),4);alinearBanners();a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=6&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
 /* Logotipo del banner en blanco sobre el azul: si la imagen tiene un fondo liso (p. ej. un JPG con fondo gris),
    lo vuelve transparente rellenando desde los bordes y pinta el dibujo en blanco (silueta).
    Si la imagen ya es transparente (p. ej. Popeye), no tiene fondo uniforme o el servidor no deja leerla, se deja tal cual. */
@@ -956,10 +977,11 @@ function fundirFondoLogo(im,url){
 // Banners superiores alineados con las columnas laterales (Miguel, 21-dic-2026): el borde izquierdo del banner izquierdo
 // coincide con el del lateral izquierdo y el derecho con el del lateral derecho. Por debajo de 1180 px no hay laterales.
 function alinearBanners(){const f=document.querySelector(".banners-sup"),i=$("#lado-i"),d=$("#lado-d");if(!f||!i||!d)return;
- if(!matchMedia("(min-width:1180px)").matches){f.style.cssText="";return}
+ if(!matchMedia("(min-width:1180px)").matches){f.style.cssText="";document.documentElement.style.removeProperty("--alto-banners");return}
  const ri=i.getBoundingClientRect(),rd=d.getBoundingClientRect(),w=document.documentElement.clientWidth;if(!ri.width||!rd.width){f.style.cssText="";return}
- f.style.cssText="max-width:none;padding-left:"+Math.max(0,ri.left)+"px;padding-right:"+Math.max(0,w-rd.right)+"px"}
-addEventListener("resize",alinearBanners);addEventListener("load",alinearBanners);
+ f.style.cssText="max-width:none;padding-left:"+Math.max(0,ri.left)+"px;padding-right:"+Math.max(0,w-rd.right)+"px";
+ document.documentElement.style.setProperty("--alto-banners",Math.ceil(f.getBoundingClientRect().height)+"px")}
+addEventListener("resize",alinearBanners);addEventListener("load",alinearBanners);if(window.ResizeObserver){const f=document.querySelector(".banners-sup");if(f)new ResizeObserver(()=>{const h=Math.ceil(f.getBoundingClientRect().height);if(matchMedia("(min-width:1180px)").matches)document.documentElement.style.setProperty("--alto-banners",h+"px")}).observe(f)}
 function pintarBanner(x,espacio){espacio=espacio===4?4:3;const box=$(espacio===4?"#banner-sup4":"#banner-sup");if(!box)return;box.textContent="";const d=x&&x.d;
  const c=el("div","bs"),t=el("div","bs-txt"),a=el("div","bs-a"),ok=u=>u&&/^https?:\/\//i.test(u);
  c.insertAdjacentHTML("afterbegin",'<svg class="bs-olas" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 95 Q50 55 100 95 T200 95 T300 95 T400 95" fill="none" stroke="#fff" stroke-width="6"/></svg>');
@@ -991,7 +1013,7 @@ async function loadAdvertisingSlotsPublic(){
   const data=await response.json();
   const today=new Date().toISOString().slice(0,10);
   const rows=(data||[]).filter(x=>x.status==="active"&&x.listing_name&&(!x.starts_at||x.starts_at<=today)&&(!x.ends_at||x.ends_at>=today));
-  ESPACIOS=rows.map(x=>({n:x.listing_name,p:x.phone,ubicacion:x.location,promo:x.promotion,lema:x.hook_text,w:x.target_url,imagen:x.image_url,slot:x.slot_id,lado:x.slot_id===1?"i":x.slot_id===3||x.slot_id===4?"b":"d",desde:x.starts_at,hasta:x.ends_at}));
+  ESPACIOS=rows.map(x=>({n:x.listing_name,p:x.phone,ubicacion:x.location,promo:x.promotion,lema:x.hook_text,w:x.target_url,imagen:x.image_url,slot:x.slot_id,lado:x.slot_id===1||x.slot_id===5?"i":x.slot_id===3||x.slot_id===4?"b":"d",desde:x.starts_at,hasta:x.ends_at}));
   DEST={...(DEST||{}),espacios:ESPACIOS};pintarDest();
  }catch(err){console.warn("No se pudieron cargar los espacios publicitarios; las fichas siguen disponibles:",err)}
  finally{clearTimeout(timeout)}
