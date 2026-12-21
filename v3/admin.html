@@ -98,6 +98,7 @@ h3{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.bs-a a{transition:none}.bs-a a:hover{transform:none}}
 .qr-box{border:1px dashed var(--bd);border-radius:10px;padding:.8rem}.qr-main{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.qr-pasos{flex:1 1 320px}.qr-pasos ol{margin:.4rem 0 .2rem 1.2rem;padding:0;line-height:1.5}.qr-box .qr-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}.qr-vista{width:150px;height:150px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:10px;text-align:center}.qr-vista img{width:146px;height:146px;object-fit:contain;background:#fff;border-radius:9px;padding:.3rem}.qr-box label.button.secondary{background:var(--field)!important;color:var(--ink)!important;border:1px solid var(--bd)}.qr-extra{margin-top:.7rem}.qr-extra summary{cursor:pointer}
 .ad-upload-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.45rem}.ad-upload-row img{max-height:56px;max-width:140px;border-radius:8px;background:#0d2238;padding:.3rem}
+.hist-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.hist-destino{width:auto;max-width:100%}
 .hist-list{display:grid;gap:.6rem;margin-top:.8rem}.hist-item{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);border-radius:12px;padding:.7rem .8rem;background:var(--soft)}.hist-item img{height:44px;width:auto;max-width:110px;border-radius:8px;background:#0d2238;padding:.25rem}.hist-txt{flex:1 1 240px;min-width:0}.hist-txt b{display:block}.hist-actions{display:flex;gap:.4rem;flex-wrap:wrap}
 </style>
 </head>
@@ -247,7 +248,7 @@ h3{color:var(--acc)}
 </section>
 
 <section class="panel" id="ad-history-panel" data-tab-panel="anuncios">
- <div class="topline"><div><h2 style="margin:.2rem 0">Historial de anuncios publicados</h2><div class="muted">Cada anuncio que se publica queda guardado aquí. Pulsa «Volver a publicar» para cargarlo en su espacio, revisa las fechas y pulsa «Guardar».</div></div>
+ <div class="topline"><div><h2 style="margin:.2rem 0">Historial de anuncios publicados</h2><div class="muted">Cada anuncio que se publica queda guardado aquí. Elige en qué espacio quieres ponerlo (por defecto, el que tuvo), pulsa «Volver a publicar», revisa las fechas y pulsa «Guardar».</div></div>
  <div class="actions" style="margin:0"><select id="hist-slot" aria-label="Espacio"><option value="">Todos los espacios</option><option value="3">Espacio 1 · Banner superior izquierdo</option><option value="4">Espacio 2 · Banner superior derecho</option><option value="1">Espacio 3 · Lateral izquierdo</option><option value="2">Espacio 4 · Lateral derecho</option></select></div></div>
  <div id="hist-list" class="hist-list"></div>
 </section>
@@ -1197,13 +1198,17 @@ function renderAdHistory(){const root=$("#hist-list");if(!root)return;root.textC
   if(/^https?:\/\//.test(h.image_url||"")){const im=document.createElement("img");im.src=h.image_url;im.alt="";im.loading="lazy";it.append(im)}
   const t=document.createElement("div");t.className="hist-txt";const b=document.createElement("b");b.textContent=h.listing_name;const m=document.createElement("small");m.className="muted";m.textContent=(SLOT_NAMES[h.slot_id]||"Espacio "+(SLOT_NUM[h.slot_id]||h.slot_id))+" · "+fmtFecha(h.starts_at)+" → "+fmtFecha(h.ends_at)+(h.hook_text?" · «"+h.hook_text+"»":"");t.append(b,m);it.append(t);
   const ac=document.createElement("div");ac.className="hist-actions";
-  const r=document.createElement("button");r.type="button";r.textContent="Volver a publicar";r.onclick=()=>republicar(h);
+  // Elegir en cuál de los cuatro espacios se vuelve a publicar (Miguel, 21-dic-2026). Por defecto, el espacio donde estuvo.
+  const sel=document.createElement("select");sel.className="hist-destino";sel.setAttribute("aria-label","Espacio donde publicarlo");[3,4,1,2].forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent="en "+SLOT_NAMES[k];if(k===Number(h.slot_id))o.selected=true;sel.append(o)});
+  const r=document.createElement("button");r.type="button";r.textContent="Volver a publicar";r.onclick=()=>republicar(h,Number(sel.value));
   const d=document.createElement("button");d.type="button";d.className="secondary";d.textContent="Quitar del historial";d.onclick=async()=>{if(!confirm("¿Quitar «"+h.listing_name+"» del historial? El anuncio publicado ahora no cambia."))return;const {error}=await client.from("advertising_history").delete().eq("id",h.id);if(error){message("No se pudo quitar: "+error.message,"error");return}adHistory=adHistory.filter(x=>x.id!==h.id);renderAdHistory()};
-  ac.append(r,d);it.append(ac);root.append(it)})}
-function republicar(h){const hoy=new Date(),fin=new Date(hoy.getTime()+30*864e5),iso=x=>x.toISOString().slice(0,10);
- fillAdForm(h.slot_id,{...h,status:"active",starts_at:iso(hoy),ends_at:iso(fin),create_listing:false});
- const f=adForm(h.slot_id);if(f){f.scrollIntoView({behavior:"smooth",block:"start"});f.dispatchEvent(new Event("input"))}
- message("«"+h.listing_name+"» cargado en "+(SLOT_NAMES[h.slot_id]||"su espacio")+" con fechas de hoy a 30 días. Revisa los datos y pulsa «Guardar espacio "+(SLOT_NUM[h.slot_id]||h.slot_id)+"» para publicarlo.","ok")}
+  ac.append(sel,r,d);it.append(ac);root.append(it)})}
+function republicar(h,destino){const slot=[1,2,3,4].includes(destino)?destino:Number(h.slot_id),hoy=new Date(),fin=new Date(hoy.getTime()+30*864e5),iso=x=>x.toISOString().slice(0,10);
+ const actual=adSlots.find(x=>x.slot_id===slot),hoyIso=iso(hoy);
+ if(actual&&actual.status==="active"&&actual.listing_name&&actual.listing_name!==h.listing_name&&(!actual.ends_at||actual.ends_at>=hoyIso)&&!confirm(SLOT_NAMES[slot]+" tiene ahora «"+actual.listing_name+"» publicado hasta "+(actual.ends_at?fmtFecha(actual.ends_at):"sin fecha de fin")+". Si guardas, lo sustituirá. ¿Cargar «"+h.listing_name+"» en ese espacio?"))return;
+ fillAdForm(slot,{...h,slot_id:slot,status:"active",starts_at:iso(hoy),ends_at:iso(fin),create_listing:false});
+ const f=adForm(slot);if(f){f.scrollIntoView({behavior:"smooth",block:"start"});f.dispatchEvent(new Event("input"))}
+ message("«"+h.listing_name+"» cargado en "+SLOT_NAMES[slot]+" con fechas de hoy a 30 días. Revisa los datos y pulsa «Guardar espacio "+SLOT_NUM[slot]+"» para publicarlo.","ok")}
 $("#hist-slot").addEventListener("change",renderAdHistory);
 function wireAdUploads(){[1,2,3,4].forEach(slot=>{const f=adForm(slot);if(!f)return;const inp=f.querySelector('[data-key="image_url"]');if(!inp||f.querySelector(".ad-upload-row"))return;
  const row=document.createElement("div");row.className="ad-upload-row";const lab=document.createElement("label");lab.className="button secondary";lab.style.margin="0";lab.textContent="Subir imagen desde el ordenador o el móvil";const file=document.createElement("input");file.type="file";file.accept="image/png,image/webp,image/jpeg,image/svg+xml";file.hidden=true;lab.append(file);const pv=document.createElement("img");pv.alt="";pv.hidden=true;row.append(lab,pv);inp.after(row);
