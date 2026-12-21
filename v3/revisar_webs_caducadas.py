@@ -116,6 +116,9 @@ def revisar_web(url):
     host = host_de(url)
     if not host:
         return {"web": url, "clase": "sin_web"}
+    if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host) or " " in str(url).strip():
+        # Dos webs en el mismo campo, espacios...: se informa para corregir a mano, no se retira.
+        return {"web": url, "clase": "web_mal_escrita", "detalle": host}
     # Sin www y con www: solo si ninguno existe se da por inexistente.
     if dominio_existe(host) is False and dominio_existe("www." + host) is False:
         return {"web": url, "clase": "dominio_no_existe", "detalle": host}
@@ -164,6 +167,9 @@ def quitar_web(datos, resultado, hoy):
     """Devuelve una copia de data sin la web caducada (ni su correo). No escribe nada."""
     nuevo = dict(datos)
     host = host_de(nuevo.get("w"))
+    if nuevo.get("w_descartada"):
+        anteriores = nuevo.get("w_descartadas_anteriores")
+        nuevo["w_descartadas_anteriores"] = (anteriores if isinstance(anteriores, list) else []) + [nuevo["w_descartada"]]
     nuevo["w_descartada"] = {"url": nuevo.get("w"), "motivo": resultado["clase"],
                              "detalle": resultado.get("detalle", ""), "fecha": hoy}
     nuevo["w"] = ""
@@ -219,6 +225,9 @@ def self_test():
     assert nuevo["e"] == "" and nuevo["e_descartado"]["correo"] == "info@bubbleaventuras.com"
     assert nuevo["web_alternativas"] == ["https://otra.es"] and nuevo["f"] == "Verificado por Xiclana"
     assert datos["w"] and datos["e"]  # no modifica el original
+    previa = quitar_web({"w": "http://b.es", "w_descartada": {"url": "http://vieja.es"}}, {"web": "http://b.es", "clase": "dominio_no_existe"}, "2026-12-21")
+    assert previa["w_descartadas_anteriores"] == [{"url": "http://vieja.es"}] and previa["w_descartada"]["url"] == "http://b.es"
+    assert revisar_web("https://www.surfkitehouse.com / www.surfkitehouse.es")["clase"] == "web_mal_escrita"
     otro = quitar_web({"w": "http://a.es", "e": "a@gmail.com"}, {"web": "http://a.es", "clase": "dominio_no_existe"}, "2026-12-21")
     assert otro["e"] == "a@gmail.com" and "e_descartado" not in otro
     print("revisar_webs_caducadas: pruebas internas OK")

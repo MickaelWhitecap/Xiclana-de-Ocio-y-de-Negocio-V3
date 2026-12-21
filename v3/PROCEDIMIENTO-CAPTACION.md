@@ -23,6 +23,7 @@ solo de su web propia ya confirmada y se guarda una copia pequeña propia en
 | 4. Leer la web propia | A cada ficha **con web** se le leen los huecos y se verifica | `rastreo_fichas_con_web.py` + `leer_web_propia.py` (`rastreo-fichas-con-web.yml`) | Lunes y jueves 04:23 |
 | 4 bis. Logotipo | A cada ficha con web **ya confirmada** (fuente `web_oficial`) y sin logo se le busca el logotipo en la portada y se guarda una copia de ~4 KB | `logo_web_propia.py` (`logos-web-propia.yml`) | Lunes y jueves 06:53 |
 | 5. Vigilar | Encontrar errores y duplicados nuevos | `auditoria_revisar()` (pg_cron 04:15 UTC), vigilancia de duplicados (03:45 UTC), contador | Cada día |
+| 5 bis. Webs caducadas | Retirar webs cuyo dominio caducó, está en venta, aparcado o ya no existe (y el correo de ese dominio); las que solo fallan no se tocan | `revisar_webs_caducadas.py` (`revisar-webs-caducadas.yml`); lo retirado queda en `w_descartada` / `e_descartado` | Día 3 de cada mes 05:40 |
 
 La fase 3 va antes que la 4: una ficha a la que se le encuentra web se lee en la
 misma pasada, y la fase 4 relee lo que haya quedado.
@@ -101,6 +102,7 @@ a una ficha le da también su QR, sin ningún paso más.
 | 12-dic | Copias de Overture | Overture repite negocios con otro identificador y a cientos de metros (Neksus, Las 5 farolas, Casa Cuatro): salían como «falta» | Mismo nombre en cualquier punto del catálogo = dudoso, nunca alta directa; sin calle o de una cadena = a revisar |
 | 17-dic | Overture de diciembre | 162 altas propuestas: 16 ya estaban con otro nombre (mismo teléfono), 1 con el mismo nombre en otra familia (Meta Sport), personas con nombre y apellidos, cadenas (Avis, Allianz, Endesa), un cementerio, «Transportes» como instalación deportiva y 144 de Foursquare con solo teléfono (guía antigua) | Mismo fijo que una ficha = dudoso; nombre idéntico = dudoso sin mirar familia; personas, cadenas y «solo Foursquare con teléfono» van a revisar; tipos por palabra entera; solo se aceptan webs que sean la portada de un dominio propio (ni Twitter, Airbnb, acortadores ni páginas interiores de cadenas) |
 | 14-dic | QR de las fichas | Se pidió «captar los QR de la red», pero los de Instagram y WhatsApp no están publicados; además `vendor/` no se publicaba y «Generar QR» de Administración fallaba en la web | QR automático en el navegador desde web, Instagram o Facebook; `publicar-v3.yml` copia `v3/vendor/` |
+| 21-dic | Bubble Aventuras | Ficha verificada cuya web había caducado y redirigía a expireddomains.com: cada web solo se leía una vez, al darse de alta | Fase 5 bis: revisión mensual de todas las webs (`revisar_webs_caducadas.py`); dominio en venta, aparcado o inexistente = web y correo retirados |
 
 ## Comprobación de un sitio notorio
 
