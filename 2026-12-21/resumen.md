@@ -2,8 +2,8 @@
 
 | Nivel | Verificada | Pendiente | Datos dudosos |
 |---|---|---|---|
-| Imprescindible | 26 | 25 | 2 |
-| Conocido | 195 | 152 | 7 |
-| Local | 470 | 2084 | 51 |
+| Imprescindible | 27 | 26 | 0 |
+| Conocido | 194 | 151 | 4 |
+| Local | 470 | 2084 | 56 |
 
-Notorias sin verificar: 186. Sitios notorios que faltan: 5.
+Notorias sin verificar: 181. Sitios notorios que faltan: 5.
