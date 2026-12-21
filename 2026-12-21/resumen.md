@@ -4,6 +4,6 @@
 |---|---|---|---|
 | Imprescindible | 30 | 29 | 0 |
 | Conocido | 191 | 148 | 4 |
-| Local | 470 | 2084 | 56 |
+| Local | 473 | 2081 | 56 |
 
-Notorias sin verificar: 181. Sitios notorios que faltan: 5.
+Notorias sin verificar: 181. Sitios notorios que faltan: 2.

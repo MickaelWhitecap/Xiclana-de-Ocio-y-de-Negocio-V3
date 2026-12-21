@@ -1,6 +1,3 @@
 ﻿situacion;nombre;fuente;motivo;ficha_parecida;id
 falta;Antiguo cuartel;OpenStreetMap;patrimonio (building);;osm:way:198644919
-posible ficha parecida;Caño de Sancti Petri;OpenStreetMap;Wikipedia/Wikidata;osm:node:4261091794;osm:relation:5994088
-posible ficha parecida;Hotel ILUNION Sancti Petri;OpenStreetMap;Wikipedia/Wikidata;oficial:a018965dd7dc247afbb6;osm:way:44584061
-posible ficha parecida;Iglesia Mayor (San Juan Bautista);OpenStreetMap;Wikipedia/Wikidata;manual:31c1f6bb86109cb2cdd6;osm:way:153210684
-posible ficha parecida;Iglesia de Jesús Nazareno;OpenStreetMap;Wikipedia/Wikidata;oficial:664890c143779609baa0;osm:way:150927356
+falta;Caño de Sancti Petri;OpenStreetMap;Wikipedia/Wikidata;;osm:relation:5994088
