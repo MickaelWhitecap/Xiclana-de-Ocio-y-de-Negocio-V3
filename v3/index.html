@@ -838,6 +838,16 @@ body .hero h1 .de-conector{color:#fff!important;-webkit-text-fill-color:#fff!imp
 /* Iconos de Ocio y NegOcio dibujados en SVG (Twemoji, CC-BY 4.0): nítidos en cualquier pantalla, sin depender del emoji del sistema. */
 #elige .dos > .op > span .ico-op{display:block;width:1em;height:1em}
 </style>
+<style id="campos-parpadeo">
+/* Campos donde se escribe (buscadores y formulario de proponer sitio): filete que parpadea muy despacio para que se
+   vean de un vistazo (Miguel, 21-dic-2026). Va en «outline» para no pelear con los bordes de cada campo.
+   Al escribir dentro se queda fijo. Sin animación si el sistema pide menos movimiento. */
+@keyframes filete-campo{0%,100%{outline-color:rgba(246,185,59,1)}50%{outline-color:rgba(246,185,59,.08)}}
+input[type="search"],input[type="text"],input[type="url"],input[type="email"],input:not([type]),textarea{outline:2px solid #f6b93b;outline-offset:1px;animation:filete-campo 4s ease-in-out infinite}
+input:focus,textarea:focus{animation:none;outline:2px solid #f6b93b}
+input.trampa{animation:none;outline:none}
+@media(prefers-reduced-motion:reduce){input,textarea{animation:none!important}}
+</style>
 <style id="publicidad-fija">
 /* Publicidad siempre a la vista en ordenador (Miguel, 21-dic-2026): al bajar, los banners 1 y 2 se paran al tocar el borde
    superior de la pantalla y los laterales se quedan fijos debajo; solo se mueve la parte central (Ocio y NegOcio).
