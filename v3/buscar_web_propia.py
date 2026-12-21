@@ -440,10 +440,13 @@ def main():
     intentos = estado if isinstance(estado, dict) else {}
     por_id = {str(x["id"]): x for x in activas}
     hosts_usados = {lector.host_de(x.get("w")) for x in data.get("items", []) if isinstance(x, dict)} - {""}
-    for x in data.get("items", []):  # webs que ya se descartaron por equivocadas
-        for k in ("w_descartada", "web_descartada"):
-            if isinstance(x, dict) and x.get(k):
-                hosts_usados.add(lector.host_de(x.get(k)))
+    for x in data.get("items", []):  # webs que ya se descartaron por equivocadas o caducadas
+        if not isinstance(x, dict):
+            continue
+        anteriores = x.get("w_descartadas_anteriores") if isinstance(x.get("w_descartadas_anteriores"), list) else []
+        for d in [x.get("w_descartada"), x.get("web_descartada"), *anteriores]:
+            if d:  # se guardan como {"url": ..., "motivo": ...}; antes también como texto
+                hosts_usados.add(lector.host_de(d.get("url") if isinstance(d, dict) else d))
     cola = [x.strip() for x in args.ids.split(",") if x.strip()] if args.ids else pendientes(activas, intentos)
     resumen.update({"pendientes_al_empezar": len(cola), "fichas_probadas": 0, "webs_encontradas": 0,
                     "fichas_mejoradas": 0, "datos_anadidos": Counter(), "motivos": Counter(), "detalle": []})
