@@ -1,0 +1,67 @@
+name: Notoriedad de las fichas
+
+# Criterios aprobados por Miguel el 21-dic-2026 (v3/notoriedad_fichas.py).
+# SOLO LEE: calcula qué fichas son notorias y cuáles de ellas no están
+# verificadas, y qué sitios notorios faltan. No escribe en las fichas.
+# Gasto cero: no consulta Google. Deja los resultados en la rama
+# notoriedad-resultados.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 5 * *"
+      timezone: "Europe/Madrid"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "v3/notoriedad_fichas.py"
+      - ".github/workflows/notoriedad-fichas.yml"
+
+permissions:
+  # write solo para guardar los resultados en la rama notoriedad-resultados.
+  contents: write
+
+concurrency:
+  group: notoriedad-fichas
+  cancel-in-progress: false
+
+jobs:
+  calcular:
+    name: Calcular la notoriedad
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar lector de Overture
+        run: pip install --quiet pyarrow requests
+      - name: Pruebas internas
+        run: python v3/notoriedad_fichas.py --self-test
+      - name: Calcular
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python v3/notoriedad_fichas.py --salida notoriedad
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f notoriedad/resumen.md ]; then cat notoriedad/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Guardar los resultados en la rama notoriedad-resultados
+        if: success()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          destino=$(date -u +%Y-%m-%d)
+          rama=notoriedad-resultados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/res && cp -r notoriedad/. /tmp/res/
+          git clean -fdxq
+          if git fetch --depth 1 origin "$rama" 2>/dev/null; then git checkout -q -B "$rama" FETCH_HEAD
+          else git checkout -q --orphan "$rama" && git rm -rqf . && printf '# Notoriedad de las fichas\n\nCada carpeta es una fecha. Solo lectura: nada de esto cambia fichas.\n' > README.md; fi
+          rm -rf "$destino" && mkdir -p "$destino" && cp -r /tmp/res/. "$destino/"
+          git add -A && git commit -qm "Notoriedad de las fichas $destino (ejecución $RUN_ID)" && git push -q origin "$rama"
+          echo "Resultados en https://github.com/${GITHUB_REPOSITORY}/tree/$rama/$destino" >> "$GITHUB_STEP_SUMMARY"
