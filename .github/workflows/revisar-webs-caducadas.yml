@@ -16,9 +16,6 @@ on:
         required: false
         default: false
         type: boolean
-  push:
-    branches: [claude/project-thread-vydbtw]
-    paths: [v3/revisar_webs_caducadas.py, .github/workflows/revisar-webs-caducadas.yml]
 
 permissions:
   contents: read
