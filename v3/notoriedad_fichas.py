@@ -60,6 +60,8 @@ def ids_de(item):
     ids = {texto(item.get("id"))}
     for a in item.get("ids_alternativos") or []:
         ids.add(texto(a))
+    # Referencia de OSM anotada a mano (no es una fusión), p. ej. Iglesia Mayor.
+    ids.add(texto(item.get("osm_ref")))
     return {i for i in ids if i}
 
 
@@ -315,7 +317,9 @@ def analizar(items, lugares, eventos, notables):
     for oid, n in sorted(notables.items(), key=lambda kv: kv[1]["nombre"]):
         if oid in ids_activos or D.norm(n["nombre"]) in nombres:
             continue
-        parecida = next((it["id"] for it in activos if D.parecido(n["nombre"], it.get("n")) >= 1.0), "")
+        # Sin tipo (un caño, un parque natural) no se propone ficha: «Caño de Sancti Petri» no es la tienda «Casa Cano».
+        parecida = next((it["id"] for it in activos if D.parecido(n["nombre"], it.get("n")) >= 1.0
+                         and n["clase"] and D.familias_compatibles(n["clase"], it.get("c"))), "")
         faltan.append({"fuente": "OpenStreetMap", "id": oid, "nombre": n["nombre"],
                        "motivo": "Wikipedia/Wikidata" if n["wiki"] else f"patrimonio ({n['clase']})",
                        "situacion": "en la papelera" if oid in ids_papelera else ("posible ficha parecida" if parecida else "falta"),
@@ -389,6 +393,7 @@ def self_test():
                        dict(ctx, osm_notables={}, overture_por_ficha={}, eventos_por_ficha={},
                             osm_nombres={clave_nombre("Venta Bonilla")}))
     assert "OSM" in f3, f3
+    assert "osm:way:1" in ids_de({"id": "manual:x", "osm_ref": "osm:way:1"})
     print("self-test ok")
 
 
