@@ -71,6 +71,12 @@ h3{color:var(--acc)}
 .tab-badge{display:inline-block;min-width:1.4em;margin-left:.4rem;padding:0 .4em;border-radius:99px;background:var(--tit-bar);color:#172f42;font-size:.78rem;line-height:1.5;text-align:center}
 @media(max-width:760px){.tabs{gap:.3rem;padding:.3rem;position:static}.tabs .tab{padding:.45rem .6rem;font-size:.9rem;flex:1 1 auto}}
 </style>
+<style id="filete-espacios">
+/* Filete fino dorado/amarillo alrededor de cada espacio publicitario y de su vista previa, para localizarlos de un vistazo (Miguel, 21-dic-2026). */
+#advertising-panel section.panel:has(> .ad-form){border:1.5px solid var(--tit-bar)!important;border-radius:12px}
+#advertising-panel section.panel:has(> .ad-form)>h3{color:var(--tit)}
+#ad3-preview,#ad4-preview{outline:1.5px solid var(--tit-bar);outline-offset:4px;border-radius:20px}
+</style>
 <style id="banner-vista-previa">
 /* Vista previa de los Espacios 3 y 4 en Administración: mismo diseño que la web pública */
 #ad3-preview,#ad4-preview{margin-top:.4rem}
