@@ -116,3 +116,11 @@ orden y se anota la causa en la tabla de lecciones:
    (`lectura_web_propia`)?
 4. Arreglar la causa en el script de la fase que falló, con una prueba en su
    `--self-test`, y añadir la lección aquí.
+
+Para no esperar a que alguien eche en falta un sitio, `v3/notoriedad_fichas.py`
+(tarea «Notoriedad de las fichas», día 5 de cada mes, solo lectura) puntúa
+cada ficha con los criterios aprobados por Miguel el 21-dic-2026 (varias
+fuentes, reconocimiento oficial o cultural, antigüedad, web y redes, agenda) y
+deja en la rama `notoriedad-resultados` las fichas «Imprescindible» y
+«Conocido» que no están verificadas y los sitios notorios que faltan. Las
+reseñas de Google no cuentan: el detector nunca guardó esa cifra.
