@@ -919,7 +919,7 @@ c.append(a);return c}
 function hueco(){const k=(DEST&&DEST.contacto)||"";const c=el("div","sp libre");const tp=el("div","sp-top");tp.append(el("span","sp-tag","Espacio disponible"),logo("Espacio para promociones especiales"));c.append(tp,el("h4","","Tu negocio aquí"),el("p","sp-l","Anuncia tu negocio en este espacio durante un mes."));if(k){const l=el("a","","Reservar este espacio →");l.href=/^(https?:|mailto:)/.test(k)?k:"mailto:"+k;c.append(l)}return c}
 function pintarDest(){const a=activos().map((d,i)=>({d,l:d.lado?String(d.lado).toLowerCase()[0]:(i%2?"d":"i")}));
 ["i","d"].forEach(k=>{const box=$("#lado-"+k);box.textContent="";const m=a.filter(x=>x.l===k);m.slice(0,1).forEach(x=>box.append(tarjetaSp(x.d)));if(k==="i"){const img=el("img","espacio1-foto");img.src="espacio-1-flamenca.webp?v=20261119";img.width=840;img.height=1126;img.decoding="async";img.alt="Figura flamenca del Centro de Interpretación del Vino y la Sal de Chiclana";img.loading="lazy";box.append(img)}if(!m.length){const q=hueco();if(q)box.append(q)}});
-const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;const ban=a.filter(x=>x.l==="b");pintarBanner(ban.find(x=>Number(x.d.slot)!==4),3);pintarBanner(ban.find(x=>Number(x.d.slot)===4),4);a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=4&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
+const lat=a.filter(x=>x.l!=="b"),s=$("#dest-strip");s.textContent="";lat.forEach(x=>s.append(tarjetaSp(x.d)));s.hidden=!lat.length;const ban=a.filter(x=>x.l==="b");pintarBanner(ban.find(x=>Number(x.d.slot)!==4),3);pintarBanner(ban.find(x=>Number(x.d.slot)===4),4);alinearBanners();a.forEach(x=>{const k=Number(x.d.slot);if(k>=1&&k<=4&&!VISTOS.has(k)){VISTOS.add(k);contar("vista_anuncio",k)}})}
 /* Logotipo del banner en blanco sobre el azul: si la imagen tiene un fondo liso (p. ej. un JPG con fondo gris),
    lo vuelve transparente rellenando desde los bordes y pinta el dibujo en blanco (silueta).
    Si la imagen ya es transparente (p. ej. Popeye), no tiene fondo uniforme o el servidor no deja leerla, se deja tal cual. */
@@ -949,6 +949,13 @@ function fundirFondoLogo(im,url){
   g.putImageData(id,0,0);im.src=cv.toDataURL("image/png");
  }catch(e){}};
  im.src=url}
+// Banners superiores alineados con las columnas laterales (Miguel, 21-dic-2026): el borde izquierdo del banner izquierdo
+// coincide con el del lateral izquierdo y el derecho con el del lateral derecho. Por debajo de 1180 px no hay laterales.
+function alinearBanners(){const f=document.querySelector(".banners-sup"),i=$("#lado-i"),d=$("#lado-d");if(!f||!i||!d)return;
+ if(!matchMedia("(min-width:1180px)").matches){f.style.cssText="";return}
+ const ri=i.getBoundingClientRect(),rd=d.getBoundingClientRect(),w=document.documentElement.clientWidth;if(!ri.width||!rd.width){f.style.cssText="";return}
+ f.style.cssText="max-width:none;padding-left:"+Math.max(0,ri.left)+"px;padding-right:"+Math.max(0,w-rd.right)+"px"}
+addEventListener("resize",alinearBanners);addEventListener("load",alinearBanners);
 function pintarBanner(x,espacio){espacio=espacio===4?4:3;const box=$(espacio===4?"#banner-sup4":"#banner-sup");if(!box)return;box.textContent="";const d=x&&x.d;
  const c=el("div","bs"),t=el("div","bs-txt"),a=el("div","bs-a"),ok=u=>u&&/^https?:\/\//i.test(u);
  c.insertAdjacentHTML("afterbegin",'<svg class="bs-olas" viewBox="0 0 400 120" aria-hidden="true"><path d="M0 60 Q50 20 100 60 T200 60 T300 60 T400 60" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 95 Q50 55 100 95 T200 95 T300 95 T400 95" fill="none" stroke="#fff" stroke-width="6"/></svg>');
